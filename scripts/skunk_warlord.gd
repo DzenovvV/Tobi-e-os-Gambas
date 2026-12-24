@@ -84,7 +84,9 @@ func take_damage(amount: int) -> void:
 		GameState.add_coins(500)
 		GameState.add_item("Coroa do Lorde dos Gambás")
 		GameState.unlock_ability("warlord_crest")
-		queue_free()
+		# O conselheiro revela a traição antes do confronto final.
+		await get_tree().create_timer(2.8).timeout
+		get_tree().change_scene_to_file("res://scenes/rabbit_sanctum.tscn")
 	else:
 		queue_redraw()
 
