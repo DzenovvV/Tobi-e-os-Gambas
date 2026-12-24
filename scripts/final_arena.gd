@@ -28,7 +28,7 @@ func _draw() -> void:
 func _draw_stone() -> void:
 	draw_rect(Rect2(0, 0, 1800, 306), Color("#211c2b"))
 	for y in range(0, 304, 24):
-		for x in range((y / 24 % 2) * 24, 1800, 48):
+		for x in range((int(y / 24) % 2) * 24, 1800, 48):
 			draw_rect(Rect2(x, y, 45, 21), Color("#30283a"))
 			draw_rect(Rect2(x + 2, y + 2, 41, 2), Color("#4a3a50"))
 			draw_rect(Rect2(x, y + 21, 45, 3), Color("#15121e"))
