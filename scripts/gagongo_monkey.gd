@@ -49,7 +49,15 @@ func _draw() -> void:
 	draw_circle(Vector2(0, -16), 3.0, Color("#d99a78"))
 	draw_circle(Vector2(-3, -19), 1.2, Color("#201b19"))
 	draw_circle(Vector2(3, -19), 1.2, Color("#201b19"))
-	draw_rect(Rect2(-7 * s.x, -10 * s.y, 14 * s.x, 17 * s.y), fur)
+	if monkey_name == "Rafa":
+		draw_circle(Vector2(0, -2), 10.0 * s.x, fur)
+	elif monkey_name == "Andrey":
+		draw_circle(Vector2(0, -2), 11.0 * s.x, fur)
+		for spike in range(7):
+			var angle := TAU * float(spike) / 7.0
+			draw_line(Vector2(cos(angle) * 9.0, -2 + sin(angle) * 9.0), Vector2(cos(angle) * 14.0, -2 + sin(angle) * 14.0), fur, 3.0)
+	else:
+		draw_rect(Rect2(-7 * s.x, -10 * s.y, 14 * s.x, 17 * s.y), fur)
 	draw_line(Vector2(-4, 5), Vector2(-6, 11), Color("#34251f"), 2.0)
 	draw_line(Vector2(4, 5), Vector2(6, 11), Color("#34251f"), 2.0)
 	if special_style == "cowboy":
@@ -68,3 +76,7 @@ func _draw() -> void:
 		draw_line(Vector2(-10, -12), Vector2(10, -12), Color("#b12e36"), 2)
 	elif special_style == "goalie":
 		draw_circle(Vector2(0, -17), 12, Color("#547b9e"), false, 2)
+	if monkey_name == "KK":
+		draw_circle(Vector2(-3, -19), 1.5, Color("#201b19"))
+		draw_circle(Vector2(5, -17), 1.5, Color("#201b19"))
+		draw_circle(Vector2(1, -10), 2.0, Color("#c65b68"))
