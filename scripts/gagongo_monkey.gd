@@ -16,6 +16,8 @@ var hurt_flash := 0.0
 var max_health := 42
 var animation_time := 0.0
 var name_tag: Label
+var dying := false
+var death_time := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -42,14 +44,32 @@ func _ready() -> void:
 	collision.position.y = -14.0 * body_scale.y
 	queue_redraw()
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	animation_time += delta
-	sprite.position.y = -28.0 + sin(animation_time * 5.0) * 1.2
+	if dying:
+		death_time += delta
+		sprite.rotation = lerpf(sprite.rotation, 1.25, delta * 12.0)
+		sprite.position.y -= delta * 38.0
+		sprite.modulate.a = maxf(0.0, 1.0 - death_time / 0.22)
+		if death_time >= 0.22:
+			queue_free()
+		return
+	var moving := absf(velocity.x) > 8.0
+	var bounce := absf(sin(animation_time * 10.0)) * (2.0 if moving else 0.7)
+	sprite.position.y = -28.0 - bounce
+	sprite.rotation = lerpf(sprite.rotation, signf(velocity.x) * 0.035 if moving else 0.0, delta * 10.0)
+	if hurt_flash > 0.0:
+		sprite.modulate = Color("#fff0d9")
+	else:
+		sprite.modulate = body_color
+
+func _physics_process(delta: float) -> void:
+	if dying:
+		return
 	if not is_instance_valid(player):
 		return
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	hurt_flash = maxf(0.0, hurt_flash - delta)
-	sprite.modulate = Color("#fff0d9") if hurt_flash > 0.0 else body_color
 	var direction := signf(player.global_position.x - global_position.x)
 	velocity.x = direction * speed
 	if absf(player.global_position.x - global_position.x) < 34.0 and absf(player.global_position.y - global_position.y) < 38.0 and attack_cooldown <= 0.0:
@@ -59,12 +79,18 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(amount: int) -> void:
+	if dying:
+		return
 	health -= amount
 	hurt_flash = 0.12
 	queue_redraw()
 	if health <= 0:
+		dying = true
+		velocity = Vector2.ZERO
+		collision.set_deferred("disabled", true)
+		if is_instance_valid(name_tag):
+			name_tag.hide()
 		defeated.emit(self)
-		queue_free()
 
 func _draw() -> void:
 	var bar_width := 30.0 * body_scale.x
