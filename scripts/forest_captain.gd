@@ -32,6 +32,10 @@ func _physics_process(delta: float) -> void:
 	state_time -= delta
 	attack_cooldown -= delta
 	var distance := player.global_position.x - global_position.x
+	if absf(distance) > 250.0:
+		velocity.x = 0.0
+		move_and_slide()
+		return
 	if distance != 0.0:
 		facing = 1 if distance > 0.0 else -1
 	match state:
