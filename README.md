@@ -21,9 +21,10 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Moedas, inventário básico e arma equipada.
 - Coleta de moedas, cura, experiência e relíquias.
 - Habilidade de mobilidade que remove uma barreira antiga.
-- Duas áreas conectadas: Vila dos Animais e Floresta Sombria, com transição de ida e retorno.
+- Áreas conectadas: Vila dos Animais, Floresta Sombria e Montanhas Rochosas, com transições de ida e retorno e acesso progressivo.
 - NPC Laika com diálogo, missão de patrulha, objetivos de combate e recompensa.
 - Chefes da Floresta Sombria: Sargento Gambá (mini-chefe com defesa, golpe telegrafado e recuperação) e Capitão Gambá (investida, recuperação e recompensas próprias).
+- Tenente Gambá nas Montanhas Rochosas, com salto de ataque, impacto em área, janela de recuperação e recompensa exclusiva.
 - Patentes de chefes registradas no progresso salvo; derrotas do Sargento e do Capitão atualizam a hierarquia.
 - Rastreamento de missão na HUD e persistência do progresso no arquivo de salvamento.
 - HUD com vida, experiência, nível, moedas e arma.
@@ -48,3 +49,11 @@ A hierarquia e o arco narrativo estão definidos, mas os chefes posteriores e a 
 - Sargento Gambá integrado antes do Capitão Gambá, com padrão de combate próprio: aproximação, preparação defensiva, golpe de avanço e recuperação.
 - Recompensas do Sargento: experiência, moedas, distintivo e desbloqueio registrado.
 - O Sargento é o primeiro chefe da cadeia de patentes; o Capitão permanece como o próximo confronto da região.
+
+
+### Montanhas Rochosas
+- Nova região conectada à Floresta Sombria. A passagem só abre depois da derrota do Capitão Gambá.
+- Cenário próprio de cordilheiras, picos nevados e pinheiros em camadas.
+- Dois inimigos de patrulha e o chefe Tenente Gambá.
+- O Tenente usa um salto telegrafado seguido de impacto em área, com janela de recuperação para contra-ataque.
+- Derrotá-lo registra a patente, concede experiência, moedas, medalha e desbloqueia a habilidade Mountain Breaker.
