@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ranked_room_exit.tscn" id="5_exit"]
+[ext_resource type="PackedScene" path="res://scenes/mountain_lieutenant.tscn" id="6_boss"]
+
+[sub_resource type="RectangleShape2D" id="MountainFloor"]
+size = Vector2(1800, 48)
+
+[node name="RockyMountains" type="Node2D"]
+script = ExtResource("1_mountains")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(900, 326)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("MountainFloor")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 260)
+
+[node name="ReturnToForest" parent="." instance=ExtResource("5_exit")]
+position = Vector2(65, 302)
+target_scene = "res://scenes/forest.tscn"
+
+[node name="MountainScout" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(420, 280)
+
+[node name="MountainGuard" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(900, 280)
+
+[node name="MountainLieutenant" parent="." instance=ExtResource("6_boss")]
+position = Vector2(1510, 280)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
