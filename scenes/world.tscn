@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="5_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/ability_gate.tscn" id="6_gate"]
+[ext_resource type="PackedScene" path="res://scenes/save_shrine.tscn" id="7_shrine"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 48)
@@ -44,5 +45,8 @@ item_name = "Passo sombrio"
 [node name="AncientGate" parent="." instance=ExtResource("6_gate")]
 position = Vector2(820, 302)
 required_ability = "dash"
+
+[node name="SaveShrine" parent="." instance=ExtResource("7_shrine")]
+position = Vector2(170, 302)
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
