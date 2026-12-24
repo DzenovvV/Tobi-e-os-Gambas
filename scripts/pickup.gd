@@ -1,0 +1,52 @@
+extends Area2D
+
+@export_enum("coin", "heart", "experience", "ability", "weapon") var pickup_type := "coin"
+@export var amount := 10
+@export var item_id := ""
+@export var item_name := ""
+
+var bob_time := 0.0
+var base_y := 0.0
+
+func _ready() -> void:
+	base_y = position.y
+	body_entered.connect(_on_body_entered)
+
+func _process(delta: float) -> void:
+	bob_time += delta
+	position.y = base_y + sin(bob_time * 3.0) * 2.0
+	queue_redraw()
+
+func _draw() -> void:
+	match pickup_type:
+		"coin":
+			draw_rect(Rect2(-4, -6, 8, 12), Color("#e9b84b"))
+			draw_rect(Rect2(-2, -4, 3, 8), Color("#fff0a3"))
+		"heart":
+			draw_rect(Rect2(-6, -4, 5, 5), Color("#d94c58"))
+			draw_rect(Rect2(1, -4, 5, 5), Color("#d94c58"))
+			draw_rect(Rect2(-4, 0, 8, 5), Color("#d94c58"))
+			draw_rect(Rect2(-2, 4, 4, 3), Color("#d94c58"))
+		"experience":
+			draw_rect(Rect2(-4, -6, 8, 12), Color("#66c6d4"))
+			draw_rect(Rect2(-2, -3, 4, 6), Color("#d9ffff"))
+		_:
+			draw_rect(Rect2(-5, -5, 10, 10), Color("#a98ae6"))
+			draw_rect(Rect2(-2, -2, 4, 4), Color("#f1e8ff"))
+
+func _on_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("player"):
+		return
+	match pickup_type:
+		"coin":
+			GameState.add_coins(amount)
+		"heart":
+			GameState.heal(amount)
+		"experience":
+			GameState.add_experience(amount)
+		"ability":
+			GameState.unlock_ability(item_id)
+			GameState.add_item(item_name if item_name != "" else item_id)
+		"weapon":
+			GameState.add_item(item_name)
+	queue_free()
