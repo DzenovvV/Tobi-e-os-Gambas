@@ -23,10 +23,10 @@ shape = SubResource("ForestFloor")
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(120, 260)
 
-[node name="SkunkScout" parent="." instance=ExtResource("3_enemy")]
+[node name="SkunkScout" parent="." groups=["forest_quest_enemy"] instance=ExtResource("3_enemy")]
 position = Vector2(430, 280)
 
-[node name="SkunkHunter" parent="." instance=ExtResource("3_enemy")]
+[node name="SkunkHunter" parent="." groups=["forest_quest_enemy"] instance=ExtResource("3_enemy")]
 position = Vector2(900, 280)
 
 [node name="ReturnToVillage" parent="." instance=ExtResource("5_exit")]
