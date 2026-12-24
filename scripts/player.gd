@@ -21,6 +21,9 @@ var invulnerable_left := 0.0
 
 func _ready() -> void:
 	add_to_group("player")
+	health = GameState.current_health
+	max_health = GameState.max_health
+	health_changed.emit(health, max_health)
 	_register_key_action("move_left", KEY_A)
 	_register_key_action("move_left", KEY_LEFT)
 	_register_key_action("move_right", KEY_D)
@@ -34,7 +37,8 @@ func _register_key_action(action: String, key: Key) -> void:
 		InputMap.add_action(action)
 	var event := InputEventKey.new()
 	event.physical_keycode = key
-	InputMap.action_add_event(action, event)
+	if not InputMap.action_has_event(action, event):
+		InputMap.action_add_event(action, event)
 
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
@@ -81,12 +85,14 @@ func _perform_attack() -> void:
 	for hit in space.intersect_shape(query, 8):
 		var target = hit.collider
 		if target.has_method("take_damage"):
-			target.take_damage(25)
+			target.take_damage(GameState.strength + 15)
 
 func take_damage(amount: int) -> void:
 	if invulnerable_left > 0.0:
 		return
-	health = maxi(0, health - amount)
+	GameState.damage(maxi(1, amount - GameState.defense))
+	health = GameState.current_health
+	max_health = GameState.max_health
 	invulnerable_left = 0.65
 	health_changed.emit(health, max_health)
 	if health == 0:
