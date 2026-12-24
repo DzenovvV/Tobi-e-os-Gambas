@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/forest.gd" id="1_forest"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/room_exit.tscn" id="5_exit"]
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="6_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/forest_captain.tscn" id="7_boss"]
 
 [sub_resource type="RectangleShape2D" id="ForestFloor"]
 size = Vector2(1800, 48)
@@ -42,5 +43,8 @@ amount = 65
 position = Vector2(1120, 288)
 pickup_type = "coin"
 amount = 25
+
+[node name="ForestCaptain" parent="." instance=ExtResource("7_boss")]
+position = Vector2(1510, 280)
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
