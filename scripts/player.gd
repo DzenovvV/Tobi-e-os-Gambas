@@ -19,6 +19,23 @@ var invulnerable_left := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+func _ready() -> void:
+	add_to_group("player")
+	_register_key_action("move_left", KEY_A)
+	_register_key_action("move_left", KEY_LEFT)
+	_register_key_action("move_right", KEY_D)
+	_register_key_action("move_right", KEY_RIGHT)
+	_register_key_action("jump", KEY_SPACE)
+	_register_key_action("dodge", KEY_SHIFT)
+	_register_key_action("attack", KEY_J)
+
+func _register_key_action(action: String, key: Key) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	InputMap.action_add_event(action, event)
+
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	invulnerable_left = maxf(0.0, invulnerable_left - delta)
