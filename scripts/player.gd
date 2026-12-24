@@ -16,6 +16,8 @@ var dodge_left := 0.0
 var attack_left := 0.0
 var attack_cooldown := 0.0
 var invulnerable_left := 0.0
+var visual_time := 0.0
+var hurt_flash_left := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -40,6 +42,37 @@ func _register_key_action(action: String, key: Key) -> void:
 	event.physical_keycode = key
 	if not InputMap.action_has_event(action, event):
 		InputMap.action_add_event(action, event)
+
+func _process(delta: float) -> void:
+	visual_time += delta
+	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
+	var moving := absf(velocity.x) > 18.0 and is_on_floor()
+	var bob := sin(visual_time * (12.0 if moving else 3.2)) * (2.0 if moving else 1.0)
+	var target_scale := Vector2.ONE
+	var target_rotation := 0.0
+	var target_y := -2.0 + bob
+	if not is_on_floor():
+		target_y -= 1.0
+	if attack_left > 0.0:
+		target_scale = Vector2(1.12, 0.90)
+		target_rotation = deg_to_rad(-7.0 * facing)
+	elif dodge_left > 0.0:
+		target_scale = Vector2(1.22, 0.78)
+		target_rotation = deg_to_rad(9.0 * facing)
+		target_y += 2.0
+	elif moving:
+		target_scale = Vector2(0.94 + absf(sin(visual_time * 12.0)) * 0.08, 1.04)
+		target_rotation = sin(visual_time * 12.0) * 0.035
+	sprite.position = sprite.position.lerp(Vector2(0, target_y), minf(1.0, delta * 16.0))
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
+	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 16.0))
+	if hurt_flash_left > 0.0:
+		sprite.modulate = Color(1.5, 1.15, 1.15, 1.0)
+	elif dodge_left > 0.0 and int(visual_time * 34.0) % 2 == 0:
+		sprite.modulate = Color(1.0, 1.0, 1.0, 0.48)
+	else:
+		sprite.modulate = Color.WHITE
+	queue_redraw()
 
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
@@ -95,7 +128,17 @@ func take_damage(amount: int) -> void:
 	health = GameState.current_health
 	max_health = GameState.max_health
 	invulnerable_left = 0.65
+	hurt_flash_left = 0.18
 	health_changed.emit(health, max_health)
 	if health == 0:
 		GameState.current_health = GameState.max_health
 		get_tree().reload_current_scene()
+
+func _draw() -> void:
+	if attack_left <= 0.0:
+		return
+	var center := Vector2(facing * 18.0, -15.0)
+	var start_angle := -1.15 if facing > 0 else PI + 0.15
+	var end_angle := 1.15 if facing > 0 else PI - 1.15
+	draw_arc(center, 29.0, start_angle, end_angle, 12, Color("#fff0c4"), 3.0, false)
+	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * 35.0, -3.0), Color("#d9e7ed"), 2.0)
