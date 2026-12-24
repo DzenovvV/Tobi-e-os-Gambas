@@ -21,15 +21,21 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Experiência, níveis, força, defesa e aumento de vida.
 - Moedas, inventário básico, arma equipada, coleta e relíquias.
 - Habilidade de mobilidade e barreiras de progressão.
-- Mapa de Valdora com sete áreas, registro automático das regiões visitadas e acompanhamento dos chefes derrotados.
+- Mapa de Valdora com regiões, registro automático das áreas visitadas e acompanhamento dos chefes derrotados.
 - Progresso do mapa persistido no arquivo de salvamento.
 - Regiões conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas, Mansão Abandonada, Pântano dos Gambás e Fortaleza Negra.
+- Floresta Gagongo, área secreta desbloqueada pela habilidade Investida, com arena de sobrevivência infinita contra macacos duelistas.
+- Onze rivais macacos com aparências, velocidades, resistência e estilos diferentes: Rafa, Andrey, Gabriel, Well, Champola, Ed, Somz, Niquinho, Bida, Ló e KK.
+- Hordas progressivamente mais numerosas e fortes; bônus a cada cinco ondas e recorde pessoal salvo.
 - Laika oferece missão de patrulha; Meg dá dicas e antecipa a conspiração.
 - Cadeia de chefes: Sargento, Capitão, Tenente, Comandante, General e Lorde dos Gambás.
 - O Lorde derrotado aciona a cena da traição e leva ao Santuário do Exílio.
 - Coelho Exilado como chefe final em duas fases.
 - Desfecho com recompensa, habilidade Passo das Sombras e estado de campanha concluída salvo em `user://tobi_save.cfg`.
 
+## Floresta Gagongo
+A entrada fica escondida na Floresta Sombria e exige a habilidade Investida. Os macacos são rivais amigáveis: o objetivo é sobreviver ao máximo de ondas, sem transformar os habitantes em vilões. Cada onda aumenta a pressão; a cada cinco ondas há bônus de experiência e moedas. O melhor número de onda fica registrado no save e aparece no mapa.
+
 ## Arte e estado do desenvolvimento
 Os chefes possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base em desenvolvimento, não uma versão final polida.
-A sequência narrativa final e o mapa foram adicionados ao projeto. Ainda é necessário abrir e executar no Godot 4.3+ para validar sintaxe, colisões, balanceamento, transições e apresentação visual. Não houve validação de runtime neste ambiente.
+A sequência narrativa final, o mapa e a arena secreta foram adicionados ao projeto. Ainda é necessário abrir e executar no Godot 4.3+ para validar sintaxe, colisões, balanceamento e apresentação visual. Não houve validação de runtime neste ambiente.
