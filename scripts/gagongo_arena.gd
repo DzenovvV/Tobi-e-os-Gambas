@@ -15,7 +15,6 @@ const ROSTER := [
 	{"name":"KK","color":Color("#9b7455"),"scale":Vector2(0.95,0.95),"speed":40.0,"hp":34,"damage":6,"style":"normal"}
 ]
 
-@onready var player: Node2D = $Player
 @onready var wave_label: Label = $CanvasLayer/Panel/VBox/Wave
 @onready var status_label: Label = $CanvasLayer/Panel/VBox/Status
 @onready var timer: Timer = $WaveTimer
@@ -32,7 +31,6 @@ func _ready() -> void:
 
 func _start_next_wave() -> void:
 	wave += 1
-	GameState.record_gagongo_wave(wave)
 	wave_in_progress = true
 	var count := mini(3 + wave, 18)
 	wave_label.text = "GAGONGO  •  ONDA %d" % wave
@@ -48,37 +46,27 @@ func _start_next_wave() -> void:
 		monkey.health = int(profile["hp"]) + wave * 7
 		monkey.damage = int(profile["damage"]) + int(wave / 3)
 		monkey.special_style = str(profile["style"])
-		monkey.global_position = Vector2(95 if i % 2 == 0 else 545, 275)
+		var spawn_x := rng.randf_range(45.0, 165.0) if i % 2 == 0 else rng.randf_range(475.0, 595.0)
+		monkey.position = Vector2(spawn_x, 302.0)
 		add_child(monkey)
 		monkey.defeated.connect(_on_monkey_defeated)
-	wave_in_progress = true
 
 func _on_monkey_defeated(_enemy: Node) -> void:
 	alive = maxi(0, alive - 1)
 	total_defeated += 1
 	GameState.add_experience(4 + wave)
 	GameState.add_coins(2 + int(wave / 2))
-	status_label.text = "Duelos restantes: %d  •  derrotados: %d" % [alive, total_defeated]
+	status_label.text = "Restam %d  •  duelos vencidos: %d" % [alive, total_defeated]
 	if alive == 0 and wave_in_progress:
 		wave_in_progress = false
+		GameState.record_gagongo_wave(wave)
 		if wave % 5 == 0:
 			GameState.add_coins(wave * 12)
 			GameState.add_experience(wave * 18)
-			status_label.text = "Marco alcançado! Bônus de moedas e experiência. Próxima onda em 4s."
+			status_label.text = "MARCO %d! Bônus recebido. Próxima onda em 4s." % wave
 		else:
 			status_label.text = "Onda vencida! Próxima em 4 segundos."
 		timer.start(4.0)
 
 func _on_wave_timer_timeout() -> void:
 	_start_next_wave()
-
-func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), Color("#10251e"))
-	for i in range(16):
-		var x := i * 44
-		draw_rect(Rect2(x, 65 + (i % 3) * 13, 28, 130), Color("#1c3b2b"))
-		draw_circle(Vector2(x + 14, 65 + (i % 3) * 13), 27, Color("#28523a"))
-	draw_rect(Rect2(0, 302, 640, 58), Color("#4b3929"))
-	draw_rect(Rect2(0, 302, 640, 5), Color("#8b7044"))
-	for x in range(12, 640, 32):
-		draw_rect(Rect2(x, 310, 13, 3), Color("#a08a56"))
