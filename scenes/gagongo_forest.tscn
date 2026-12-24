@@ -1,15 +1,22 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/gagongo_arena.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/room_exit.tscn" id="4_exit"]
+[ext_resource type="Texture2D" path="res://assets/gagongo_background.svg" id="5_background"]
 
 [sub_resource type="RectangleShape2D" id="ArenaFloor"]
 size = Vector2(640, 48)
 
 [node name="GagongoForest" type="Node2D"]
 script = ExtResource("1_arena")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("5_background")
+texture_filter = 1
+position = Vector2(320, 180)
+z_index = -10
 
 [node name="Floor" type="StaticBody2D" parent="."]
 position = Vector2(320, 326)
@@ -31,16 +38,20 @@ destination_label = "Floresta Sombria"
 
 [node name="Panel" type="PanelContainer" parent="CanvasLayer"]
 offset_left = 10.0
-offset_top = 8.0
-offset_right = 270.0
-offset_bottom = 68.0
+offset_top = 226.0
+offset_right = 310.0
+offset_bottom = 286.0
 
 [node name="VBox" type="VBoxContainer" parent="CanvasLayer/Panel"]
 
 [node name="Wave" type="Label" parent="CanvasLayer/Panel/VBox"]
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 15
 text = "GAGONGO • ONDA 1"
 
 [node name="Status" type="Label" parent="CanvasLayer/Panel/VBox"]
+theme_override_colors/font_color = Color(0.87, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 11
 text = "Os macacos querem duelar!"
 
 [node name="WaveTimer" type="Timer" parent="."]
