@@ -64,3 +64,5 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O cenário agora é composto em painéis repetidos para acompanhar a exploração horizontal, com elementos de primeiro plano, pedras, vegetação e pulsação sutil da iluminação.
 - A mudança substitui o desenho anterior de casas e montanhas por poucos polígonos e retângulos. É uma etapa de reconstrução do cenário, não uma alegação de acabamento final ou de equivalência visual com SOTN.
 - Arquivos desta etapa: `assets/village_background.svg` e `scripts/world.gd`.
+## Combate — janela ativa do golpe
+- A detecção de acerto da espada permanece ativa durante os quadros do golpe, em vez de depender apenas do instante em que o botão é pressionado. Cada alvo continua protegido contra múltiplos acertos dentro do mesmo golpe.
