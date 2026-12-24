@@ -41,13 +41,13 @@ func _start_next_wave() -> void:
 	for i in range(count):
 		var monkey = MONKEY_SCENE.instantiate()
 		var profile: Dictionary = ROSTER[rng.randi_range(0, ROSTER.size() - 1)]
-		monkey.monkey_name = profile.name
-		monkey.body_color = profile.color
-		monkey.body_scale = profile.scale
-		monkey.speed = float(profile.speed) + wave * 1.8
-		monkey.health = int(profile.hp) + wave * 7
-		monkey.damage = int(profile.damage) + int(wave / 3)
-		monkey.special_style = profile.style
+		monkey.monkey_name = str(profile["name"])
+		monkey.body_color = profile["color"]
+		monkey.body_scale = profile["scale"]
+		monkey.speed = float(profile["speed"]) + wave * 1.8
+		monkey.health = int(profile["hp"]) + wave * 7
+		monkey.damage = int(profile["damage"]) + int(wave / 3)
+		monkey.special_style = str(profile["style"])
 		monkey.global_position = Vector2(95 if i % 2 == 0 else 545, 275)
 		add_child(monkey)
 		monkey.defeated.connect(_on_monkey_defeated)
