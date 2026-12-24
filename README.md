@@ -16,7 +16,7 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - M: abrir/fechar o mapa de Valdora
 
 ## Conteúdo implementado no repositório
-- Movimento, pulo, esquiva e ataque corpo a corpo.
+- Movimento, pulo, esquiva e ataque corpo a corpo, com feedback visual procedural de corrida, salto, golpe, esquiva e dano.
 - Inimigos com perseguição, dano de contato e vida.
 - Experiência, níveis, força, defesa e aumento de vida.
 - Moedas, inventário básico, arma equipada, coleta e relíquias.
@@ -25,7 +25,7 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Progresso do mapa persistido no arquivo de salvamento.
 - Regiões conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas, Mansão Abandonada, Pântano dos Gambás e Fortaleza Negra.
 - Floresta Gagongo, área secreta acessada por interação com um marco escondido após desbloquear Investida; arena de sobrevivência infinita contra macacos duelistas.
-- Cenário exclusivo de Gagongo em SVG pixelado, sprites de macacos, acessórios individuais, placas com nomes, barras de vida e animação ociosa.
+- Cenário exclusivo de Gagongo em SVG pixelado, sprites de macacos, acessórios individuais, placas com nomes, barras de vida e animação ociosa, deslocamento animado, reação ao dano e animação curta de derrota.
 - Onze rivais macacos com aparências, velocidades, resistência e estilos diferentes: Rafa, Andrey, Gabriel, Well, Champola, Ed, Somz, Niquinho, Bida, Ló e KK.
 - Hordas progressivamente mais numerosas e fortes; bônus a cada cinco ondas e recorde pessoal salvo.
 - Laika oferece missão de patrulha; Meg dá dicas e antecipa a conspiração.
@@ -39,4 +39,4 @@ A entrada fica escondida na Floresta Sombria e exige a habilidade Investida. Os 
 
 ## Arte e estado do desenvolvimento
 Os chefes possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base em desenvolvimento, não uma versão final polida.
-A sequência narrativa final, o mapa e a arena secreta foram adicionados ao projeto. Foi feita revisão estática dos arquivos de Gagongo, referências de recursos e contagem de recursos das cenas alteradas. O ambiente desta etapa não possui o executável Godot; portanto, sintaxe carregada pelo engine, colisões em execução, balanceamento e apresentação visual ainda precisam ser confirmados ao abrir o projeto no Godot 4.3+.
+A sequência narrativa final, o mapa e a arena secreta foram adicionados ao projeto. Foi feita revisão estática dos arquivos de Gagongo, referências de recursos e contagem de recursos das cenas alteradas. O protagonista agora recebe feedback visual procedural de movimento e combate; os rivais de Gagongo também têm movimento, reação ao dano e desaparecimento animado ao serem derrotados. O ambiente desta etapa não possui o executável Godot; portanto, sintaxe carregada pelo engine, colisões em execução, balanceamento e apresentação visual ainda precisam ser confirmados ao abrir o projeto no Godot 4.3+.
