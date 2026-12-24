@@ -10,7 +10,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
-	var player := get_tree().get_first_node_in_group("player")
+	var player := get_tree().get_first_node_in_group("player") as CharacterBody2D
 	if player:
 		var distance := player.global_position.x - global_position.x
 		if absf(distance) < 150.0:
