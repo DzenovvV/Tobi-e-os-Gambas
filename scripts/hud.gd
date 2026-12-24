@@ -6,12 +6,24 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = $Margin/VBox/Health
 @onready var xp_bar: ProgressBar = $Margin/VBox/Experience
 @onready var hint_label: Label = $Margin/VBox/Hint
+@onready var quest_label: Label = $Margin/VBox/Quest
 
 func _ready() -> void:
 	GameState.stats_changed.connect(refresh)
 	GameState.inventory_changed.connect(refresh)
+	GameState.quest_changed.connect(_on_quest_changed)
 	refresh()
-	hint_label.text = "A/D mover  •  Espaço saltar  •  Shift esquivar  •  J atacar"
+	hint_label.text = "A/D mover  •  Espaço saltar  •  Shift esquivar  •  J atacar  •  E interagir"
+	refresh_quest()
+
+func _on_quest_changed(_quest_id: String) -> void:
+	refresh_quest()
+
+func refresh_quest() -> void:
+	if GameState.get_quest_state("forest_patrol") == "not_started":
+		quest_label.text = ""
+	else:
+		quest_label.text = "MISSÃO  •  " + GameState.get_quest_status_text("forest_patrol")
 
 func refresh() -> void:
 	level_label.text = "NÍVEL %02d" % GameState.level
