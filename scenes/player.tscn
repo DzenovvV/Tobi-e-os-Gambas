@@ -15,6 +15,7 @@ script = ExtResource("1_player")
 texture = ExtResource("2_tobi")
 texture_filter = 1
 position = Vector2(0, -2)
+scale = Vector2(0.58, 0.58)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -13)
