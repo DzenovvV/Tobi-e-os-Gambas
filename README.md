@@ -31,3 +31,13 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 
 ## Estado do desenvolvimento
 Esta é uma versão de desenvolvimento. O mapa, arte final, animações, conteúdo das regiões, chefes, missões, lojas e balanceamento ainda precisam ser construídos e integrados. O projeto ainda precisa ser aberto e validado no editor/runtime do Godot.
+
+
+## Hierarquia dos chefes e arco principal
+- Chefes organizados por patentes crescentes na cadeia de comando dos gambás.
+- Registro persistente de chefes derrotados no salvamento.
+- Codex de patentes em `scripts/boss_codex.gd`.
+- O Lorde dos Gambás é o antagonista aparente; o verdadeiro manipulador é um coelho exilado da Vila dos Coelhos, que usa os gambás para executar sua vingança e trai o Lorde na reta final.
+- Documento narrativo: `docs/arco_da_traicao.md`.
+
+A hierarquia e o arco narrativo estão definidos, mas os chefes posteriores e a revelação final ainda não foram implementados como fases jogáveis.
