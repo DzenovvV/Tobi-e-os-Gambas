@@ -58,3 +58,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Gambás comuns agora usam estados de patrulha, perseguição, preparação de ataque, golpe e recuperação. O ataque é anunciado antes de acertar, permitindo leitura e esquiva; os inimigos também recebem reação de dano e recuo.
 - HUD recebeu barras de vida e experiência com molduras e cores temáticas, além de sombras nos textos.
 - As mudanças foram publicadas, mas não foram executadas no Godot nesta sessão. É necessário validar scripts, escalas, colisões e sensação de combate no runtime antes de aprovar esta etapa.
+
+## Reconstrução visual — Vila dos Animais
+- O fundo da vila foi separado em um recurso SVG dedicado de 640×360, com céu atmosférico, lua, serras distantes, silhuetas de pinheiros, fachadas em madeira, telhados, janelas iluminadas e lanternas.
+- O cenário agora é composto em painéis repetidos para acompanhar a exploração horizontal, com elementos de primeiro plano, pedras, vegetação e pulsação sutil da iluminação.
+- A mudança substitui o desenho anterior de casas e montanhas por poucos polígonos e retângulos. É uma etapa de reconstrução do cenário, não uma alegação de acabamento final ou de equivalência visual com SOTN.
+- Arquivos desta etapa: `assets/village_background.svg` e `scripts/world.gd`.
