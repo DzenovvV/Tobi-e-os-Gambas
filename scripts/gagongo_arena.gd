@@ -32,6 +32,7 @@ func _ready() -> void:
 
 func _start_next_wave() -> void:
 	wave += 1
+	GameState.record_gagongo_wave(wave)
 	wave_in_progress = true
 	var count := mini(3 + wave, 18)
 	wave_label.text = "GAGONGO  •  ONDA %d" % wave
