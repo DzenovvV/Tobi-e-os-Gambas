@@ -6,6 +6,7 @@ signal ability_unlocked(ability_id: String)
 signal quest_changed(quest_id: String)
 
 var quests: Dictionary = {}
+var defeated_bosses: Array[String] = []
 
 var level := 1
 var experience := 0
@@ -69,6 +70,19 @@ func damage(amount: int) -> void:
 	current_health = maxi(0, current_health - maxi(0, amount))
 	stats_changed.emit()
 
+func register_boss_defeat(boss_id: String) -> void:
+	if boss_id == "" or defeated_bosses.has(boss_id):
+		return
+	defeated_bosses.append(boss_id)
+	inventory_changed.emit()
+	save_game()
+
+func has_defeated_boss(boss_id: String) -> bool:
+	return defeated_bosses.has(boss_id)
+
+func get_boss_rank_progress() -> int:
+	return defeated_bosses.size()
+
 func get_quest_state(quest_id: String) -> String:
 	return str(quests.get(quest_id, {}).get("state", "not_started"))
 
@@ -119,7 +133,7 @@ func save_game() -> void:
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
 		"coins": coins, "max_health": max_health, "current_health": current_health,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
-		"inventory": inventory, "abilities": abilities, "quests": quests
+		"inventory": inventory, "abilities": abilities, "quests": quests, "defeated_bosses": defeated_bosses
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
@@ -142,6 +156,7 @@ func load_game() -> bool:
 	inventory.assign(data.get("inventory", ["Espada enferrujada"]))
 	abilities = data.get("abilities", {})
 	quests = data.get("quests", {})
+	defeated_bosses.assign(data.get("defeated_bosses", []))
 	stats_changed.emit()
 	inventory_changed.emit()
 	return true
