@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/fortress.gd" id="1_background"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/exiled_rabbit.tscn" id="4_boss"]
+
+[sub_resource type="RectangleShape2D" id="SanctumFloor"]
+size = Vector2(1800, 48)
+
+[node name="RabbitSanctum" type="Node2D"]
+script = ExtResource("1_background")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(900, 326)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("SanctumFloor")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(180, 260)
+
+[node name="ExiledRabbit" parent="." instance=ExtResource("4_boss")]
+position = Vector2(1390, 280)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Story" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Panel" type="ColorRect" parent="Story"]
+offset_left = 110.0
+offset_top = 18.0
+offset_right = 530.0
+offset_bottom = 104.0
+color = Color(0.055, 0.035, 0.075, 0.92)
+
+[node name="Dialogue" type="Label" parent="Story/Panel"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 398.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.96, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+text = "Lorde: Você prometeu que Valdora seria nossa...\nCoelho: Eu prometi apenas usar seu exército. Sua ambição foi a chave.\nCoelho: Agora, Lorde, você não passa de mais uma peça descartável."
