@@ -2,21 +2,23 @@
 
 ## O inimigo por trás da guerra
 
-O antagonista final é um coelho exilado da Vila dos Coelhos. Antes dos acontecimentos do jogo, ele foi expulso por atos cruéis, manipulação e por colocar os próprios moradores em perigo. Seu nome e sua aparência definitiva ficam reservados para a revelação narrativa.
+O antagonista final é um coelho exilado da Vila dos Coelhos. Ele foi expulso por atos cruéis, manipulação e por colocar os próprios moradores em perigo. Sua aparência é marcada por vestes escuras, manto vinho e símbolos ritualísticos, contrastando com a capa vermelha de Tobi.
 
-Após o exílio, ele encontrou os gambás e percebeu que poderia usar a força deles como instrumento de vingança. Aproximou-se do Lorde dos Gambás oferecendo planos, informações sobre as vilas e promessas de domínio sobre Valdora.
+Após o exílio, encontrou os gambás e percebeu que poderia usar a força deles como instrumento de vingança. Aproximou-se do Lorde oferecendo planos, informações sobre as vilas e promessas de domínio sobre Valdora.
 
-## A mentira
+## A mentira e as pistas
 
-O coelho convence o Lorde de que a conquista das regiões garantirá poder e segurança para os gambás. Na realidade, ele direciona os ataques para enfraquecer as comunidades que o expulsaram e provocar uma guerra que não conseguiria iniciar sozinho.
+O coelho convence o Lorde de que conquistar as regiões garantirá poder e segurança aos gambás. Na realidade, direciona os ataques para enfraquecer as comunidades que o expulsaram. As patentes dos gambás formam a cadeia de comando da campanha, enquanto pistas encontradas nas regiões e os avisos de Meg antecipam a existência de um conselheiro misterioso.
 
-As patentes dos gambás funcionam como a cadeia de comando dessa campanha. Cada chefe derrotado por Tobi revela uma parte maior da operação e deixa pistas sobre a existência de um conselheiro misterioso.
+## A traição na Fortaleza Negra
 
-## A traição do Lorde
+Quando Tobi derrota o Lorde, ele acredita ter encerrado a guerra. O conselheiro aparece e revela que nunca pretendeu dividir Valdora: usou a ambição do Lorde e o exército dos gambás para executar sua vingança. O Lorde é descartado como uma peça e o coelho assume o confronto.
 
-O Lorde dos Gambás é o grande antagonista aparente durante a maior parte da aventura. Quando Tobi chega à Fortaleza Negra, o coelho revela seu verdadeiro objetivo e trai o Lorde, descartando-o depois de usar seu exército.
+A transição leva Tobi ao Santuário do Exílio, onde o diálogo de revelação abre o confronto final. O coelho luta em duas fases: primeiro invoca sigilos de energia e avança com golpes de sombra; abaixo da metade da vida, acelera os ataques e amplia o alcance das explosões.
 
-A batalha final passa então a ser contra o coelho exilado. O confronto é pessoal: Tobi precisa impedir que a vingança de um único indivíduo destrua as comunidades de Valdora.
+## Desfecho
+
+Ao derrotar o Coelho Exilado, Tobi recebe o Selo do Exílio, desbloqueia Passo das Sombras e conclui a campanha. O estado de conclusão fica gravado junto ao progresso do jogador. A mensagem final registra a libertação de Valdora e a possibilidade de reconstrução das comunidades.
 
 ## Progressão das patentes
 
@@ -27,5 +29,3 @@ A batalha final passa então a ser contra o coelho exilado. O confronto é pesso
 5. General Gambá — Pântano dos Gambás.
 6. Lorde dos Gambás — Fortaleza Negra.
 7. Coelho Exilado — confronto final após a traição.
-
-O Capitão Gambá já existe como primeiro chefe implementado. A lista define a ordem narrativa; os demais chefes ainda precisam ser construídos no jogo.
