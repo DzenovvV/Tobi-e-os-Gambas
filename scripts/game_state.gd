@@ -16,6 +16,9 @@ var equipped_weapon := "Espada enferrujada"
 var inventory: Array[String] = ["Espada enferrujada"]
 var abilities: Dictionary = {}
 
+func _ready() -> void:
+	load_game()
+
 func add_experience(amount: int) -> void:
 	if amount <= 0:
 		return
@@ -51,7 +54,7 @@ func has_ability(ability_id: String) -> bool:
 	return abilities.get(ability_id, false)
 
 func add_item(item_name: String) -> void:
-	if not inventory.has(item_name):
+	if item_name != "" and not inventory.has(item_name):
 		inventory.append(item_name)
 		inventory_changed.emit()
 
