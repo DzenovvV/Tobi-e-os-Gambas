@@ -23,7 +23,8 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Habilidade de mobilidade que remove uma barreira antiga.
 - Duas áreas conectadas: Vila dos Animais e Floresta Sombria, com transição de ida e retorno.
 - NPC Laika com diálogo, missão de patrulha, objetivos de combate e recompensa.
-- Primeiro chefe: Capitão Gambá, com preparação de investida, investida rápida, recuperação, barra de vida e recompensas próprias.
+- Chefes da Floresta Sombria: Sargento Gambá (mini-chefe com defesa, golpe telegrafado e recuperação) e Capitão Gambá (investida, recuperação e recompensas próprias).
+- Patentes de chefes registradas no progresso salvo; derrotas do Sargento e do Capitão atualizam a hierarquia.
 - Rastreamento de missão na HUD e persistência do progresso no arquivo de salvamento.
 - HUD com vida, experiência, nível, moedas e arma.
 - Ponto de salvamento com recuperação de vida e arquivo local.
@@ -41,3 +42,9 @@ Esta é uma versão de desenvolvimento. O mapa, arte final, animações, conteú
 - Documento narrativo: `docs/arco_da_traicao.md`.
 
 A hierarquia e o arco narrativo estão definidos, mas os chefes posteriores e a revelação final ainda não foram implementados como fases jogáveis.
+
+
+### Novo conteúdo da Floresta Sombria
+- Sargento Gambá integrado antes do Capitão Gambá, com padrão de combate próprio: aproximação, preparação defensiva, golpe de avanço e recuperação.
+- Recompensas do Sargento: experiência, moedas, distintivo e desbloqueio registrado.
+- O Sargento é o primeiro chefe da cadeia de patentes; o Capitão permanece como o próximo confronto da região.
