@@ -1,0 +1,96 @@
+extends CharacterBody2D
+
+const GRAVITY := 1050.0
+const MAX_HEALTH := 420
+const BOSS_ID := "lieutenant_gamba"
+
+var health := MAX_HEALTH
+var player: CharacterBody2D
+var state := "approach"
+var timer := 0.0
+var facing := -1
+var hit_cooldown := 0.0
+var defeated_once := false
+
+func _ready() -> void:
+	add_to_group("boss")
+	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	queue_redraw()
+
+func _physics_process(delta: float) -> void:
+	if defeated_once:
+		return
+	if player == null or not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if player == null:
+		return
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	timer -= delta
+	hit_cooldown = maxf(0.0, hit_cooldown - delta)
+	var dx := player.global_position.x - global_position.x
+	if absf(dx) > 290.0 and state == "approach":
+		velocity.x = move_toward(velocity.x, 0.0, 220.0 * delta)
+		move_and_slide()
+		return
+	if absf(dx) > 1.0:
+		facing = 1 if dx > 0.0 else -1
+	match state:
+		"approach":
+			velocity.x = move_toward(velocity.x, facing * 52.0, 220.0 * delta)
+			if absf(dx) < 145.0:
+				state = "leap_windup"
+				timer = 0.7
+				velocity.x = 0.0
+		"leap_windup":
+			velocity.x = move_toward(velocity.x, 0.0, 300.0 * delta)
+			if timer <= 0.0:
+				state = "leap"
+				velocity.y = -390.0
+				velocity.x = facing * 105.0
+				timer = 0.85
+		"leap":
+			velocity.x = move_toward(velocity.x, facing * 55.0, 90.0 * delta)
+			if is_on_floor() and timer < 0.65:
+				state = "impact"
+				timer = 0.42
+				velocity.x = 0.0
+		"impact":
+			velocity.x = 0.0
+			if absf(dx) < 78.0 and hit_cooldown <= 0.0:
+				if player.has_method("take_damage"):
+					player.take_damage(22)
+				hit_cooldown = 1.1
+			if timer <= 0.0:
+				state = "recover"
+				timer = 0.85
+		"recover":
+			velocity.x = move_toward(velocity.x, 0.0, 300.0 * delta)
+			if timer <= 0.0:
+				state = "approach"
+	move_and_slide()
+	queue_redraw()
+
+func take_damage(amount: int) -> void:
+	if defeated_once:
+		return
+	health = maxi(0, health - amount)
+	if health <= 0:
+		defeated_once = true
+		GameState.register_boss_defeat(BOSS_ID)
+		GameState.add_experience(300)
+		GameState.add_coins(145)
+		GameState.add_item("Medalha do Tenente Gambá")
+		GameState.unlock_ability("mountain_breaker")
+		queue_free()
+	else:
+		queue_redraw()
+
+func _draw() -> void:
+	var width := 82.0
+	draw_rect(Rect2(-width / 2.0, -61.0, width, 7.0), Color("#241d20"))
+	draw_rect(Rect2(-width / 2.0, -61.0, width * float(health) / float(MAX_HEALTH), 7.0), Color("#c65355"))
+	if state == "leap_windup":
+		draw_rect(Rect2(-20.0, -69.0, 40.0, 3.0), Color("#e4b45f"))
+	if state == "impact":
+		draw_circle(Vector2(0, 5), 22.0, Color(0.75, 0.58, 0.31, 0.22))
