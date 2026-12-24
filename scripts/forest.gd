@@ -1,26 +1,31 @@
 extends Node2D
-
+# Floresta Sombria — profundidade em camadas, raízes e vegetação pixelada.
 func _draw() -> void:
-	draw_rect(Rect2(-100, 0, 2100, 360), Color("#101b1c"))
-	# Névoa distante e copas em planos de profundidade.
-	for i in range(18):
-		var x := i * 118 - 35
-		var h := 115 + ((i * 43) % 95)
-		draw_rect(Rect2(x, 270 - h, 18, h), Color("#1a302b"))
-		draw_rect(Rect2(x - 22, 245 - h, 62, 38), Color("#203b32"))
-		draw_rect(Rect2(x - 12, 220 - h, 42, 34), Color("#29483a"))
-		draw_rect(Rect2(x + 5, 275 - h, 4, 28), Color("#536044"))
-	# Troncos e raízes próximos da trilha.
-	for i in range(10):
-		var x := i * 205 + 80
-		draw_rect(Rect2(x, 175, 13, 127), Color("#332d26"))
-		draw_rect(Rect2(x - 14, 190, 42, 12), Color("#493c2d"))
-		draw_rect(Rect2(x - 9, 292, 30, 10), Color("#5a4933"))
-	# Solo úmido com musgo.
-	draw_rect(Rect2(0, 302, 1800, 24), Color("#283b30"))
+	draw_rect(Rect2(-100, 0, 2100, 360), Color("#0d1719"))
+	for i in range(22):
+		var x := i * 94 - 40
+		var h := 100 + ((i * 43) % 100)
+		draw_rect(Rect2(x, 270 - h, 14, h), Color("#172b29"))
+		draw_rect(Rect2(x - 20, 236 - h, 58, 32), Color("#203b32"))
+		draw_rect(Rect2(x - 12, 210 - h, 42, 30), Color("#29483a"))
+		draw_rect(Rect2(x - 2, 218 - h, 8, 7), Color("#496044"))
+	for i in range(11):
+		var x := i * 185 + 55
+		var w := 18 + (i % 3) * 5
+		draw_rect(Rect2(x, 116, w, 190), Color("#302720"))
+		draw_rect(Rect2(x + 4, 122, 5, 172), Color("#59412d"))
+		draw_rect(Rect2(x - 14, 190, 48, 12), Color("#46362a"))
+		draw_rect(Rect2(x - 8, 292, 38, 10), Color("#72513a"))
+	for i in range(28):
+		var x := (i * 67) % 1780
+		var y := 270 + (i % 4) * 7
+		draw_rect(Rect2(x, y, 8, 18), Color("#344d37"))
+		draw_rect(Rect2(x - 5, y + 5, 18, 8), Color("#49613d"))
+		if i % 3 == 0:
+			draw_rect(Rect2(x + 3, y - 7, 5, 7), Color("#c28b55"))
+			draw_rect(Rect2(x + 1, y - 9, 9, 3), Color("#9e5946"))
+	draw_rect(Rect2(0, 302, 1800, 58), Color("#202c25"))
+	draw_rect(Rect2(0, 302, 1800, 5), Color("#64704a"))
 	for x in range(0, 1800, 32):
-		draw_rect(Rect2(x, 302, 28, 4), Color("#526344"))
-		draw_rect(Rect2(x + 7, 313, 13, 3), Color("#172822"))
-	for i in range(12):
-		var x := 65 + i * 143
-		draw_rect(Rect2(x, 258 + (i % 3) * 8, 3, 10), Color("#b2a16a"))
+		draw_rect(Rect2(x, 310, 28, 5), Color("#40513a"))
+		draw_rect(Rect2(x + 7, 324, 13, 3), Color("#17221d"))
