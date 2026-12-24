@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/exiled_rabbit.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/exiled_rabbit.svg" id="2_sprite"]
+
+[sub_resource type="RectangleShape2D" id="BossShape"]
+size = Vector2(34, 52)
+
+[node name="ExiledRabbit" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_boss")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+texture_filter = 1
+position = Vector2(0, -42)
+scale = Vector2(1.65, 1.65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("BossShape")
