@@ -45,3 +45,10 @@ A entrada fica escondida na Floresta Sombria e exige a habilidade Investida. Os 
 ## Arte e estado do desenvolvimento
 Os chefes possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base em desenvolvimento, não uma versão final polida.
 A sequência narrativa final, o mapa e a arena secreta foram adicionados ao projeto. Foi feita revisão estática dos arquivos de Gagongo, referências de recursos e contagem de recursos das cenas alteradas. O protagonista agora recebe feedback visual procedural de movimento e combate; os rivais de Gagongo também têm movimento, reação ao dano e desaparecimento animado ao serem derrotados. O ambiente desta etapa não possui o executável Godot; portanto, sintaxe carregada pelo engine, colisões em execução, balanceamento e apresentação visual ainda precisam ser confirmados ao abrir o projeto no Godot 4.3+.
+
+
+## Revisão de qualidade — biblioteca e combate
+- A Mansão Abandonada recebeu uma nova passagem de cenário: janelas ogivais com vitrais, colunas com capitéis e bases, frisos, quadros, estantes com lombadas variadas, lustre, arandelas, mesa, poltrona, tapete ornamental, primeiro plano e partículas de poeira animadas.
+- O protagonista recebeu melhorias de resposta de controle: buffer de pulo, tolerância curta ao sair de plataformas (coyote time), salto variável ao soltar o botão e buffer de ataque.
+- O combate agora encadeia uma sequência de três golpes, com alcance e dano crescentes no golpe final e efeito visual distinto.
+- Esta etapa altera arquivos do projeto, mas ainda precisa de execução e inspeção no Godot 4.3+ para validar a apresentação, o carregamento e o balanceamento. Não representa a conclusão do acabamento visual ou da jogabilidade.
