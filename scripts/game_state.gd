@@ -9,6 +9,7 @@ var quests: Dictionary = {}
 var defeated_bosses: Array[String] = []
 var visited_regions: Dictionary = {}
 var game_completed := false
+var best_gagongo_wave := 0
 
 var level := 1
 var experience := 0
@@ -29,7 +30,8 @@ const REGION_NAMES := {
 	"AbandonedManor": "Mansão Abandonada",
 	"SkunkSwamp": "Pântano dos Gambás",
 	"BlackFortress": "Fortaleza Negra",
-	"RabbitSanctum": "Santuário do Exílio"
+	"RabbitSanctum": "Santuário do Exílio",
+	"GagongoForest": "Floresta Gagongo"
 }
 const BOSS_NAMES := {
 	"sergeant_gamba": "Sargento Gambá",
@@ -61,10 +63,18 @@ func get_map_status_text() -> String:
 	for boss_id in BOSS_NAMES:
 		var status := "✓" if has_defeated_boss(boss_id) else "—"
 		lines.append("%s %s" % [status, BOSS_NAMES[boss_id]])
+	lines.append("")
+	lines.append("GAGONGO • recorde: onda %d" % best_gagongo_wave)
 	if game_completed:
 		lines.append("")
 		lines.append("CAMPANHA CONCLUÍDA")
 	return "\n".join(lines)
+
+func record_gagongo_wave(value: int) -> void:
+	if value > best_gagongo_wave:
+		best_gagongo_wave = value
+		save_game()
+		inventory_changed.emit()
 
 func add_experience(amount: int) -> void:
 	if amount <= 0:
@@ -185,7 +195,7 @@ func save_game() -> void:
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
-		"game_completed": game_completed
+		"best_gagongo_wave": best_gagongo_wave, "game_completed": game_completed
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
@@ -210,6 +220,7 @@ func load_game() -> bool:
 	quests = data.get("quests", {})
 	defeated_bosses.assign(data.get("defeated_bosses", []))
 	visited_regions = data.get("visited_regions", {})
+	best_gagongo_wave = int(data.get("best_gagongo_wave", 0))
 	game_completed = bool(data.get("game_completed", false))
 	stats_changed.emit()
 	inventory_changed.emit()
