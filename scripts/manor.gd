@@ -25,7 +25,7 @@ func _draw_backdrop() -> void:
 	draw_rect(Rect2(0, 0, 1800, 360), WALL)
 	draw_rect(Rect2(0, 0, 1800, 300), Color("#302731"))
 	for y in range(0, 300, 24):
-		for x in range((y / 24 % 2) * 20, 1800, 40):
+		for x in range((int(y / 24) % 2) * 20, 1800, 40):
 			draw_rect(Rect2(x, y, 38, 21), Color("#3b3039"))
 			draw_rect(Rect2(x, y + 20, 38, 2), Color("#211d27"))
 	# Profundidade no alto, como vigas de uma biblioteca antiga.
@@ -68,7 +68,7 @@ func _draw_shelves(x: int, y: int, w: int, h: int) -> void:
 			var bw := 9 + ((bx + row * 7) % 13)
 			var bh := 24 + ((bx * 3 + row * 11) % 18)
 			var colors := [Color("#6c3934"), Color("#9a7146"), Color("#354b50"), Color("#51384e"), Color("#b08a58"), Color("#39443b")]
-			var c: Color = colors[(bx / 7 + row) % colors.size()]
+			var c: Color = colors[(int(bx / 7) + row) % colors.size()]
 			draw_rect(Rect2(bx, yy + 43 - bh, bw, bh), c)
 			draw_rect(Rect2(bx + 2, yy + 43 - bh + 3, 2, bh - 7), Color("#d0a36a", 0.55))
 			bx += bw + 3
