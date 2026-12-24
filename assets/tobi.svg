@@ -1,19 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" shape-rendering="crispEdges">
-<rect width="32" height="40" fill="none"/>
-<!-- orelhas -->
-<rect x="7" y="1" width="7" height="15" fill="#e6dfd0"/><rect x="9" y="3" width="3" height="10" fill="#9c674f"/>
-<rect x="18" y="0" width="7" height="16" fill="#e6dfd0"/><rect x="20" y="2" width="3" height="11" fill="#9c674f"/>
-<!-- cabeça e pelagem -->
-<rect x="6" y="10" width="20" height="15" fill="#f0eadb"/><rect x="4" y="15" width="24" height="8" fill="#f0eadb"/>
-<rect x="6" y="11" width="8" height="6" fill="#a87558"/><rect x="18" y="10" width="7" height="7" fill="#a87558"/>
-<rect x="8" y="17" width="5" height="3" fill="#a87558"/><rect x="20" y="17" width="4" height="3" fill="#a87558"/>
-<rect x="11" y="18" width="2" height="2" fill="#17191a"/><rect x="21" y="18" width="2" height="2" fill="#17191a"/>
-<rect x="15" y="21" width="3" height="2" fill="#55443b"/>
-<!-- capa vinho -->
-<rect x="7" y="25" width="18" height="10" fill="#762c3b"/><rect x="5" y="28" width="22" height="7" fill="#642333"/>
-<rect x="8" y="34" width="5" height="4" fill="#4b202b"/><rect x="20" y="34" width="5" height="4" fill="#4b202b"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" shape-rendering="crispEdges">
+<rect width="64" height="72" fill="none"/>
+<!-- sombra projetada -->
+<rect x="13" y="66" width="39" height="3" fill="#111018" opacity=".65"/>
+<!-- orelha traseira -->
+<path d="M15 5h10v7h4v17h-5v-6h-5v-8h-4z" fill="#e8dfd0"/>
+<path d="M19 8h4v16h-4zM23 20h3v7h-3z" fill="#9b634e"/>
+<path d="M17 7h3v13h-3z" fill="#fff8e9"/>
+<!-- orelha dianteira -->
+<path d="M34 2h12v6h4v21h-5v-5h-6v-8h-5z" fill="#eee7d9"/>
+<path d="M39 6h4v16h-4zM43 20h4v7h-4z" fill="#a56e54"/>
+<path d="M36 5h3v13h-3z" fill="#fff9ed"/>
+<!-- cabeça e juba -->
+<path d="M13 24h6v-5h8v-4h15v4h8v6h5v15h-4v8h-8v4H23v-4h-7v-7h-4z" fill="#e9e2d4"/>
+<path d="M16 25h6v-4h7v-4h12v4h7v5h5v12h-4v7h-7v4H24v-4h-7v-7h-3z" fill="#f5efe2"/>
+<!-- manchas características -->
+<path d="M17 25h8v-4h8v5h-4v7h-7v5h-6v-7h-3v-4h4z" fill="#a9775b"/>
+<path d="M37 20h8v4h5v8h-5v5h-7v-5h-4v-7h3z" fill="#9d6b51"/>
+<path d="M19 25h5v5h-5zM40 23h5v5h-5z" fill="#c18d6d"/>
+<!-- focinho -->
+<path d="M24 35h17v7h-5v4H27v-4h-4v-5h1z" fill="#f4eadb"/>
+<rect x="27" y="34" width="3" height="3" fill="#17191d"/>
+<rect x="39" y="34" width="3" height="3" fill="#17191d"/>
+<rect x="32" y="41" width="5" height="3" fill="#5c433b"/>
+<rect x="30" y="44" width="8" height="2" fill="#c99a83"/>
+<!-- tufos laterais -->
+<path d="M12 32h4v7h-3v6h-3v-9h2zM49 34h5v8h-3v5h-4v-7h2z" fill="#e9e2d4"/>
+<!-- pescoço e roupa -->
+<path d="M24 49h18v6h7v9H16v-8h8z" fill="#4b2934"/>
+<path d="M20 52h8v5h-5v8h-5v-7h2z" fill="#7c3446"/>
+<path d="M40 51h6v7h5v8h-7v-6h-5z" fill="#682b3b"/>
+<!-- capa vinho com dobras -->
+<path d="M19 54h27l5 5-3 10H14l2-9z" fill="#742b3c"/>
+<path d="M18 59h8v10h-9zM29 56h6v13h-6zM40 57h7v12h-7z" fill="#8d3a4b"/>
+<path d="M17 66h7v3h-8zM31 67h5v2h-5zM42 66h7v3h-8z" fill="#4a202d"/>
+<path d="M23 54h4v8h-4zM37 54h3v8h-3z" fill="#b65b60"/>
+<!-- cinto e fivela -->
+<rect x="19" y="62" width="27" height="3" fill="#33252a"/>
+<rect x="30" y="61" width="7" height="5" fill="#c49a5d"/>
+<rect x="32" y="62" width="3" height="3" fill="#f0d18a"/>
 <!-- botas -->
-<rect x="8" y="36" width="6" height="3" fill="#392b29"/><rect x="19" y="36" width="6" height="3" fill="#392b29"/>
-<!-- espada -->
-<rect x="27" y="19" width="2" height="13" fill="#c7d0ce"/><rect x="26" y="30" width="4" height="2" fill="#9b7146"/>
+<path d="M19 67h9v3H16v-2h3zM39 67h9v3h-12v-2h3z" fill="#30252a"/>
+<rect x="17" y="69" width="11" height="2" fill="#15141a"/>
+<rect x="38" y="69" width="11" height="2" fill="#15141a"/>
+<!-- espada e guarda -->
+<path d="M53 35h3v25h-3z" fill="#aebfc5"/>
+<path d="M54 34h2v24h-2z" fill="#edf4ed"/>
+<rect x="49" y="57" width="11" height="3" fill="#b88b50"/>
+<rect x="53" y="60" width="3" height="7" fill="#55352c"/>
+<rect x="52" y="67" width="5" height="2" fill="#c49a5d"/>
+<!-- brilho e detalhes -->
+<rect x="21" y="27" width="3" height="2" fill="#e4b28a"/>
+<rect x="42" y="25" width="3" height="2" fill="#d9a17d"/>
+<rect x="25" y="51" width="3" height="2" fill="#d9a15b"/>
+<rect x="45" y="59" width="2" height="5" fill="#c76b70"/>
 </svg>
