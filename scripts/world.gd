@@ -1,37 +1,51 @@
 extends Node2D
-# Vila dos Animais — fachadas de madeira, telhados e pedra em pixel art.
+
+const BACKDROP: Texture2D = preload("res://assets/village_background.svg")
+const WORLD_WIDTH := 1920.0
+const TILE_WIDTH := 640.0
+
+var ambience_time := 0.0
+
 func _ready() -> void:
 	$Player.add_to_group("player")
 	queue_redraw()
+
+func _process(delta: float) -> void:
+	ambience_time += delta
+	queue_redraw()
+
 func _draw() -> void:
-	draw_rect(Rect2(-100, 0, 2000, 360), Color("#18232b"))
-	for i in range(8):
-		var x := i * 260 - 70
-		draw_polygon(PackedVector2Array([Vector2(x, 286), Vector2(x + 115, 145 + (i % 3) * 18), Vector2(x + 235, 286)]), PackedColorArray([Color("#263b3b")]))
-	for i in range(6):
-		var x := i * 310 + 25
-		var y := 118 + (i % 2) * 28
-		draw_rect(Rect2(x + 12, y + 38, 190, 150), Color("#171923"))
-		draw_rect(Rect2(x + 20, y + 44, 174, 138), Color("#604331"))
-		for beam in range(4):
-			draw_rect(Rect2(x + 35 + beam * 42, y + 52, 8, 130), Color("#39272a"))
-		draw_polygon(PackedVector2Array([Vector2(x, y + 48), Vector2(x + 108, y - 32), Vector2(x + 216, y + 48)]), PackedColorArray([Color("#75433a")]))
-		draw_rect(Rect2(x + 87, y + 106, 42, 76), Color("#211b25"))
-		draw_rect(Rect2(x + 94, y + 113, 28, 62), Color("#a66b42"))
-		for wx in [x + 42, x + 145]:
-			draw_rect(Rect2(wx, y + 75, 30, 34), Color("#211b25"))
-			draw_rect(Rect2(wx + 4, y + 79, 22, 26), Color("#e2a45d"))
-			draw_rect(Rect2(wx + 13, y + 79, 4, 26), Color("#51342e"))
-		draw_rect(Rect2(x + 18, y + 180, 178, 7), Color("#b18a58"))
-	for x in range(150, 1800, 360):
-		draw_rect(Rect2(x, 88, 5, 45), Color("#33272a"))
-		draw_rect(Rect2(x - 8, 124, 21, 7), Color("#9c754b"))
-		draw_rect(Rect2(x - 5, 101, 15, 24), Color("#d28b4a"))
-		draw_rect(Rect2(x - 2, 105, 9, 15), Color("#ffe0a0"))
-	draw_rect(Rect2(0, 302, 1800, 58), Color("#292b30"))
-	draw_rect(Rect2(0, 302, 1800, 6), Color("#b18b5e"))
-	for y in range(310, 360, 24):
-		for x in range((int(y / 24) % 2) * 24, 1800, 48):
-			draw_rect(Rect2(x, y, 45, 20), Color("#56504a"))
-			draw_rect(Rect2(x + 2, y + 2, 41, 2), Color("#807064"))
-			draw_rect(Rect2(x, y + 20, 45, 3), Color("#1c2028"))
+	# Three connected painted panels keep the village continuous as the camera travels.
+	for panel in range(3):
+		draw_texture(BACKDROP, Vector2(float(panel) * TILE_WIDTH, 0.0))
+
+	# A darker near-ground silhouette gives the scene depth without hiding collision.
+	for x in range(0, int(WORLD_WIDTH), 160):
+		var phase := float(x) * 0.031
+		var sway := sin(ambience_time * 1.3 + phase) * 1.4
+		draw_colored_polygon(
+			PackedVector2Array([
+				Vector2(x, 303), Vector2(x + 14, 282 + sway),
+				Vector2(x + 29, 303), Vector2(x + 47, 287 - sway),
+				Vector2(x + 66, 303)
+			]),
+			Color("#26392f")
+		)
+
+	# Foreground stones, weeds and broken fence posts are placed on a coarse pixel grid.
+	for x in range(35, int(WORLD_WIDTH), 93):
+		var offset := int(x / 93) % 3
+		draw_rect(Rect2(x, 315 + offset * 8, 24, 4), Color("#777064"))
+		draw_rect(Rect2(x + 3, 312 + offset * 8, 15, 2), Color("#a28a69"))
+		draw_rect(Rect2(x + 35, 297, 3, 9), Color("#526447"))
+		draw_rect(Rect2(x + 39, 293, 4, 13), Color("#344b38"))
+
+	# Warm pools of light beneath the lanterns.
+	for x in [15, 205, 402, 620, 655, 845, 1042, 1260, 1295, 1485, 1682, 1900]:
+		var pulse := 0.88 + 0.12 * sin(ambience_time * 2.2 + float(x))
+		draw_circle(Vector2(float(x), 231), 13.0, Color(1.0, 0.67, 0.32, 0.035 * pulse))
+		draw_circle(Vector2(float(x), 231), 5.0, Color(1.0, 0.76, 0.45, 0.055 * pulse))
+
+	# Ground lip and a crisp highlight establish a consistent platform edge.
+	draw_rect(Rect2(0, 300, WORLD_WIDTH, 3), Color("#c0a078"))
+	draw_rect(Rect2(0, 303, WORLD_WIDTH, 2), Color("#171f26"))
