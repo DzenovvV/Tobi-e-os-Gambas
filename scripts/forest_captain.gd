@@ -6,6 +6,8 @@ const GRAVITY := 950.0
 const WALK_SPEED := 48.0
 const CHARGE_SPEED := 190.0
 const MAX_HEALTH := 320
+const BOSS_ID := "captain_gamba"
+const BOSS_RANK := "Capitão"
 
 var health := MAX_HEALTH
 var player: CharacterBody2D
@@ -72,6 +74,7 @@ func take_damage(amount: int) -> void:
 	health = maxi(0, health - amount)
 	if health <= 0:
 		defeated_once = true
+		GameState.register_boss_defeat(BOSS_ID)
 		GameState.add_experience(220)
 		GameState.add_coins(100)
 		GameState.add_item("Insígnia do Capitão Gambá")
