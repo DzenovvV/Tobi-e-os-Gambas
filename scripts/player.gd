@@ -31,6 +31,7 @@ func _ready() -> void:
 	_register_key_action("jump", KEY_SPACE)
 	_register_key_action("dodge", KEY_SHIFT)
 	_register_key_action("attack", KEY_J)
+	_register_key_action("interact", KEY_E)
 
 func _register_key_action(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -96,4 +97,5 @@ func take_damage(amount: int) -> void:
 	invulnerable_left = 0.65
 	health_changed.emit(health, max_health)
 	if health == 0:
+		GameState.current_health = GameState.max_health
 		get_tree().reload_current_scene()
