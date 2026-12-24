@@ -21,10 +21,13 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Moedas, inventário básico e arma equipada.
 - Coleta de moedas, cura, experiência e relíquias.
 - Habilidade de mobilidade que remove uma barreira antiga.
-- Áreas conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas e Mansão Abandonada, com transições e acesso progressivo.
+- Áreas conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas, Mansão Abandonada, Pântano dos Gambás e Fortaleza Negra, com transições e acesso progressivo.
 - NPC Laika com diálogo, missão de patrulha, objetivos de combate e recompensa.
 - Chefes da Floresta Sombria: Sargento Gambá (mini-chefe com defesa, golpe telegrafado e recuperação) e Capitão Gambá (investida, recuperação e recompensas próprias).
 - Tenente Gambá nas Montanhas Rochosas, com salto de ataque, impacto em área, janela de recuperação e recompensa exclusiva.
+- Comandante Gambá na Mansão, com golpe de varredura e investidas.
+- General Gambá no Pântano, com explosão de esporos e investida venenosa.
+- Lorde dos Gambás na Fortaleza Negra, com combo de ataques e golpe de impacto em área.
 - Comandante Gambá na Mansão Abandonada, com golpe de varredura, investida e defesa reforçada.
 - Meg como conselheira na entrada da Mansão, com dicas de combate e pistas sobre o coelho exilado.
 - Nova região com arquitetura gótica, sentinelas e saída selada para o Pântano dos Gambás.
@@ -33,6 +36,10 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - HUD com vida, experiência, nível, moedas e arma.
 - Ponto de salvamento com recuperação de vida e arquivo local.
 - Estado persistente salvo em `user://tobi_save.cfg`.
+
+## Identidade visual dos chefes
+- Sargento, Capitão, Tenente, Comandante, General e Lorde agora possuem sprites próprios com armaduras, insígnias, paletas e silhuetas distintas.
+- Os quatro primeiros sprites foram conectados às respectivas cenas de chefe; General e Lorde também possuem arte exclusiva.
 
 ## Estado do desenvolvimento
 Esta é uma versão de desenvolvimento. O mapa, arte final, animações, conteúdo das regiões, chefes, missões, lojas e balanceamento ainda precisam ser construídos e integrados. O projeto ainda precisa ser aberto e validado no editor/runtime do Godot.
