@@ -13,6 +13,9 @@ signal defeated(enemy: Node)
 var player: Node2D
 var attack_cooldown := 0.0
 var hurt_flash := 0.0
+var max_health := 42
+var animation_time := 0.0
+var name_tag: Label
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -20,6 +23,17 @@ var hurt_flash := 0.0
 func _ready() -> void:
 	add_to_group("gagongo_monkeys")
 	player = get_tree().get_first_node_in_group("player") as Node2D
+	max_health = health
+	name_tag = Label.new()
+	name_tag.text = monkey_name
+	name_tag.position = Vector2(-38, -72.0 * body_scale.y)
+	name_tag.size = Vector2(76, 12)
+	name_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_tag.add_theme_font_size_override("font_size", 8)
+	name_tag.add_theme_color_override("font_color", Color("#fff0d9"))
+	name_tag.add_theme_color_override("font_outline_color", Color("#1b1714"))
+	name_tag.add_theme_constant_override("outline_size", 2)
+	add_child(name_tag)
 	sprite.modulate = body_color
 	sprite.scale = body_scale
 	var hitbox := RectangleShape2D.new()
@@ -29,6 +43,8 @@ func _ready() -> void:
 	queue_redraw()
 
 func _physics_process(delta: float) -> void:
+	animation_time += delta
+	sprite.position.y = -28.0 + sin(animation_time * 5.0) * 1.2
 	if not is_instance_valid(player):
 		return
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
@@ -45,11 +61,15 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health -= amount
 	hurt_flash = 0.12
+	queue_redraw()
 	if health <= 0:
 		defeated.emit(self)
 		queue_free()
 
 func _draw() -> void:
+	var bar_width := 30.0 * body_scale.x
+	draw_rect(Rect2(-bar_width * 0.5, -65.0 * body_scale.y, bar_width, 4), Color("#211b18"))
+	draw_rect(Rect2(-bar_width * 0.5 + 1, -64.0 * body_scale.y, (bar_width - 2) * clampf(float(health) / float(max_health), 0.0, 1.0), 2), Color("#d96a55"))
 	# Acessórios em blocos para diferenciar cada rival sem perder a leitura pixel art.
 	if monkey_name == "Rafa":
 		draw_rect(Rect2(-8, -20, 16, 7), Color("#e0b28a"))
