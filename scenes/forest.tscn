@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/forest.gd" id="1_forest"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/forest_captain.tscn" id="7_boss"]
 [ext_resource type="PackedScene" path="res://scenes/forest_sergeant.tscn" id="8_sergeant"]
 [ext_resource type="PackedScene" path="res://scenes/ranked_room_exit.tscn" id="9_ranked_exit"]
+[ext_resource type="PackedScene" path="res://scenes/gagongo_portal.tscn" id="10_gagongo"]
 
 [sub_resource type="RectangleShape2D" id="ForestFloor"]
 size = Vector2(1800, 48)
@@ -40,6 +41,9 @@ destination_label = "Vila dos Animais"
 position = Vector2(720, 288)
 pickup_type = "experience"
 amount = 65
+
+[node name="GagongoHiddenTrail" parent="." instance=ExtResource("10_gagongo")]
+position = Vector2(1080, 302)
 
 [node name="ForestCoins" parent="." instance=ExtResource("6_pickup")]
 position = Vector2(1120, 288)
