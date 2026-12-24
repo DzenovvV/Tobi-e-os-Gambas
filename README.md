@@ -13,6 +13,7 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Shift: esquivar
 - J: atacar
 - E: interagir
+- M: abrir/fechar o mapa de Valdora
 
 ## Conteúdo implementado no repositório
 - Movimento, pulo, esquiva e ataque corpo a corpo.
@@ -20,17 +21,15 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Experiência, níveis, força, defesa e aumento de vida.
 - Moedas, inventário básico, arma equipada, coleta e relíquias.
 - Habilidade de mobilidade e barreiras de progressão.
+- Mapa de Valdora com sete áreas, registro automático das regiões visitadas e acompanhamento dos chefes derrotados.
+- Progresso do mapa persistido no arquivo de salvamento.
 - Regiões conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas, Mansão Abandonada, Pântano dos Gambás e Fortaleza Negra.
 - Laika oferece missão de patrulha; Meg dá dicas e antecipa a conspiração.
 - Cadeia de chefes: Sargento, Capitão, Tenente, Comandante, General e Lorde dos Gambás.
-- Chefes possuem padrões próprios, recompensas e registro persistente de derrotas.
 - O Lorde derrotado aciona a cena da traição e leva ao Santuário do Exílio.
-- Coelho Exilado como chefe final em duas fases, com sigilos de energia, investidas sombrias e aumento de agressividade na segunda fase.
+- Coelho Exilado como chefe final em duas fases.
 - Desfecho com recompensa, habilidade Passo das Sombras e estado de campanha concluída salvo em `user://tobi_save.cfg`.
-- HUD e ponto de salvamento.
 
-## Arte dos chefes
-Os seis comandantes gambás e o Coelho Exilado possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base jogável em desenvolvimento, não uma versão final polida.
-
-## Estado do desenvolvimento
-A sequência narrativa final e o chefe final foram adicionados ao projeto. Ainda é necessário abrir e executar no Godot 4.3+ para validar sintaxe, colisões, balanceamento, transições e apresentação visual. Não houve validação de runtime neste ambiente.
+## Arte e estado do desenvolvimento
+Os chefes possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base em desenvolvimento, não uma versão final polida.
+A sequência narrativa final e o mapa foram adicionados ao projeto. Ainda é necessário abrir e executar no Godot 4.3+ para validar sintaxe, colisões, balanceamento, transições e apresentação visual. Não houve validação de runtime neste ambiente.
