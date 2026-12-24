@@ -7,63 +7,30 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 2. Clone ou baixe este repositório.
 3. No Godot, importe a pasta do projeto e execute `project.godot`.
 
-## Controles atuais
+## Controles
 - A / D ou setas: mover
 - Espaço: pular
 - Shift: esquivar
 - J: atacar
-- E: interagir com pontos de salvamento
+- E: interagir
 
-## Sistemas já implementados
+## Conteúdo implementado no repositório
 - Movimento, pulo, esquiva e ataque corpo a corpo.
-- Inimigo com perseguição, dano de contato e vida.
+- Inimigos com perseguição, dano de contato e vida.
 - Experiência, níveis, força, defesa e aumento de vida.
-- Moedas, inventário básico e arma equipada.
-- Coleta de moedas, cura, experiência e relíquias.
-- Habilidade de mobilidade que remove uma barreira antiga.
-- Áreas conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas, Mansão Abandonada, Pântano dos Gambás e Fortaleza Negra, com transições e acesso progressivo.
-- NPC Laika com diálogo, missão de patrulha, objetivos de combate e recompensa.
-- Chefes da Floresta Sombria: Sargento Gambá (mini-chefe com defesa, golpe telegrafado e recuperação) e Capitão Gambá (investida, recuperação e recompensas próprias).
-- Tenente Gambá nas Montanhas Rochosas, com salto de ataque, impacto em área, janela de recuperação e recompensa exclusiva.
-- Comandante Gambá na Mansão, com golpe de varredura e investidas.
-- General Gambá no Pântano, com explosão de esporos e investida venenosa.
-- Lorde dos Gambás na Fortaleza Negra, com combo de ataques e golpe de impacto em área.
-- Comandante Gambá na Mansão Abandonada, com golpe de varredura, investida e defesa reforçada.
-- Meg como conselheira na entrada da Mansão, com dicas de combate e pistas sobre o coelho exilado.
-- Nova região com arquitetura gótica, sentinelas e saída selada para o Pântano dos Gambás.
-- Patentes de chefes registradas no progresso salvo; derrotas do Sargento e do Capitão atualizam a hierarquia.
-- Rastreamento de missão na HUD e persistência do progresso no arquivo de salvamento.
-- HUD com vida, experiência, nível, moedas e arma.
-- Ponto de salvamento com recuperação de vida e arquivo local.
-- Estado persistente salvo em `user://tobi_save.cfg`.
+- Moedas, inventário básico, arma equipada, coleta e relíquias.
+- Habilidade de mobilidade e barreiras de progressão.
+- Regiões conectadas: Vila dos Animais, Floresta Sombria, Montanhas Rochosas, Mansão Abandonada, Pântano dos Gambás e Fortaleza Negra.
+- Laika oferece missão de patrulha; Meg dá dicas e antecipa a conspiração.
+- Cadeia de chefes: Sargento, Capitão, Tenente, Comandante, General e Lorde dos Gambás.
+- Chefes possuem padrões próprios, recompensas e registro persistente de derrotas.
+- O Lorde derrotado aciona a cena da traição e leva ao Santuário do Exílio.
+- Coelho Exilado como chefe final em duas fases, com sigilos de energia, investidas sombrias e aumento de agressividade na segunda fase.
+- Desfecho com recompensa, habilidade Passo das Sombras e estado de campanha concluída salvo em `user://tobi_save.cfg`.
+- HUD e ponto de salvamento.
 
-## Identidade visual dos chefes
-- Sargento, Capitão, Tenente, Comandante, General e Lorde agora possuem sprites próprios com armaduras, insígnias, paletas e silhuetas distintas.
-- Os quatro primeiros sprites foram conectados às respectivas cenas de chefe; General e Lorde também possuem arte exclusiva.
+## Arte dos chefes
+Os seis comandantes gambás e o Coelho Exilado possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base jogável em desenvolvimento, não uma versão final polida.
 
 ## Estado do desenvolvimento
-Esta é uma versão de desenvolvimento. O mapa, arte final, animações, conteúdo das regiões, chefes, missões, lojas e balanceamento ainda precisam ser construídos e integrados. O projeto ainda precisa ser aberto e validado no editor/runtime do Godot.
-
-
-## Hierarquia dos chefes e arco principal
-- Chefes organizados por patentes crescentes na cadeia de comando dos gambás.
-- Registro persistente de chefes derrotados no salvamento.
-- Codex de patentes em `scripts/boss_codex.gd`.
-- O Lorde dos Gambás é o antagonista aparente; o verdadeiro manipulador é um coelho exilado da Vila dos Coelhos, que usa os gambás para executar sua vingança e trai o Lorde na reta final.
-- Documento narrativo: `docs/arco_da_traicao.md`.
-
-A hierarquia e o arco narrativo estão definidos, mas os chefes posteriores e a revelação final ainda não foram implementados como fases jogáveis.
-
-
-### Novo conteúdo da Floresta Sombria
-- Sargento Gambá integrado antes do Capitão Gambá, com padrão de combate próprio: aproximação, preparação defensiva, golpe de avanço e recuperação.
-- Recompensas do Sargento: experiência, moedas, distintivo e desbloqueio registrado.
-- O Sargento é o primeiro chefe da cadeia de patentes; o Capitão permanece como o próximo confronto da região.
-
-
-### Montanhas Rochosas
-- Nova região conectada à Floresta Sombria. A passagem só abre depois da derrota do Capitão Gambá.
-- Cenário próprio de cordilheiras, picos nevados e pinheiros em camadas.
-- Dois inimigos de patrulha e o chefe Tenente Gambá.
-- O Tenente usa um salto telegrafado seguido de impacto em área, com janela de recuperação para contra-ataque.
-- Derrotá-lo registra a patente, concede experiência, moedas, medalha e desbloqueia a habilidade Mountain Breaker.
+A sequência narrativa final e o chefe final foram adicionados ao projeto. Ainda é necessário abrir e executar no Godot 4.3+ para validar sintaxe, colisões, balanceamento, transições e apresentação visual. Não houve validação de runtime neste ambiente.
