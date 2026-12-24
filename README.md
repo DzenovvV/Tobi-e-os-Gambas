@@ -21,6 +21,7 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Moedas, inventário básico e arma equipada.
 - Coleta de moedas, cura, experiência e relíquias.
 - Habilidade de mobilidade que remove uma barreira antiga.
+- Duas áreas conectadas: Vila dos Animais e Floresta Sombria, com transição de ida e retorno.
 - HUD com vida, experiência, nível, moedas e arma.
 - Ponto de salvamento com recuperação de vida e arquivo local.
 - Estado persistente salvo em `user://tobi_save.cfg`.
