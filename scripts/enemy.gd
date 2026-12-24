@@ -1,35 +1,138 @@
 extends CharacterBody2D
 
-const SPEED := 42.0
+enum State { PATROL, CHASE, WINDUP, STRIKE, RECOVER, HURT }
+
+const PATROL_SPEED := 27.0
+const CHASE_SPEED := 53.0
 const GRAVITY := 900.0
-var health := 50
+const DETECT_RANGE := 205.0
+const STRIKE_RANGE := 34.0
+const WINDUP_TIME := 0.42
+const STRIKE_TIME := 0.16
+const RECOVER_TIME := 0.72
+
+@export var max_health := 58
+@export var contact_damage := 10
+var health := 58
 var direction := -1
-var attack_timer := 0.0
+var state: State = State.PATROL
+var state_timer := 0.0
+var attack_cooldown := 0.0
+var knockback := Vector2.ZERO
+var hurt_flash := 0.0
+var patrol_origin := 0.0
+var patrol_limit := 88.0
+var attack_has_hit := false
+
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
+
+func _ready() -> void:
+	health = max_health
+	patrol_origin = global_position.x
+	add_to_group("enemies")
 
 func _physics_process(delta: float) -> void:
+	state_timer = maxf(0.0, state_timer - delta)
+	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	hurt_flash = maxf(0.0, hurt_flash - delta)
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
 	var player := get_tree().get_first_node_in_group("player") as CharacterBody2D
-	if player:
-		var distance := player.global_position.x - global_position.x
-		if absf(distance) < 150.0:
-			direction = 1 if distance > 0.0 else -1
-			velocity.x = direction * SPEED
-			attack_timer -= delta
-			if absf(distance) < 25.0 and attack_timer <= 0.0:
-				if player.has_method("take_damage"):
-					player.take_damage(10)
-				attack_timer = 1.0
-		else:
-			velocity.x = move_toward(velocity.x, 0.0, SPEED * delta)
-	else:
-		velocity.x = move_toward(velocity.x, 0.0, SPEED * delta)
+	var distance := INF
+	if is_instance_valid(player):
+		distance = player.global_position.x - global_position.x
 
+	match state:
+		State.PATROL:
+			_patrol()
+			if is_instance_valid(player) and absf(distance) <= DETECT_RANGE:
+				direction = 1 if distance > 0.0 else -1
+				state = State.CHASE
+		State.CHASE:
+			if not is_instance_valid(player) or absf(distance) > DETECT_RANGE * 1.45:
+				state = State.PATROL
+			elif absf(distance) <= STRIKE_RANGE and attack_cooldown <= 0.0:
+				direction = 1 if distance > 0.0 else -1
+				state = State.WINDUP
+				state_timer = WINDUP_TIME
+				attack_has_hit = false
+				velocity.x = 0.0
+			else:
+				direction = 1 if distance > 0.0 else -1
+				velocity.x = move_toward(velocity.x, direction * CHASE_SPEED, CHASE_SPEED * 3.2 * delta)
+		State.WINDUP:
+			velocity.x = move_toward(velocity.x, 0.0, CHASE_SPEED * 5.0 * delta)
+			if state_timer <= 0.0:
+				state = State.STRIKE
+				state_timer = STRIKE_TIME
+				_apply_strike(player)
+		State.STRIKE:
+			velocity.x = move_toward(velocity.x, direction * 16.0, 180.0 * delta)
+			if state_timer <= 0.0:
+				state = State.RECOVER
+				state_timer = RECOVER_TIME
+				attack_cooldown = 0.55
+		State.RECOVER:
+			velocity.x = move_toward(velocity.x, 0.0, CHASE_SPEED * 2.5 * delta)
+			if state_timer <= 0.0:
+				state = State.CHASE if is_instance_valid(player) and absf(distance) < DETECT_RANGE else State.PATROL
+		State.HURT:
+			velocity.x = move_toward(velocity.x, 0.0, 250.0 * delta)
+			if state_timer <= 0.0:
+				state = State.CHASE if is_instance_valid(player) and absf(distance) < DETECT_RANGE else State.PATROL
+
+	if knockback.length() > 1.0:
+		velocity.x += knockback.x
+		velocity.y += knockback.y
+		knockback = knockback.move_toward(Vector2.ZERO, 600.0 * delta)
 	move_and_slide()
+	_update_visual(delta)
+
+func _patrol() -> void:
+	if global_position.x < patrol_origin - patrol_limit:
+		direction = 1
+	elif global_position.x > patrol_origin + patrol_limit:
+		direction = -1
+	velocity.x = move_toward(velocity.x, direction * PATROL_SPEED, PATROL_SPEED * 2.0 * get_physics_process_delta_time())
+
+func _apply_strike(player: CharacterBody2D) -> void:
+	if not is_instance_valid(player) or attack_has_hit:
+		return
+	var delta_x := player.global_position.x - global_position.x
+	if absf(delta_x) <= STRIKE_RANGE + 12.0 and absf(player.global_position.y - global_position.y) <= 30.0:
+		if player.has_method("take_damage"):
+			player.take_damage(contact_damage)
+	attack_has_hit = true
+
+func _update_visual(delta: float) -> void:
+	if not is_instance_valid(sprite):
+		return
+	var target_scale := Vector2.ONE
+	var target_rotation := 0.0
+	if state == State.WINDUP:
+		target_scale = Vector2(1.18, 0.84)
+		target_rotation = deg_to_rad(-7.0 * direction)
+	elif state == State.STRIKE:
+		target_scale = Vector2(1.22, 0.82)
+		target_rotation = deg_to_rad(5.0 * direction)
+	elif state == State.RECOVER:
+		target_scale = Vector2(0.92, 1.06)
+	elif absf(velocity.x) > 8.0:
+		target_scale = Vector2(0.96, 1.04)
+	sprite.flip_h = direction > 0
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 14.0))
+	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 14.0))
+	sprite.modulate = Color(1.5, 1.2, 1.2) if hurt_flash > 0.0 else Color.WHITE
 
 func take_damage(amount: int) -> void:
-	health -= amount
+	if health <= 0:
+		return
+	health -= maxi(1, amount)
+	hurt_flash = 0.12
+	state = State.HURT
+	state_timer = 0.16
+	knockback = Vector2(-direction * 92.0, -35.0)
 	if health <= 0:
 		if is_in_group("forest_quest_enemy"):
 			GameState.register_enemy_defeat()
