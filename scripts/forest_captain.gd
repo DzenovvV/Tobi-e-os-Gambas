@@ -1,0 +1,85 @@
+extends CharacterBody2D
+
+signal defeated
+
+const GRAVITY := 950.0
+const WALK_SPEED := 48.0
+const CHARGE_SPEED := 190.0
+const MAX_HEALTH := 320
+
+var health := MAX_HEALTH
+var player: CharacterBody2D
+var state := "approach"
+var state_time := 0.0
+var attack_cooldown := 1.4
+var facing := -1
+var defeated_once := false
+
+func _ready() -> void:
+	add_to_group("boss")
+	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	queue_redraw()
+
+func _physics_process(delta: float) -> void:
+	if defeated_once:
+		return
+	if player == null or not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if player == null:
+		return
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	state_time -= delta
+	attack_cooldown -= delta
+	var distance := player.global_position.x - global_position.x
+	if distance != 0.0:
+		facing = 1 if distance > 0.0 else -1
+	match state:
+		"approach":
+			velocity.x = move_toward(velocity.x, facing * WALK_SPEED, 220.0 * delta)
+			if absf(distance) < 115.0 and attack_cooldown <= 0.0:
+				state = "windup"
+				state_time = 0.55
+				velocity.x = 0.0
+		"windup":
+			velocity.x = move_toward(velocity.x, 0.0, 300.0 * delta)
+			if state_time <= 0.0:
+				state = "charge"
+				state_time = 0.65
+		"charge":
+			velocity.x = facing * CHARGE_SPEED
+			if state_time <= 0.0:
+				state = "recover"
+				state_time = 0.8
+				attack_cooldown = 1.6
+		"recover":
+			velocity.x = move_toward(velocity.x, 0.0, 260.0 * delta)
+			if state_time <= 0.0:
+				state = "approach"
+	move_and_slide()
+	if absf(distance) < 24.0 and state == "charge":
+		if player.has_method("take_damage"):
+			player.take_damage(18)
+	queue_redraw()
+
+func take_damage(amount: int) -> void:
+	if defeated_once:
+		return
+	health = maxi(0, health - amount)
+	if health <= 0:
+		defeated_once = true
+		GameState.add_experience(220)
+		GameState.add_coins(100)
+		GameState.add_item("Insígnia do Capitão Gambá")
+		GameState.unlock_ability("forest_crest")
+		defeated.emit()
+		queue_free()
+	else:
+		queue_redraw()
+
+func _draw() -> void:
+	var bar_width := 72.0
+	draw_rect(Rect2(-bar_width / 2.0, -57, bar_width, 7), Color("#241d20"))
+	draw_rect(Rect2(-bar_width / 2.0, -57, bar_width * float(health) / float(MAX_HEALTH), 7), Color("#c65355"))
+	if state == "windup":
+		draw_rect(Rect2(-18, -64, 36, 3), Color("#e4b45f"))
