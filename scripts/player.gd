@@ -7,7 +7,10 @@ const JUMP_VELOCITY := -330.0
 const GRAVITY := 900.0
 const DODGE_SPEED := 360.0
 const DODGE_TIME := 0.20
-const ATTACK_TIME := 0.16
+const ATTACK_TIME := 0.19
+const JUMP_BUFFER_TIME := 0.13
+const COYOTE_TIME := 0.11
+const ATTACK_BUFFER_TIME := 0.16
 
 @export var max_health := 100
 var health := 100
@@ -18,6 +21,12 @@ var attack_cooldown := 0.0
 var invulnerable_left := 0.0
 var visual_time := 0.0
 var hurt_flash_left := 0.0
+var jump_buffer_left := 0.0
+var coyote_left := 0.0
+var attack_buffer_left := 0.0
+var combo_stage := 0
+var combo_window_left := 0.0
+var attack_hit_targets: Array[RID] = []
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -78,12 +87,24 @@ func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	invulnerable_left = maxf(0.0, invulnerable_left - delta)
 	attack_left = maxf(0.0, attack_left - delta)
+	combo_window_left = maxf(0.0, combo_window_left - delta)
+	jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
+	attack_buffer_left = maxf(0.0, attack_buffer_left - delta)
 
-	if not is_on_floor():
+	if is_on_floor():
+		coyote_left = COYOTE_TIME
+	else:
+		coyote_left = maxf(0.0, coyote_left - delta)
 		velocity.y += GRAVITY * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_left = JUMP_BUFFER_TIME
+	if jump_buffer_left > 0.0 and coyote_left > 0.0:
 		velocity.y = JUMP_VELOCITY
+		jump_buffer_left = 0.0
+		coyote_left = 0.0
+	if Input.is_action_just_released("jump") and velocity.y < -100.0:
+		velocity.y *= 0.48
 
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0.0:
@@ -94,9 +115,15 @@ func _physics_process(delta: float) -> void:
 		dodge_left = DODGE_TIME
 		invulnerable_left = DODGE_TIME + 0.08
 
-	if Input.is_action_just_pressed("attack") and attack_cooldown <= 0.0:
+	if Input.is_action_just_pressed("attack"):
+		attack_buffer_left = ATTACK_BUFFER_TIME
+	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0:
+		attack_buffer_left = 0.0
+		combo_stage = (combo_stage % 3) + 1 if combo_window_left > 0.0 else 1
+		combo_window_left = 0.62
 		attack_left = ATTACK_TIME
-		attack_cooldown = 0.38
+		attack_cooldown = 0.24 if combo_stage == 3 else 0.19
+		attack_hit_targets.clear()
 		_perform_attack()
 
 	if dodge_left > 0.0:
@@ -111,15 +138,18 @@ func _perform_attack() -> void:
 	var space := get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(38, 30)
+	var reach := 27.0 + float(combo_stage) * 4.0
+	shape.size = Vector2(38.0 + float(combo_stage) * 5.0, 27.0 + float(combo_stage) * 2.0)
 	query.shape = shape
-	query.transform = Transform2D(0.0, global_position + Vector2(facing * 25, -14))
+	query.transform = Transform2D(0.0, global_position + Vector2(facing * reach, -14))
 	query.collision_mask = 2
 	query.exclude = [get_rid()]
-	for hit in space.intersect_shape(query, 8):
+	for hit in space.intersect_shape(query, 12):
 		var target = hit.collider
-		if target.has_method("take_damage"):
-			target.take_damage(GameState.strength + 15)
+		if target.has_method("take_damage") and not attack_hit_targets.has(target.get_rid()):
+			attack_hit_targets.append(target.get_rid())
+			var combo_bonus := 0 if combo_stage == 1 else (5 if combo_stage == 2 else 12)
+			target.take_damage(GameState.strength + 15 + combo_bonus)
 
 func take_damage(amount: int) -> void:
 	if invulnerable_left > 0.0:
@@ -140,5 +170,9 @@ func _draw() -> void:
 	var center := Vector2(facing * 18.0, -15.0)
 	var start_angle := -1.15 if facing > 0 else PI + 0.15
 	var end_angle := 1.15 if facing > 0 else PI - 1.15
-	draw_arc(center, 29.0, start_angle, end_angle, 12, Color("#fff0c4"), 3.0, false)
-	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * 35.0, -3.0), Color("#d9e7ed"), 2.0)
+	var reach := 29.0 + float(combo_stage) * 5.0
+	var slash_color := Color("#fff0c4") if combo_stage != 3 else Color("#9fe7ff")
+	draw_arc(center, reach, start_angle, end_angle, 14, slash_color, 3.0 + float(combo_stage), false)
+	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * (35.0 + combo_stage * 5.0), -3.0), Color("#d9e7ed"), 2.0)
+	if combo_stage == 3:
+		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 12, Color("#8bc9e8", 0.7), 2.0, false)
