@@ -52,3 +52,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O protagonista recebeu melhorias de resposta de controle: buffer de pulo, tolerância curta ao sair de plataformas (coyote time), salto variável ao soltar o botão e buffer de ataque.
 - O combate agora encadeia uma sequência de três golpes, com alcance e dano crescentes no golpe final e efeito visual distinto.
 - Esta etapa altera arquivos do projeto, mas ainda precisa de execução e inspeção no Godot 4.3+ para validar a apresentação, o carregamento e o balanceamento. Não representa a conclusão do acabamento visual ou da jogabilidade.
+
+## Segunda etapa de reconstrução — protagonista, inimigos e HUD
+- Tobi recebeu uma nova arte original em SVG com resolução interna maior, manchas e pelagem mais definidas, capa vinho em camadas, cinto, botas e espada; a escala na cena foi ajustada para preservar a proporção de jogo.
+- Gambás comuns agora usam estados de patrulha, perseguição, preparação de ataque, golpe e recuperação. O ataque é anunciado antes de acertar, permitindo leitura e esquiva; os inimigos também recebem reação de dano e recuo.
+- HUD recebeu barras de vida e experiência com molduras e cores temáticas, além de sombras nos textos.
+- As mudanças foram publicadas, mas não foram executadas no Godot nesta sessão. É necessário validar scripts, escalas, colisões e sensação de combate no runtime antes de aprovar esta etapa.
