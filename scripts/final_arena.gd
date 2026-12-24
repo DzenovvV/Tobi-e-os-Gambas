@@ -6,6 +6,12 @@ extends Node2D
 func _ready() -> void:
 	victory_panel.visible = false
 	$ExiledRabbit.defeated_boss.connect(_on_final_boss_defeated)
+	_hide_opening_dialogue()
+
+func _hide_opening_dialogue() -> void:
+	await get_tree().create_timer(6.0).timeout
+	if is_instance_valid(story_panel):
+		story_panel.visible = false
 
 func _on_final_boss_defeated() -> void:
 	story_panel.visible = false
