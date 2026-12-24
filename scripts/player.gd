@@ -27,10 +27,12 @@ var attack_buffer_left := 0.0
 var combo_stage := 0
 var combo_window_left := 0.0
 var attack_hit_targets: Array[RID] = []
+var base_sprite_scale := Vector2.ONE
 
 @onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
+	base_sprite_scale = sprite.scale
 	add_to_group("player")
 	health = GameState.current_health
 	max_health = GameState.max_health
@@ -57,20 +59,20 @@ func _process(delta: float) -> void:
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
 	var moving := absf(velocity.x) > 18.0 and is_on_floor()
 	var bob := sin(visual_time * (12.0 if moving else 3.2)) * (2.0 if moving else 1.0)
-	var target_scale := Vector2.ONE
+	var target_scale := base_sprite_scale
 	var target_rotation := 0.0
 	var target_y := -2.0 + bob
 	if not is_on_floor():
 		target_y -= 1.0
 	if attack_left > 0.0:
-		target_scale = Vector2(1.12, 0.90)
+		target_scale = base_sprite_scale * Vector2(1.12, 0.90)
 		target_rotation = deg_to_rad(-7.0 * facing)
 	elif dodge_left > 0.0:
-		target_scale = Vector2(1.22, 0.78)
+		target_scale = base_sprite_scale * Vector2(1.22, 0.78)
 		target_rotation = deg_to_rad(9.0 * facing)
 		target_y += 2.0
 	elif moving:
-		target_scale = Vector2(0.94 + absf(sin(visual_time * 12.0)) * 0.08, 1.04)
+		target_scale = base_sprite_scale * Vector2(0.94 + absf(sin(visual_time * 12.0)) * 0.08, 1.04)
 		target_rotation = sin(visual_time * 12.0) * 0.035
 	sprite.position = sprite.position.lerp(Vector2(0, target_y), minf(1.0, delta * 16.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
