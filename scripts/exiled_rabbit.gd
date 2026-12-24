@@ -13,7 +13,6 @@ var cooldown := 0.0
 var facing := -1
 var phase := 1
 var defeated := false
-var attack_serial := 0
 
 func _ready() -> void:
 	add_to_group("boss")
@@ -50,7 +49,6 @@ func _physics_process(delta: float) -> void:
 			if timer <= 0.0:
 				state = "sigil_burst"
 				timer = 0.42
-				attack_serial += 1
 		"sigil_burst":
 			velocity.x = 0.0
 			if absf(dx) < (185.0 if phase == 1 else 230.0) and cooldown <= 0.0:
@@ -71,10 +69,12 @@ func _physics_process(delta: float) -> void:
 		"recover":
 			velocity.x = move_toward(velocity.x, 0.0, 650.0 * delta)
 			if timer <= 0.0:
-				state = "stalk"
-	if phase == 2 and state == "recover" and timer <= 0.0:
-		state = "sigil_windup"
-		timer = 0.55
+				if phase == 2:
+					state = "sigil_windup"
+					timer = 0.55
+				else:
+					state = "stalk"
+					timer = 0.8
 	move_and_slide()
 	queue_redraw()
 
