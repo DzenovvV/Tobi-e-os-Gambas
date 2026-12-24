@@ -11,7 +11,7 @@ func _draw() -> void:
 func _draw_wall() -> void:
 	draw_rect(Rect2(0, 0, 1800, 310), Color("#28232f"))
 	for y in range(0, 304, 22):
-		for x in range((y / 22 % 2) * 28, 1800, 56):
+		for x in range((int(y / 22) % 2) * 28, 1800, 56):
 			draw_rect(Rect2(x, y, 53, 19), Color("#39313e"))
 			draw_rect(Rect2(x + 2, y + 2, 49, 2), Color("#51414b"))
 			draw_rect(Rect2(x, y + 19, 53, 3), Color("#171621"))
