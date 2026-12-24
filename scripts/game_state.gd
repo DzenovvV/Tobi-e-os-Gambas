@@ -7,6 +7,7 @@ signal quest_changed(quest_id: String)
 
 var quests: Dictionary = {}
 var defeated_bosses: Array[String] = []
+var game_completed := false
 
 var level := 1
 var experience := 0
@@ -33,8 +34,7 @@ func add_experience(amount: int) -> void:
 		experience_to_next = int(round(experience_to_next * 1.22))
 		max_health += 8
 		current_health = max_health
-		strength += 2
-	stats_changed.emit()
+		stats_changed.emit()
 
 func add_coins(amount: int) -> void:
 	coins = maxi(0, coins + amount)
@@ -82,6 +82,12 @@ func has_defeated_boss(boss_id: String) -> bool:
 
 func get_boss_rank_progress() -> int:
 	return defeated_bosses.size()
+
+func complete_game() -> void:
+	if game_completed:
+		return
+	game_completed = true
+	save_game()
 
 func get_quest_state(quest_id: String) -> String:
 	return str(quests.get(quest_id, {}).get("state", "not_started"))
@@ -133,7 +139,8 @@ func save_game() -> void:
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
 		"coins": coins, "max_health": max_health, "current_health": current_health,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
-		"inventory": inventory, "abilities": abilities, "quests": quests, "defeated_bosses": defeated_bosses
+		"inventory": inventory, "abilities": abilities, "quests": quests,
+		"defeated_bosses": defeated_bosses, "game_completed": game_completed
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
@@ -157,6 +164,7 @@ func load_game() -> bool:
 	abilities = data.get("abilities", {})
 	quests = data.get("quests", {})
 	defeated_bosses.assign(data.get("defeated_bosses", []))
+	game_completed = bool(data.get("game_completed", false))
 	stats_changed.emit()
 	inventory_changed.emit()
 	return true
