@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/gagongo_monkey.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/gagongo_monkey.svg" id="2_monkey"]
 
 [sub_resource type="RectangleShape2D" id="MonkeyShape"]
 size = Vector2(20, 28)
@@ -9,6 +10,11 @@ size = Vector2(20, 28)
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_monkey")
+texture_filter = 1
+position = Vector2(0, -28)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -14)
