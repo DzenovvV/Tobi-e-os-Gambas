@@ -1,0 +1,76 @@
+extends CharacterBody2D
+
+signal health_changed(current: int, maximum: int)
+
+const SPEED := 150.0
+const JUMP_VELOCITY := -330.0
+const GRAVITY := 900.0
+const DODGE_SPEED := 360.0
+const DODGE_TIME := 0.20
+const ATTACK_TIME := 0.16
+
+@export var max_health := 100
+var health := 100
+var facing := 1
+var dodge_left := 0.0
+var attack_left := 0.0
+var attack_cooldown := 0.0
+var invulnerable_left := 0.0
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+func _physics_process(delta: float) -> void:
+	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	invulnerable_left = maxf(0.0, invulnerable_left - delta)
+	attack_left = maxf(0.0, attack_left - delta)
+
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	var direction := Input.get_axis("move_left", "move_right")
+	if direction != 0.0:
+		facing = 1 if direction > 0.0 else -1
+		sprite.flip_h = facing < 0
+
+	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0:
+		dodge_left = DODGE_TIME
+		invulnerable_left = DODGE_TIME + 0.08
+
+	if Input.is_action_just_pressed("attack") and attack_cooldown <= 0.0:
+		attack_left = ATTACK_TIME
+		attack_cooldown = 0.38
+		_perform_attack()
+
+	if dodge_left > 0.0:
+		dodge_left -= delta
+		velocity.x = facing * DODGE_SPEED
+	else:
+		velocity.x = move_toward(velocity.x, direction * SPEED, SPEED * 9.0 * delta)
+
+	move_and_slide()
+
+func _perform_attack() -> void:
+	var space := get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(38, 30)
+	query.shape = shape
+	query.transform = Transform2D(0.0, global_position + Vector2(facing * 25, -14))
+	query.collision_mask = 2
+	query.exclude = [get_rid()]
+	for hit in space.intersect_shape(query, 8):
+		var target = hit.collider
+		if target.has_method("take_damage"):
+			target.take_damage(25)
+
+func take_damage(amount: int) -> void:
+	if invulnerable_left > 0.0:
+		return
+	health = maxi(0, health - amount)
+	invulnerable_left = 0.65
+	health_changed.emit(health, max_health)
+	if health == 0:
+		get_tree().reload_current_scene()
