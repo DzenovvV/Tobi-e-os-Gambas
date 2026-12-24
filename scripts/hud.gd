@@ -16,6 +16,7 @@ func _ready() -> void:
 	GameState.inventory_changed.connect(refresh)
 	GameState.inventory_changed.connect(refresh_map)
 	GameState.quest_changed.connect(_on_quest_changed)
+	_apply_visual_theme()
 	_register_map_action()
 	_build_map_panel()
 	var current_scene := get_tree().current_scene
@@ -25,6 +26,33 @@ func _ready() -> void:
 	hint_label.text = "A/D mover  •  Espaço saltar  •  Shift esquivar  •  J atacar  •  E interagir  •  M mapa"
 	refresh_quest()
 	refresh_map()
+
+
+func _apply_visual_theme() -> void:
+	var health_fill := StyleBoxFlat.new()
+	health_fill.bg_color = Color("#a83d48")
+	health_fill.border_color = Color("#e0b978")
+	health_fill.set_border_width_all(1)
+	health_fill.corner_radius_top_left = 2
+	health_fill.corner_radius_top_right = 2
+	health_fill.corner_radius_bottom_left = 2
+	health_fill.corner_radius_bottom_right = 2
+	var bar_bg := StyleBoxFlat.new()
+	bar_bg.bg_color = Color("#17141d")
+	bar_bg.border_color = Color("#79604c")
+	bar_bg.set_border_width_all(1)
+	health_bar.add_theme_stylebox_override("fill", health_fill)
+	health_bar.add_theme_stylebox_override("background", bar_bg)
+	var xp_fill := StyleBoxFlat.new()
+	xp_fill.bg_color = Color("#c69a52")
+	xp_fill.border_color = Color("#e6c98c")
+	xp_fill.set_border_width_all(1)
+	xp_bar.add_theme_stylebox_override("fill", xp_fill)
+	xp_bar.add_theme_stylebox_override("background", bar_bg)
+	for label in [level_label, coins_label, weapon_label, quest_label, hint_label]:
+		label.add_theme_color_override("font_shadow_color", Color("#08070d", 0.95))
+		label.add_theme_constant_override("shadow_offset_x", 1)
+		label.add_theme_constant_override("shadow_offset_y", 1)
 
 func _register_map_action() -> void:
 	if not InputMap.has_action("world_map"):
