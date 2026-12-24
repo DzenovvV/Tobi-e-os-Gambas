@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ranked_room_exit.tscn" id="5_exit"]
 [ext_resource type="PackedScene" path="res://scenes/mountain_lieutenant.tscn" id="6_boss"]
-[ext_resource type="PackedScene" path="res://scenes/manor.tscn" id="7_manor"]
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
 size = Vector2(1800, 48)
