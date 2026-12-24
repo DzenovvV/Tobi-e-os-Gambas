@@ -31,4 +31,6 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	health -= amount
 	if health <= 0:
+		GameState.add_experience(35)
+		GameState.add_coins(8)
 		queue_free()
