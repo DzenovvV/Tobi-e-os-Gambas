@@ -3,6 +3,9 @@ extends Node
 signal stats_changed
 signal inventory_changed
 signal ability_unlocked(ability_id: String)
+signal quest_changed(quest_id: String)
+
+var quests: Dictionary = {}
 
 var level := 1
 var experience := 0
@@ -66,12 +69,57 @@ func damage(amount: int) -> void:
 	current_health = maxi(0, current_health - maxi(0, amount))
 	stats_changed.emit()
 
+func get_quest_state(quest_id: String) -> String:
+	return str(quests.get(quest_id, {}).get("state", "not_started"))
+
+func get_quest_progress(quest_id: String) -> int:
+	return int(quests.get(quest_id, {}).get("progress", 0))
+
+func start_quest(quest_id: String) -> void:
+	if get_quest_state(quest_id) != "not_started":
+		return
+	quests[quest_id] = {"state": "active", "progress": 0}
+	quest_changed.emit(quest_id)
+	save_game()
+
+func register_enemy_defeat() -> void:
+	for quest_id in quests.keys():
+		if get_quest_state(str(quest_id)) != "active":
+			continue
+		var quest: Dictionary = quests[quest_id]
+		quest["progress"] = mini(3, int(quest.get("progress", 0)) + 1)
+		if int(quest["progress"]) >= 3:
+			quest["state"] = "ready"
+		quests[quest_id] = quest
+		quest_changed.emit(str(quest_id))
+	save_game()
+
+func complete_quest(quest_id: String) -> void:
+	if get_quest_state(quest_id) != "ready":
+		return
+	quests[quest_id] = {"state": "completed", "progress": 3}
+	add_experience(120)
+	add_coins(60)
+	add_item("Broche de Laika")
+	quest_changed.emit(quest_id)
+	save_game()
+
+func get_quest_status_text(quest_id: String) -> String:
+	var state := get_quest_state(quest_id)
+	if state == "active":
+		return "Gambás derrotados: %d/3." % get_quest_progress(quest_id)
+	if state == "ready":
+		return "Missão concluída! Volte para receber sua recompensa."
+	if state == "completed":
+		return "Missão concluída. Obrigada, Tobi!"
+	return "Nenhuma missão ativa."
+
 func save_game() -> void:
 	var data := {
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
 		"coins": coins, "max_health": max_health, "current_health": current_health,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
-		"inventory": inventory, "abilities": abilities
+		"inventory": inventory, "abilities": abilities, "quests": quests
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
@@ -93,6 +141,7 @@ func load_game() -> bool:
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
 	inventory.assign(data.get("inventory", ["Espada enferrujada"]))
 	abilities = data.get("abilities", {})
+	quests = data.get("quests", {})
 	stats_changed.emit()
 	inventory_changed.emit()
 	return true
