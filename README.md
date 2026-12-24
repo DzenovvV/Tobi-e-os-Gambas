@@ -37,6 +37,11 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 ## Floresta Gagongo
 A entrada fica escondida na Floresta Sombria e exige a habilidade Investida. Os macacos são rivais amigáveis: o objetivo é sobreviver ao máximo de ondas, sem transformar os habitantes em vilões. Cada onda aumenta a pressão; a cada cinco ondas há bônus de experiência e moedas. O melhor número de onda fica registrado no save e aparece no mapa.
 
+## Direção visual — revisão SOTN
+- A Mansão Abandonada, a Fortaleza Negra e o Santuário do Exílio receberam uma revisão de cenário inspirada na leitura visual de Castlevania: Symphony of the Night: paredes de pedra em blocos, molduras ornamentadas, estantes, vitrais, estandartes, pisos modulares e iluminação quente/fria.
+- Os elementos são desenhados em coordenadas alinhadas a uma grade visual para preservar a leitura de pixel art; cada região mantém sua própria paleta e identidade.
+- Esta revisão substitui os fundos geométricos provisórios dessas três áreas. Ainda é uma primeira passagem de cenário feita por código, não substitui tilesets e spritesheets finais desenhados quadro a quadro.
+
 ## Arte e estado do desenvolvimento
 Os chefes possuem sprites dedicados. A direção de arte e os cenários ainda precisam de refinamento para alcançar o acabamento pixel art desejado; as cenas e scripts atuais são uma base em desenvolvimento, não uma versão final polida.
 A sequência narrativa final, o mapa e a arena secreta foram adicionados ao projeto. Foi feita revisão estática dos arquivos de Gagongo, referências de recursos e contagem de recursos das cenas alteradas. O protagonista agora recebe feedback visual procedural de movimento e combate; os rivais de Gagongo também têm movimento, reação ao dano e desaparecimento animado ao serem derrotados. O ambiente desta etapa não possui o executável Godot; portanto, sintaxe carregada pelo engine, colisões em execução, balanceamento e apresentação visual ainda precisam ser confirmados ao abrir o projeto no Godot 4.3+.
