@@ -92,6 +92,9 @@ func _physics_process(delta: float) -> void:
 	combo_window_left = maxf(0.0, combo_window_left - delta)
 	jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
 	attack_buffer_left = maxf(0.0, attack_buffer_left - delta)
+	# Keep the hitbox active during the swing, not only on the input frame.
+	if attack_left > 0.0:
+		_perform_attack()
 
 	if is_on_floor():
 		coyote_left = COYOTE_TIME
