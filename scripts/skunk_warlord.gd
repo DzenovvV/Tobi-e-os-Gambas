@@ -1,0 +1,97 @@
+extends CharacterBody2D
+
+const GRAVITY := 1050.0
+const MAX_HEALTH := 1250
+const BOSS_ID := "warlord_gamba"
+var health := MAX_HEALTH
+var player: CharacterBody2D
+var state := "advance"
+var timer := 0.0
+var facing := -1
+var cooldown := 0.0
+var defeated := false
+
+func _ready() -> void:
+	add_to_group("boss")
+	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	queue_redraw()
+
+func _physics_process(delta: float) -> void:
+	if defeated:
+		return
+	if player == null or not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if player == null:
+		return
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	timer -= delta
+	cooldown = maxf(0.0, cooldown - delta)
+	var dx := player.global_position.x - global_position.x
+	if absf(dx) > 1.0:
+		facing = 1 if dx > 0.0 else -1
+	match state:
+		"advance":
+			velocity.x = move_toward(velocity.x, facing * 78.0, 260.0 * delta)
+			if absf(dx) < 165.0:
+				state = "combo_windup"
+				timer = 0.9
+				velocity.x = 0.0
+		"combo_windup":
+			velocity.x = 0.0
+			if timer <= 0.0:
+				state = "combo"
+				timer = 0.75
+		"combo":
+			velocity.x = move_toward(velocity.x, facing * 190.0, 500.0 * delta)
+			if absf(dx) < 112.0 and cooldown <= 0.0:
+				if player.has_method("take_damage"):
+					player.take_damage(30)
+				cooldown = 0.8
+			if timer <= 0.0:
+				state = "slam_windup"
+				timer = 1.0
+				velocity.x = 0.0
+		"slam_windup":
+			velocity.x = 0.0
+			if timer <= 0.0:
+				state = "slam"
+				timer = 0.6
+		"slam":
+			velocity.x = 0.0
+			if absf(dx) < 205.0 and cooldown <= 0.0:
+				if player.has_method("take_damage"):
+					player.take_damage(34)
+				cooldown = 1.2
+			if timer <= 0.0:
+				state = "recover"
+				timer = 1.15
+		"recover":
+			velocity.x = move_toward(velocity.x, 0.0, 500.0 * delta)
+			if timer <= 0.0:
+				state = "advance"
+	move_and_slide()
+	queue_redraw()
+
+func take_damage(amount: int) -> void:
+	if defeated:
+		return
+	health = maxi(0, health - maxi(1, amount - 4))
+	if health <= 0:
+		defeated = true
+		GameState.register_boss_defeat(BOSS_ID)
+		GameState.add_experience(1000)
+		GameState.add_coins(500)
+		GameState.add_item("Coroa do Lorde dos Gambás")
+		GameState.unlock_ability("warlord_crest")
+		queue_free()
+	else:
+		queue_redraw()
+
+func _draw() -> void:
+	draw_rect(Rect2(-62, -78, 124, 9), Color("#17131c"))
+	draw_rect(Rect2(-62, -78, 124.0 * float(health) / MAX_HEALTH, 9), Color("#b13c4b"))
+	if state == "combo_windup" or state == "slam_windup":
+		draw_circle(Vector2(0, -92), 25, Color(0.88, 0.55, 0.28, 0.32))
+	elif state == "slam":
+		draw_circle(Vector2(0, 10), 105, Color(0.77, 0.35, 0.35, 0.22))
