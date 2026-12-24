@@ -7,6 +7,7 @@ signal quest_changed(quest_id: String)
 
 var quests: Dictionary = {}
 var defeated_bosses: Array[String] = []
+var visited_regions: Dictionary = {}
 var game_completed := false
 
 var level := 1
@@ -21,8 +22,49 @@ var equipped_weapon := "Espada enferrujada"
 var inventory: Array[String] = ["Espada enferrujada"]
 var abilities: Dictionary = {}
 
+const REGION_NAMES := {
+	"World": "Vila dos Animais",
+	"DarkForest": "Floresta Sombria",
+	"RockyMountains": "Montanhas Rochosas",
+	"AbandonedManor": "Mansão Abandonada",
+	"SkunkSwamp": "Pântano dos Gambás",
+	"BlackFortress": "Fortaleza Negra",
+	"RabbitSanctum": "Santuário do Exílio"
+}
+const BOSS_NAMES := {
+	"sergeant_gamba": "Sargento Gambá",
+	"captain_gamba": "Capitão Gambá",
+	"lieutenant_gamba": "Tenente Gambá",
+	"commander_gamba": "Comandante Gambá",
+	"general_gamba": "General Gambá",
+	"warlord_gamba": "Lorde dos Gambás",
+	"exiled_rabbit": "Coelho Exilado"
+}
+
 func _ready() -> void:
 	load_game()
+
+func visit_region(scene_name: String) -> void:
+	if not REGION_NAMES.has(scene_name) or visited_regions.get(scene_name, false):
+		return
+	visited_regions[scene_name] = true
+	save_game()
+	inventory_changed.emit()
+
+func get_map_status_text() -> String:
+	var lines: Array[String] = ["REGIÕES DE VALDORA"]
+	for scene_name in REGION_NAMES:
+		var marker := "●" if visited_regions.get(scene_name, false) else "○"
+		lines.append("%s %s" % [marker, REGION_NAMES[scene_name]])
+	lines.append("")
+	lines.append("CHEFES")
+	for boss_id in BOSS_NAMES:
+		var status := "✓" if has_defeated_boss(boss_id) else "—"
+		lines.append("%s %s" % [status, BOSS_NAMES[boss_id]])
+	if game_completed:
+		lines.append("")
+		lines.append("CAMPANHA CONCLUÍDA")
+	return "\n".join(lines)
 
 func add_experience(amount: int) -> void:
 	if amount <= 0:
@@ -53,6 +95,7 @@ func unlock_ability(ability_id: String) -> void:
 	abilities[ability_id] = true
 	ability_unlocked.emit(ability_id)
 	inventory_changed.emit()
+	save_game()
 
 func has_ability(ability_id: String) -> bool:
 	return abilities.get(ability_id, false)
@@ -88,6 +131,7 @@ func complete_game() -> void:
 		return
 	game_completed = true
 	save_game()
+	inventory_changed.emit()
 
 func get_quest_state(quest_id: String) -> String:
 	return str(quests.get(quest_id, {}).get("state", "not_started"))
@@ -140,7 +184,8 @@ func save_game() -> void:
 		"coins": coins, "max_health": max_health, "current_health": current_health,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
-		"defeated_bosses": defeated_bosses, "game_completed": game_completed
+		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
+		"game_completed": game_completed
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
@@ -164,6 +209,7 @@ func load_game() -> bool:
 	abilities = data.get("abilities", {})
 	quests = data.get("quests", {})
 	defeated_bosses.assign(data.get("defeated_bosses", []))
+	visited_regions = data.get("visited_regions", {})
 	game_completed = bool(data.get("game_completed", false))
 	stats_changed.emit()
 	inventory_changed.emit()
