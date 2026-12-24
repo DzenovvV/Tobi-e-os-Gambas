@@ -23,6 +23,7 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Habilidade de mobilidade que remove uma barreira antiga.
 - Duas áreas conectadas: Vila dos Animais e Floresta Sombria, com transição de ida e retorno.
 - NPC Laika com diálogo, missão de patrulha, objetivos de combate e recompensa.
+- Primeiro chefe: Capitão Gambá, com preparação de investida, investida rápida, recuperação, barra de vida e recompensas próprias.
 - Rastreamento de missão na HUD e persistência do progresso no arquivo de salvamento.
 - HUD com vida, experiência, nível, moedas e arma.
 - Ponto de salvamento com recuperação de vida e arquivo local.
