@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#101d1a"/>
+<rect y="0" width="640" height="160" fill="#172b23"/>
+<g shape-rendering="crispEdges">
+<path fill="#1e3b2b" d="M0 0h80v28H60v38H40v50H0zM560 0h80v120h-30V72h-24V32h-26z"/>
+<path fill="#2b5638" d="M0 0h48v22H30v30H0zM592 0h48v40h-20v32h-28z"/>
+<path fill="#355e3b" d="M15 42h40v16H15zM590 50h38v16h-38zM80 20h28v14H80zM515 12h30v18h-30z"/>
+<path fill="#15281f" d="M70 0h24v130H70zM545 0h24v148h-24zM130 0h12v105h-12zM495 0h14v120h-14z"/>
+<path fill="#31563a" d="M95 38h32v14H95zM475 35h38v15h-38zM165 70h30v12h-30zM430 72h35v13h-35z"/>
+<path fill="#3c6843" d="M0 105h640v35H0zM0 145h640v20H0z"/>
+<path fill="#213d2c" d="M0 130h640v40H0z"/>
+<path fill="#493b2c" d="M0 245h640v115H0z"/>
+<path fill="#665039" d="M0 276h640v84H0z"/>
+<path fill="#8b7046" d="M0 275h640v8H0z"/>
+<path fill="#2d4932" d="M0 168h640v60H0z"/>
+<path fill="#3d6040" d="M0 210h640v32H0z"/>
+<path fill="#6b5234" d="M105 245h430v24H105z"/>
+<path fill="#a1844e" d="M120 241h400v7H120z"/>
+<path fill="#31291f" d="M190 150h260v105H190z"/>
+<path fill="#5c4932" d="M204 160h232v95H204z"/>
+<path fill="#8a7047" d="M216 172h208v83H216z"/>
+<path fill="#302b24" d="M240 185h160v70H240z"/>
+<path fill="#b08d51" d="M230 177h180v8H230zM230 177v78h8v-78zM402 177v78h8v-78z"/>
+<path fill="#3b2d24" d="M260 195h120v60H260z"/>
+<path fill="#d5b66d" d="M280 210h80v5h-80zM280 210v35h5v-35zM355 210v35h5v-35z"/>
+<path fill="#15241d" d="M0 292h640v68H0z"/>
+<path fill="#263c29" d="M0 292h640v8H0z"/>
+<path fill="#71834a" d="M0 300h640v4H0z"/>
+<path fill="#a68b4e" d="M35 312h18v4H35zM100 330h30v4h-30zM220 315h24v4h-24zM390 335h32v4h-32zM530 314h18v4h-18z"/>
+<path fill="#d8c06c" d="M82 94h4v4h-4zM545 115h4v4h-4zM160 188h3v3h-3zM470 90h4v4h-4zM585 215h3v3h-3z"/>
+<path fill="#426c42" d="M28 224h12v26H28zM598 202h10v42h-10zM72 185h8v35h-8zM552 175h9v36h-9z"/>
+<path fill="#8a7448" d="M25 238h18v5H25zM592 238h18v5h-18z"/>
+</g>
+</svg>
