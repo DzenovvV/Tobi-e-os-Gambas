@@ -42,13 +42,13 @@ position = Vector2(720, 288)
 pickup_type = "experience"
 amount = 65
 
-[node name="GagongoHiddenTrail" parent="." instance=ExtResource("10_gagongo")]
-position = Vector2(1080, 302)
-
 [node name="ForestCoins" parent="." instance=ExtResource("6_pickup")]
-position = Vector2(1120, 288)
+position = Vector2(980, 288)
 pickup_type = "coin"
 amount = 25
+
+[node name="GagongoHiddenTrail" parent="." instance=ExtResource("10_gagongo")]
+position = Vector2(1080, 302)
 
 [node name="ForestSergeant" parent="." instance=ExtResource("8_sergeant")]
 position = Vector2(1240, 280)
