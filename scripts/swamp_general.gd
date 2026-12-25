@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.65
 		"spore_burst":
 			velocity.x = 0.0
-			if absf(dx) < 175.0 and damage_cooldown <= 0.0:
+			if absf(dx) < 175.0 and absf(player.global_position.y - global_position.y) <= 72.0 and damage_cooldown <= 0.0:
 				if player.has_method("take_damage"):
 					player.take_damage(19)
 				damage_cooldown = 1.0
