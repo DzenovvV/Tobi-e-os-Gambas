@@ -358,7 +358,7 @@ func get_quest_status_text(quest_id: String) -> String:
 		return "Missão concluída. Obrigada, Tobi!"
 	return "Nenhuma missão ativa."
 
-func save_game() -> void:
+func save_game() -> bool:
 	var data := {
 		"save_version": SAVE_VERSION,
 		"equipped_armor": equipped_armor, "owned_armor": owned_armor,
@@ -373,7 +373,20 @@ func save_game() -> void:
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
-	config.save("user://tobi_save.cfg")
+	var save_path := "user://tobi_save.cfg"
+	var backup_path := "user://tobi_save.bak"
+	if FileAccess.file_exists(save_path):
+		var backup_error := DirAccess.copy_absolute(
+			ProjectSettings.globalize_path(save_path),
+			ProjectSettings.globalize_path(backup_path)
+		)
+		if backup_error != OK:
+			push_warning("Não foi possível atualizar o backup do salvamento: %s" % error_string(backup_error))
+	var save_error := config.save(save_path)
+	if save_error != OK:
+		push_error("Falha ao salvar o progresso de Tobi: %s" % error_string(save_error))
+		return false
+	return true
 
 func _has_equipped_name(owned_ids: Array[String], catalog: Dictionary, equipped_name: String) -> bool:
 	for item_id in owned_ids:
@@ -477,8 +490,18 @@ func _validated_region_flags(raw_flags: Variant) -> Dictionary:
 
 func load_game() -> bool:
 	var config := ConfigFile.new()
-	if config.load("user://tobi_save.cfg") != OK:
-		return false
+	var load_error := config.load("user://tobi_save.cfg")
+	if load_error != OK:
+		var backup_config := ConfigFile.new()
+		if backup_config.load("user://tobi_save.bak") != OK:
+			return false
+		config = backup_config
+		var restore_error := DirAccess.copy_absolute(
+			ProjectSettings.globalize_path("user://tobi_save.bak"),
+			ProjectSettings.globalize_path("user://tobi_save.cfg")
+		)
+		if restore_error != OK:
+			push_warning("O backup foi carregado, mas não pôde restaurar o arquivo principal: %s" % error_string(restore_error))
 	var raw_data: Variant = config.get_value("save", "data", {})
 	if not (raw_data is Dictionary):
 		return false
