@@ -1,58 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" viewBox="0 0 80 96" shape-rendering="crispEdges">
-<rect width="80" height="96" fill="none"/>
-<!-- ground shadow -->
-<path d="M14 89H65V93H14Z" fill="#090d15" opacity=".72"/><path d="M21 87H59V90H21Z" fill="#171b24"/>
-<!-- back ear -->
-<path d="M17 5H29V10H33V31H29V38H23V29H18V18H14V10H17Z" fill="#eee6d8"/>
-<path d="M20 10H27V29H24V33H21V25H18V15H20Z" fill="#8b8178"/>
-<path d="M17 9H20V22H17Z" fill="#fff9ed"/>
-<!-- front ear -->
-<path d="M43 2H58V8H63V15H66V35H60V41H53V32H48V22H43Z" fill="#f0e9dc"/>
-<path d="M49 8H57V28H60V34H55V29H50V20H47V11H49Z" fill="#857b73"/>
-<path d="M46 7H50V22H47V16H45Z" fill="#fff9ec"/>
-<!-- Lionhead mane: dense, long cheek and neck fur, framing the face -->
-<path d="M10 34H15V27H20V22H27V17H37V15H48V18H58V23H65V30H70V39H68V49H64V57H60V65H54V70H47V67H39V71H31V67H24V63H18V57H14V50H10V42Z" fill="#c9c5bd"/>
-<path d="M14 34H19V29H24V24H31V20H39V19H48V21H57V26H62V32H66V40H64V48H60V56H56V62H50V65H43V63H35V66H28V62H22V57H18V50H14V43Z" fill="#f5f1e9"/>
-<!-- layered locks of the characteristic Lionhead ruff -->
-<path d="M12 37H17V48H13V44H10V39Z M17 51H23V61H18V57H15V53Z M23 58H30V67H24V64H20V60Z M31 62H39V69H32V66H28Z M43 62H51V68H44V66H40Z M54 57H61V65H55V62H51Z M61 48H67V57H62V54H59Z M65 37H70V46H66V43H63Z" fill="#e6e1d8"/>
-<path d="M18 29H23V34H18Z M27 21H33V26H27Z M39 17H45V21H39Z M55 24H61V29H55Z" fill="#fffaf1"/>
-<path d="M14 42H18V49H14Z M22 57H27V63H22Z M34 64H39V68H34Z M52 60H57V65H52Z M62 50H66V56H62Z" fill="#b9b5ae"/>
-<!-- subtle cool brown-grey Lionhead markings, matching Tobi's natural coat -->
-<path d="M17 34H26V29H34V33H31V41H26V47H19V43H15V38H17Z" fill="#82776f"/>
-<path d="M44 27H53V30H61V38H57V44H49V40H44V35H40V30H44Z" fill="#766d68"/>
-<path d="M20 34H26V38H22V42H18V38H20Z" fill="#a3988d"/>
-<path d="M48 30H54V34H58V38H53V36H48Z" fill="#a0968b"/>
-<!-- cheeks and muzzle -->
-<path d="M26 42H52V48H48V54H30V51H25V47H22V44H26Z" fill="#fff7e9"/>
-<path d="M28 45H39V51H31V49H27Z M41 45H50V49H45V51H41Z" fill="#e6d9c9"/>
-<rect x="29" y="39" width="4" height="4" fill="#151820"/><rect x="49" y="39" width="4" height="4" fill="#151820"/>
-<rect x="30" y="39" width="2" height="2" fill="#fff4dc"/><rect x="50" y="39" width="2" height="2" fill="#fff4dc"/>
-<path d="M37 49H44V52H41V54H38V52H35V50H37Z" fill="#5d4038"/>
-<path d="M36 55H45" stroke="#9b6d5b" stroke-width="2"/>
-<!-- neck and tunic -->
-<path d="M29 56H49V61H57V69H23V62H29Z" fill="#4a2935"/>
-<path d="M24 62H34V68H29V80H19V69H24Z" fill="#7e3548"/>
-<path d="M47 60H54V66H60V81H51V72H46Z" fill="#652b3b"/>
-<!-- cape silhouette -->
-<path d="M23 61H54L61 68L57 88H17L15 75L19 66Z" fill="#6e293b"/>
-<path d="M21 68H29V86H17L18 74Z" fill="#913d50"/>
-<path d="M32 64H39V88H31Z" fill="#843448"/>
-<path d="M43 64H50V86H43Z" fill="#8f394c"/>
-<path d="M52 69H58L55 87H50Z" fill="#592433"/>
-<path d="M23 66H27V77H23ZM35 65H38V81H35ZM46 66H49V79H46Z" fill="#b75b62"/>
-<path d="M18 84H28V88H17ZM31 85H40V89H30ZM45 84H56V88H44Z" fill="#4b202d"/>
-<!-- belt and buckle -->
-<path d="M20 77H57V82H20Z" fill="#30242a"/><path d="M34 76H43V84H34Z" fill="#c39a5d"/><path d="M36 78H41V82H36Z" fill="#f0d18a"/>
-<!-- boots -->
-<path d="M21 86H31V91H14V88H21ZM45 86H55V89H64V92H43V89H45Z" fill="#34272a"/>
-<path d="M15 91H32V93H14ZM43 91H64V93H42Z" fill="#15151b"/>
-<path d="M22 86H28V89H22ZM48 86H54V89H48Z" fill="#76513c"/>
-<!-- sword hilt and blade -->
-<path d="M65 34H68V71H65Z" fill="#9caeb9"/><path d="M66 33H68V67H66Z" fill="#eef3e8"/>
-<path d="M63 35H65V62H63Z" fill="#6f8795"/>
-<path d="M60 66H73V70H60Z" fill="#c39a5d"/><path d="M65 70H69V80H65Z" fill="#53372e"/><path d="M63 79H71V82H63Z" fill="#d0a65f"/>
-<!-- tiny stitching and highlights -->
-<path d="M25 59H29V62H25ZM47 58H50V61H47Z" fill="#d7a96c"/>
-<path d="M20 72H23V80H20ZM53 73H56V81H53Z" fill="#c56c70"/>
-<rect x="24" y="29" width="3" height="2" fill="#e9b38c"/><rect x="52" y="30" width="3" height="2" fill="#dca17e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="144" viewBox="0 0 128 144" shape-rendering="crispEdges">
+<rect width="128" height="144" fill="none"/>
+<!-- shadow -->
+<ellipse cx="66" cy="136" rx="39" ry="5" fill="#080b12" opacity=".65"/>
+<!-- ears behind the mane -->
+<path d="M37 38 29 25 25 8 31 3 43 10 50 30Z" fill="#f2eee5" stroke="#82776f" stroke-width="3"/>
+<path d="M31 11 37 14 43 32 37 34Z" fill="#8a7770"/>
+<path d="M66 31 71 13 82 3 91 7 90 25 82 43Z" fill="#eee9df" stroke="#766c67" stroke-width="3"/>
+<path d="M76 13 83 9 85 25 79 34Z" fill="#87746d"/>
+<!-- cape, sweeping behind -->
+<path d="M63 74 89 69 105 78 122 92 115 101 125 112 112 116 120 127 103 125 94 119 83 111 69 105Z" fill="#68283a" stroke="#321d2b" stroke-width="3"/>
+<path d="M83 77 101 83 116 98 105 96 92 91Z" fill="#a43c50"/>
+<path d="M91 96 116 112 103 111 88 104Z" fill="#8e3348"/>
+<path d="M94 111 112 123 100 120 87 113Z" fill="#b24b59"/>
+<!-- fluffy compact body -->
+<path d="M42 83 31 91 29 108 36 121 49 130 78 131 94 122 98 106 91 91 77 82Z" fill="#d9d2c7" stroke="#766e68" stroke-width="3"/>
+<path d="M39 94 33 105 42 116 51 120 56 111 51 99Z" fill="#f8f2e8"/>
+<path d="M63 91 78 88 91 101 88 116 76 126 62 121 56 108Z" fill="#f6f0e7"/>
+<path d="M39 116 48 123 57 119 53 131 42 128Z M70 120 80 124 89 116 91 128 78 134 66 130Z" fill="#fff9ef"/>
+<!-- legs and boots -->
+<path d="M43 119 56 123 54 135 45 138 35 135 37 128Z" fill="#eee7dc" stroke="#8b8178" stroke-width="2"/>
+<path d="M71 122 84 119 91 130 87 138 72 139 66 133Z" fill="#eee7dc" stroke="#8b8178" stroke-width="2"/>
+<path d="M35 132 55 132 57 140 31 140 29 137Z M70 133 90 132 95 139 68 141 65 137Z" fill="#594238" stroke="#2d2526" stroke-width="2"/>
+<path d="M32 138H55V141H30Z M68 139H94V142H67Z" fill="#211e23"/>
+<!-- broad lionhead ruff, many layered locks -->
+<path d="M22 52 17 43 22 34 30 31 31 22 42 20 48 14 59 18 68 13 79 20 90 19 96 29 105 34 104 46 111 54 106 66 109 77 101 85 99 98 88 105 78 101 70 111 59 104 49 111 41 102 29 101 25 91 17 84 21 73 14 65Z" fill="#c7c1b9" stroke="#746d68" stroke-width="3"/>
+<path d="M25 49 27 38 37 31 43 24 57 24 64 20 76 25 88 27 98 38 101 51 104 62 98 77 91 91 81 96 72 91 62 99 51 94 41 98 31 87 25 75 20 64Z" fill="#f8f3e9"/>
+<!-- individual mane tufts -->
+<path d="M20 49 29 46 27 61 20 64 16 58Z M22 69 33 67 32 83 25 87 19 79Z M31 87 43 83 45 99 36 101 29 94Z M45 94 57 91 60 105 49 108 42 101Z M65 94 77 91 83 103 74 110 63 105Z M83 84 96 78 101 88 94 99 84 99Z M96 62 107 58 108 71 100 80 94 73Z M91 40 101 39 106 50 99 59 92 53Z" fill="#e8e2d9"/>
+<path d="M28 38 38 29 43 35 34 45Z M47 24 58 21 63 29 52 33Z M70 23 81 27 83 35 72 31Z M88 33 97 39 94 47 85 42Z" fill="#fffaf2"/>
+<path d="M24 58 30 55 29 66 22 68Z M34 82 42 80 45 89 37 93Z M54 94 62 91 65 100 57 104Z M79 88 88 82 92 90 84 97Z M98 63 103 60 103 69 98 74Z" fill="#b8b2ab"/>
+<!-- facial mask: natural grey-brown markings -->
+<path d="M34 43 44 34 55 37 57 49 51 61 39 65 30 57Z" fill="#81756d"/>
+<path d="M70 36 83 34 94 44 94 57 84 65 72 59 66 48Z" fill="#756b66"/>
+<path d="M37 45 45 40 51 44 48 54 39 58 34 53Z" fill="#a99b8e"/>
+<path d="M75 40 84 39 90 47 86 56 77 54 72 47Z" fill="#a3988c"/>
+<!-- small lionhead face -->
+<path d="M47 49 59 44 73 46 83 55 80 69 69 77 53 73 43 62Z" fill="#fff8ec"/>
+<path d="M48 57 57 53 62 58 57 64 48 64Z M70 56 79 56 81 63 73 66 68 62Z" fill="#e8ddd0"/>
+<ellipse cx="55" cy="55" rx="3.5" ry="4.5" fill="#151820"/>
+<ellipse cx="75" cy="55" rx="3.5" ry="4.5" fill="#151820"/>
+<rect x="54" y="53" width="2" height="2" fill="#fff5df"/><rect x="74" y="53" width="2" height="2" fill="#fff5df"/>
+<path d="M62 65 69 65 72 69 67 73 62 70 59 68Z" fill="#62443d"/>
+<path d="M65 74 70 74" stroke="#9d7567" stroke-width="2"/>
+<!-- neck fur over tunic -->
+<path d="M48 78 61 82 75 77 83 86 77 99 65 104 52 98 43 88Z" fill="#fff8ed"/>
+<path d="M47 83 56 87 53 98 45 93Z M73 83 82 87 78 98 70 101Z" fill="#e3ddd4"/>
+<!-- leather harness and belt -->
+<path d="M47 92 80 90 84 98 50 105Z" fill="#543b31" stroke="#2e2728" stroke-width="2"/>
+<path d="M61 94 72 92 74 103 63 105Z" fill="#c79a4d" stroke="#62452d" stroke-width="2"/>
+<rect x="65" y="96" width="5" height="5" fill="#f1d28a"/>
+<!-- short wine-red shoulder cape clasp -->
+<path d="M48 82 58 79 66 85 60 92 50 91Z" fill="#8f3448" stroke="#4b2232" stroke-width="2"/>
+<circle cx="57" cy="86" r="4" fill="#d7a34f" stroke="#694b2c" stroke-width="2"/>
+<!-- sword held low on left -->
+<path d="M40 103 12 129 8 125 34 96Z" fill="#d9e2e5" stroke="#647986" stroke-width="2"/>
+<path d="M12 129 8 125 34 96 29 111Z" fill="#f7fbf4"/>
+<path d="M31 95 39 102 35 107 27 100Z" fill="#c49a55" stroke="#65492f" stroke-width="2"/>
+<path d="M28 101 20 109 17 106 25 98Z" fill="#684331"/>
+<!-- fur highlights -->
+<path d="M39 33 44 29 48 33 43 38Z M60 23 66 21 69 26 63 29Z M84 31 89 35 85 39 80 35Z M31 73 37 78 33 82 28 77Z M87 73 93 69 95 75 90 80Z" fill="#fffdf7"/>
 </svg>
