@@ -59,6 +59,35 @@ func _draw_mountains() -> void:
 	for x in [300.0, 760.0, 1180.0, 1510.0]:
 		draw_circle(Vector2(x, 291.0), 8.0, Color("#71818b"))
 		draw_circle(Vector2(x + 10.0, 294.0), 5.0, Color("#9cabb0"))
+	# Pale quartz traces form a restrained visual breadcrumb toward the upper ridge.
+	_draw_route_crystal(Vector2(1018.0, 260.0), 0.72)
+	_draw_route_crystal(Vector2(1154.0, 224.0), 0.88)
+	_draw_route_crystal(Vector2(1488.0, 145.0), 1.0)
+
+func _draw_route_crystal(origin: Vector2, scale: float) -> void:
+	var deep := Color("#496675")
+	var body := Color("#8eabb4")
+	var glint := Color("#d7edf0", 0.82)
+	var left := PackedVector2Array([
+		origin + Vector2(-7.0, 4.0) * scale,
+		origin + Vector2(-4.0, -8.0) * scale,
+		origin + Vector2(0.0, -17.0) * scale,
+		origin + Vector2(2.0, 3.0) * scale
+	])
+	var right := PackedVector2Array([
+		origin + Vector2(1.0, 3.0) * scale,
+		origin + Vector2(4.0, -12.0) * scale,
+		origin + Vector2(8.0, 1.0) * scale
+	])
+	draw_colored_polygon(left, deep)
+	draw_colored_polygon(PackedVector2Array([
+		origin + Vector2(-4.0, -8.0) * scale,
+		origin + Vector2(0.0, -17.0) * scale,
+		origin + Vector2(2.0, 3.0) * scale
+	]), body)
+	draw_colored_polygon(right, deep)
+	draw_line(origin + Vector2(-2.0, -6.0) * scale, origin + Vector2(0.0, -14.0) * scale, glint, 1.0)
+	draw_line(origin + Vector2(-9.0, 6.0) * scale, origin + Vector2(9.0, 6.0) * scale, Color("#344a55", 0.8), 1.0)
 
 func _draw_manor() -> void:
 	var stone := Color("#332c3b")
