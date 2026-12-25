@@ -50,6 +50,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
 - [x] Integrar a fachada da oficina à arquitetura da Vila, com letreiro e porta alinhada ao portal; exigir interação consciente (E) para entrar e sair, com indicação contextual e testes de regressão.
 - [x] Transformar a forja em estação funcional de restauração: por 30 moedas, recupera até 35 pontos de vida, sem cobrar quando Tobi já está com a vida cheia; feedback contextual e cobertura de regressão.
+- [x] Adicionar tempero persistente de armas na forja: até 3 níveis, +3 de dano por nível e custos crescentes (60/105/150 moedas); progresso validado no save e dano aplicado ao cálculo real de combate.
 - [x] Refinar o interior da oficina com alvenaria em blocos, vigas, prateleiras, armas, chaminé, carvão, bigorna, martelo, tenazes e núcleo de brasas animado.
 - [x] Integrar silhuetas de fundo específicas para Vila, Floresta, Montanhas, Mansão, Pântano, Fortaleza e Santuário, com paletas e camadas próprias; adicionar testes de associação por região.
 - [x] Refinar o piso das sete regiões com módulos de 32 px alinhados à grade, bordas em camadas e marcas de material por bioma; integração coberta por verificações automatizadas. Ainda é desenho procedural, não tileset final em spritesheet.
@@ -62,6 +63,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 ### 4. Combate e chefes
 - [x] Isolar e cobrir com testes automatizados o cálculo de dano, progressão do combo, janela de encadeamento e buffer de entrada, perfis de hitbox por arma e janela direcional/vertical dos ataques inimigos.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
+- [x] Aplicar o dano temperado da arma equipada diretamente no cálculo de ataque, sem alterar alcance, velocidade ou hitboxes.
 - [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes e suas fases.
 - [x] Adicionar barra de chefe na HUD, com identificação nominal e vida dinâmica para os sete confrontos.
 - [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
