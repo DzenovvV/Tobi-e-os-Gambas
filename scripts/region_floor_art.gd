@@ -31,6 +31,7 @@ func _draw_tile_top(x: float, index: int, p: Dictionary) -> void:
 		region_index = 0
 	var source := Rect2(float(region_index) * TILE_WIDTH, 0.0, TILE_WIDTH, 24.0)
 	draw_texture_rect_region(FLOOR_ATLAS, Rect2(x, TILE_TOP, TILE_WIDTH, 24.0), source, Color.WHITE, false, true)
+	_draw_material_mark(x, TILE_TOP, index, p)
 
 func _draw_material_mark(x: float, top: float, index: int, p: Dictionary) -> void:
 	match region_kind:
