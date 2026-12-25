@@ -8,6 +8,8 @@ const GRAVITY := 900.0
 const DODGE_SPEED := 360.0
 const DODGE_TIME := 0.18
 const DODGE_COOLDOWN := 0.52
+const DASH_UNLOCK_SPEED_MULTIPLIER := 1.18
+const DASH_UNLOCK_EXTRA_TIME := 0.08
 const GROUND_ACCEL := 1150.0
 const AIR_ACCEL := 650.0
 const GROUND_FRICTION := 1450.0
@@ -208,14 +210,15 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = facing < 0
 
 	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0 and dodge_cooldown <= 0.0:
-		dodge_left = DODGE_TIME
+		var has_dash_upgrade := GameState.has_ability("dash")
+		dodge_left = DODGE_TIME + (DASH_UNLOCK_EXTRA_TIME if has_dash_upgrade else 0.0)
 		dodge_elapsed = 0.0
 		dodge_trail_left = 0.0
 		dodge_direction = facing
 		dodge_cooldown = DODGE_COOLDOWN
 		attack_left = 0.0
 		attack_buffer_left = 0.0
-		invulnerable_left = DODGE_TIME + 0.10
+		invulnerable_left = dodge_left + 0.10
 
 	if Input.is_action_just_pressed("subweapon"):
 		_cast_magic()
@@ -244,9 +247,11 @@ func _physics_process(delta: float) -> void:
 		if dodge_trail_left <= 0.0:
 			_spawn_dodge_afterimage()
 			dodge_trail_left = 0.045
-		var dodge_phase := clampf(dodge_elapsed / DODGE_TIME, 0.0, 1.0)
+		var dodge_duration := DODGE_TIME + (DASH_UNLOCK_EXTRA_TIME if GameState.has_ability("dash") else 0.0)
+		var dodge_phase := clampf(dodge_elapsed / dodge_duration, 0.0, 1.0)
 		var dodge_ease := 0.65 + 0.35 * sin(dodge_phase * PI)
-		velocity.x = dodge_direction * DODGE_SPEED * dodge_ease
+		var dash_speed := DODGE_SPEED * (DASH_UNLOCK_SPEED_MULTIPLIER if GameState.has_ability("dash") else 1.0)
+		velocity.x = dodge_direction * dash_speed * dodge_ease
 	else:
 		dodge_trail_left = 0.0
 		var acceleration := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
