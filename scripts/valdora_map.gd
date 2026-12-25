@@ -35,11 +35,15 @@ func _draw() -> void:
 	var current_scene := get_tree().current_scene
 	var current_region := current_scene.name if current_scene != null else ""
 	for link in MAP_LINKS:
+		if link[1] == "GagongoForest" and not GameState.visited_regions.get("GagongoForest", false):
+			continue
 		var start: Vector2 = MAP_POINTS[link[0]]
 		var finish: Vector2 = MAP_POINTS[link[1]]
 		var discovered := GameState.visited_regions.get(link[0], false) and GameState.visited_regions.get(link[1], false)
 		draw_line(start, finish, Color("#b89563", 0.82) if discovered else Color("#5e5960", 0.72), 2.0, true)
 	for region_id in MAP_POINTS:
+		if region_id == "GagongoForest" and not GameState.visited_regions.get("GagongoForest", false):
+			continue
 		var point: Vector2 = MAP_POINTS[region_id]
 		var visited: bool = GameState.visited_regions.get(region_id, false)
 		var is_current := current_region == region_id
