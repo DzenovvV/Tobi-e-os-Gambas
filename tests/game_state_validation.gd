@@ -15,7 +15,7 @@ func _initialize() -> void:
 		failures.append("false string parsing")
 	if not state._safe_bool("true", false):
 		failures.append("true string parsing")
-	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4) or not state._is_supported_save_version(5):
+	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4) or not state._is_supported_save_version(5) or not state._is_supported_save_version(6):
 		failures.append("backward-compatible save versions")
 	if state._is_supported_save_version(999):
 		failures.append("future save version rejection")
@@ -357,6 +357,14 @@ func _initialize() -> void:
 		hud_portrait_file.close()
 	if not FileAccess.file_exists("res://assets/tobi_approved_portrait.png"):
 		failures.append("approved Tobi portrait asset missing")
+
+	var shield_catalog := state.get_equipped_shield_data()
+	if str(shield_catalog.get("name", "")) != "Broquel da Vila":
+		failures.append("starter buckler is equipped by default")
+	if state.shield_data.size() != 3 or not state.shield_data.has("ranger_shield") or not state.shield_data.has("fortress_shield"):
+		failures.append("three shield archetypes are available")
+	if float(state.shield_data["fortress_shield"].get("max_stamina", 0.0)) <= float(state.shield_data["village_buckler"].get("max_stamina", 0.0)):
+		failures.append("fortress shield has higher stamina capacity")
 
 	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script != null:
