@@ -13,7 +13,7 @@ script = ExtResource("1_boss")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_boss")
-scale = Vector2(2.35, 2.35)
+scale = Vector2(1.58, 1.58)
 position = Vector2(0, -12)
 texture_filter = 1
 
