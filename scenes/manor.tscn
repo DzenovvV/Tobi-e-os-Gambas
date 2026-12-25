@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/manor.gd" id="1_manor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ranked_room_exit.tscn" id="5_exit"]
 [ext_resource type="PackedScene" path="res://scenes/manor_commander.tscn" id="6_boss"]
 [ext_resource type="PackedScene" path="res://scenes/meg_advisor.tscn" id="7_meg"]
+[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="8_pickup"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
@@ -39,6 +40,10 @@ position = Vector2(1050, 280)
 [node name="Commander" parent="." instance=ExtResource("6_boss")]
 position = Vector2(1510, 280)
 
+[node name="MoonCharm" parent="." instance=ExtResource("8_pickup")]
+position = Vector2(1240, 278)
+pickup_type = "relic"
+item_id = "moon_charm"
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
 
 [node name="ManorExit" parent="." instance=ExtResource("5_exit")]
