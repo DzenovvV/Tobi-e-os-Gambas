@@ -50,6 +50,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Introduzir uma subida escalonada nas Montanhas Rochosas (patamar e degrau de crista) que conduz à plataforma secreta, preservando o selo de Salto Duplo como requisito de progressão; cobrir nós, posições e colisões com testes automatizados.
 - [x] Ajustar os três patamares da rota para colisão unidirecional com margem de tolerância, permitindo saltos ascendentes sem prender Tobi na face inferior; adicionar regressão para o comportamento das colisões.
 - [x] Alinhar a barreira do Salto Duplo à superfície da plataforma secreta e verificar sua posição/colisão nos testes de integridade.
+- [x] Dar às plataformas elevadas silhuetas de rocha estratificada e veios minerais próprios, preservando a superfície de colisão e verificando os detalhes no teste de cena.
 - [ ] Expandir os tilesets para plataformas elevadas, escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
