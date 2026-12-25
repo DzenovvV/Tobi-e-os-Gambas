@@ -10,6 +10,7 @@ var defeated_bosses: Array[String] = []
 var visited_regions: Dictionary = {}
 var game_completed := false
 var best_gagongo_wave := 0
+var pending_transition_spawn := Vector2(-1.0, -1.0)
 
 var level := 1
 var experience := 0
@@ -71,6 +72,16 @@ const BOSS_NAMES := {
 
 func _ready() -> void:
 	load_game()
+
+func set_transition_spawn(spawn_position: Vector2) -> void:
+	pending_transition_spawn = spawn_position
+
+func consume_transition_spawn(default_position: Vector2) -> Vector2:
+	if pending_transition_spawn.x < 0.0 or pending_transition_spawn.y < 0.0:
+		return default_position
+	var spawn_position := pending_transition_spawn
+	pending_transition_spawn = Vector2(-1.0, -1.0)
+	return spawn_position
 
 func visit_region(scene_name: String) -> void:
 	if not REGION_NAMES.has(scene_name) or visited_regions.get(scene_name, false):
