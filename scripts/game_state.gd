@@ -162,6 +162,20 @@ func visit_region(scene_name: String) -> void:
 	save_game()
 	inventory_changed.emit()
 
+func get_discovered_secret_count() -> int:
+	var total := 0
+	for secret_id in discovered_secrets:
+		if _safe_bool(discovered_secrets[secret_id]):
+			total += 1
+	return total
+
+func get_visited_region_count() -> int:
+	var total := 0
+	for scene_name in REGION_NAMES:
+		if visited_regions.get(scene_name, false):
+			total += 1
+	return total
+
 func get_map_status_text() -> String:
 	var lines: Array[String] = ["REGIÕES DE VALDORA"]
 	for scene_name in REGION_NAMES:
@@ -175,6 +189,13 @@ func get_map_status_text() -> String:
 	for boss_id in BOSS_NAMES:
 		var status := "✓" if has_defeated_boss(boss_id) else "—"
 		lines.append("%s %s" % [status, BOSS_NAMES[boss_id]])
+	lines.append("")
+	lines.append("PROGRESSO DA EXPLORAÇÃO")
+	lines.append("Regiões: %d/%d" % [get_visited_region_count(), REGION_NAMES.size()])
+	lines.append("Chefes: %d/%d" % [defeated_bosses.size(), BOSS_NAMES.size()])
+	var secret_count := get_discovered_secret_count()
+	if secret_count > 0:
+		lines.append("Segredos descobertos: %d" % secret_count)
 	lines.append("")
 	lines.append("MISSÃO DA LAIKA")
 	lines.append(get_quest_status_text("forest_patrol"))
