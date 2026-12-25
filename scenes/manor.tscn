@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/manor.gd" id="1_manor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ability_gate.tscn" id="9_gate"]
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="10_backdrop"]
+[ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="11_floor"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
@@ -93,3 +94,6 @@ position = Vector2(1740, 302)
 target_scene = "res://scenes/swamp.tscn"
 required_boss_id = "commander_gamba"
 locked_message = "O caminho para o Pântano está selado. Derrote o Comandante Gambá."
+[node name="SurfaceArt" type="Node2D" parent="Floor"]
+script = ExtResource("11_floor")
+region_kind = "manor"
