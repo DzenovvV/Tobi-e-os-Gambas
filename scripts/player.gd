@@ -50,6 +50,8 @@ var camera_shake_duration := 0.0
 var camera_base_offset := Vector2.ZERO
 var visual_state := "idle"
 var visual_state_time := 0.0
+var visual_transition_from := "idle"
+var visual_transition_pulse := 0.0
 
 const ATTACK_ACTIVE_START := 0.22
 const ATTACK_ACTIVE_END := 0.78
@@ -120,7 +122,7 @@ func _process(delta: float) -> void:
 	camera_base_offset = camera_base_offset.lerp(camera_target, minf(1.0, delta * 3.2))
 	var next_visual_state := _resolve_visual_state()
 	if next_visual_state != visual_state:
-			visual_transition_from = visual_state
+		visual_transition_from = visual_state
 		visual_state = next_visual_state
 		visual_state_time = 0.0
 		visual_transition_pulse = 1.0
@@ -139,12 +141,14 @@ func _process(delta: float) -> void:
 		camera.offset = camera.offset.lerp(camera_base_offset, minf(1.0, delta * 14.0))
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
 	var grounded := is_on_floor()
-	var moving := visual_state == "run"
+	var moving := visual_state == "run" or visual_state == "walk"
 	var running := moving and absf(velocity.x) > SPEED * 0.78
 	var bob := 0.0
 	match visual_state:
 		"run":
-			bob = sin(visual_time * (17.0 if running else 12.0)) * (1.5 if running else 1.0)
+			bob = sin(visual_time * 17.0) * 1.5
+		"walk":
+			bob = sin(visual_time * 11.0) * 0.85
 		"idle":
 			bob = sin(visual_time * 2.8) * 0.8
 		"hurt":
@@ -186,8 +190,11 @@ func _process(delta: float) -> void:
 	# combat states remain visually distinct without changing the collision body.
 	match visual_state:
 		"run":
-			target_rotation += sin(visual_time * (17.0 if running else 12.0)) * 0.025
-			target_x = -sin(visual_time * (17.0 if running else 12.0)) * 1.1
+			target_rotation += sin(visual_time * 17.0) * 0.025
+			target_x = -sin(visual_time * 17.0) * 1.1
+		"walk":
+			target_rotation += sin(visual_time * 11.0) * 0.012
+			target_x = -sin(visual_time * 11.0) * 0.55
 		"jump":
 			target_rotation += -0.055 * facing
 			target_x = -2.0 * facing
@@ -204,6 +211,8 @@ func _process(delta: float) -> void:
 		"hurt":
 			target_rotation += -0.09 * facing
 			target_x = -2.0 * facing
+	if visual_transition_pulse > 0.0:
+		target_scale *= get_transition_scale(visual_transition_from, visual_state, visual_transition_pulse)
 	if hurt_flash_left > 0.0:
 		target_rotation += deg_to_rad(-5.0 * facing)
 	sprite.position = sprite.position.lerp(Vector2(target_x, target_y), minf(1.0, delta * 16.0))
@@ -327,9 +336,32 @@ func _resolve_visual_state() -> String:
 		return "attack"
 	if not is_on_floor():
 		return "jump" if velocity.y < -35.0 else "fall"
-	if absf(velocity.x) > 18.0:
+	if absf(velocity.x) > SPEED * 0.72:
 		return "run"
+	if absf(velocity.x) > 18.0:
+		return "walk"
 	return "idle"
+
+static func get_transition_scale(from_state: String, to_state: String, weight: float) -> Vector2:
+	var pulse := clampf(weight, 0.0, 1.0)
+	match to_state:
+		"walk", "run":
+			if from_state == "idle":
+				return Vector2(1.0 + 0.035 * pulse, 1.0 - 0.025 * pulse)
+		"jump":
+			if from_state == "idle" or from_state == "walk" or from_state == "run":
+				return Vector2(1.0 - 0.025 * pulse, 1.0 + 0.045 * pulse)
+		"fall":
+			if from_state == "jump":
+				return Vector2(1.0 + 0.035 * pulse, 1.0 - 0.035 * pulse)
+		"idle":
+			if from_state == "run" or from_state == "walk":
+				return Vector2(1.0 + 0.055 * pulse, 1.0 - 0.045 * pulse)
+		"hurt":
+			return Vector2(1.0 + 0.035 * pulse, 1.0 - 0.025 * pulse)
+		"dodge":
+			return Vector2(1.0 + 0.06 * pulse, 1.0 - 0.05 * pulse)
+	return Vector2.ONE
 
 static func get_next_combo_stage(current_stage: int, combo_window_remaining: float) -> int:
 	return (clampi(current_stage, 0, 3) % 3) + 1 if combo_window_remaining > 0.0 else 1
