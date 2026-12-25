@@ -29,7 +29,11 @@ func _process(delta: float) -> void:
 	if player_inside and Input.is_action_just_pressed("interact"):
 		GameState.current_health = GameState.get_effective_max_health()
 		GameState.current_mp = GameState.get_effective_max_mp()
-		var saved: bool = GameState.save_game()
+		var current_scene := get_tree().current_scene
+		var player := get_tree().get_first_node_in_group("player") as Node2D
+		var saved := false
+		if current_scene != null and is_instance_valid(player):
+			saved = GameState.set_checkpoint(current_scene.scene_file_path, player.global_position)
 		GameState.stats_changed.emit()
 		status_label.text = "PROGRESSO SALVO" if saved else "FALHA AO SALVAR"
 		status_label.visible = true
