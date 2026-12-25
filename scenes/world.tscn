@@ -23,9 +23,13 @@
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="15_foreground"]
 [ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 [ext_resource type="Script" path="res://scripts/interior_door.gd" id="21_interior_door"]
+[ext_resource type="Script" path="res://scripts/secret_cache.gd" id="22_secret_cache"]
 
 [sub_resource type="RectangleShape2D" id="InteriorDoorShape"]
 size = Vector2(42, 84)
+
+[sub_resource type="CircleShape2D" id="SecretCacheShape"]
+radius = 30.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 48)
@@ -132,3 +136,12 @@ arrival_position = Vector2(180, 260)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BlacksmithDoor"]
 position = Vector2(0, -42)
 shape = SubResource("InteriorDoorShape")
+
+[node name="VillageRootCache" type="Area2D" parent="."]
+position = Vector2(1390, 278)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("22_secret_cache")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VillageRootCache"]
+shape = SubResource("SecretCacheShape")
