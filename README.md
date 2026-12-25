@@ -233,7 +233,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 
 ## Mapa ilustrado de Valdora
 - O painel M agora combina um mapa de regiões conectadas com marcadores de exploração e estado dos chefes.
-- Áreas visitadas, região atual e chefes derrotados recebem sinais visuais distintos; Gagongo aparece como ramificação secreta ligada à Floresta Sombria.
+- Áreas visitadas, região atual e chefes derrotados recebem sinais visuais distintos; a ramificação de Gagongo permanece oculta até ser descoberta na Floresta Sombria.
 - O painel usa rolagem para preservar a lista completa de regiões, chefes e progresso da missão em resoluções menores.
 - A suíte headless foi ampliada para carregar e instanciar as oito cenas de campanha, verificando a presença do jogador e da HUD em cada região.
 - A checagem ampliada encontrou e corrigiu a ordem inválida da declaração de recurso em `scenes/hud.tscn`. A correção ainda depende da execução final da CI para ser considerada validada.
+
+- O mapa e a lista textual preservam o segredo de Gagongo: a região e seu recorde só aparecem depois que a área é descoberta; há teste de regressão para os dois estados.
