@@ -215,3 +215,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Quando encontra um formato futuro não suportado ou uma estrutura principal inválida, o jogo bloqueia novas gravações para não sobrescrever silenciosamente o arquivo existente; o comportamento também é coberto pelos testes.
 - Na leitura do save, vida e magia agora são limitadas aos máximos reais da armadura e relíquia validadas, não apenas aos maiores bônus possíveis do catálogo.
 - Habilidades e regiões salvas agora usam conversão booleana estrita; textos como `"false"` não são interpretados incorretamente como verdadeiro.
+
+## Recompensas de combate — espólios
+- Gambás comuns agora podem deixar pequenos espólios ao serem derrotados: moedas, recuperação de vida ou magia.
+- A chance é distribuída em uma tabela simples e os valores são moderados, preservando as recompensas fixas de XP/moedas e evitando transformar cada combate em uma chuva de itens.
