@@ -99,6 +99,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Esquiva agora tem janela curta de invulnerabilidade, interrompe o golpe em andamento e possui intervalo de recuperação para evitar repetição ilimitada.
 - Ataques respeitam a categoria da arma: chicote cobre uma área vertical maior e adagas têm uma área mais concentrada; o sistema mantém combo e prevenção de acertos repetidos no mesmo golpe.
 - Inimigos comuns só entram em perseguição quando Tobi está em uma faixa vertical próxima, evitando perseguições horizontais sem sentido entre plataformas; a preparação do golpe recebeu um indicador visual pulsante.
+- Golpes dos gambás comuns agora verificam também o lado para o qual o inimigo anunciou o ataque. Se Tobi atravessar o adversário durante a preparação e ficar atrás dele, o golpe pode errar, valorizando esquiva, posicionamento e leitura do telégrafo.
 - Vida máxima efetiva considera bônus de armadura, MP máximo considera relíquias, cura e evolução respeitam esses limites, e a HUD exibe a vida máxima efetiva.
 - Estas alterações foram publicadas por revisão de código. Ainda não foram executadas no Godot nesta sessão; validação de runtime e ajuste de valores continuam pendentes.
 
