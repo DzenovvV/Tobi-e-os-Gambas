@@ -228,6 +228,7 @@ func _initialize() -> void:
 			"func _update_boss_panel()",
 			"get_nodes_in_group(\"boss\")",
 			"boss_health_bar.value",
+			"boss_health_displayed = move_toward",
 			"COELHO EXILADO"
 		]:
 			if not boss_hud_source.contains(boss_hud_feature):
