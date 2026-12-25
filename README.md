@@ -129,3 +129,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - A esquiva de Tobi agora deixa breves imagens residuais azuladas do sprite, com transparência e expansão suaves. O rastro acompanha orientação, escala e pose atuais do personagem e desaparece automaticamente em poucos instantes.
 - O efeito é limitado à janela de esquiva e usa sprites temporários removidos ao fim do tween, evitando acumular objetos na cena.
 - É um reforço de leitura e impacto visual; não substitui a integração futura de animações quadro a quadro.
+
+## Combate — confirmação de acerto
+- Golpes corpo a corpo que realmente atingem um inimigo agora aplicam um pulso curto e discreto de câmera; o terceiro golpe do combo recebe intensidade ligeiramente maior.
+- O feedback é disparado apenas no primeiro alvo atingido por golpe, evitando tremor excessivo ao atravessar grupos. Impactos mais fortes, como dano recebido, mantêm prioridade sobre esse efeito leve.
+- O efeito reforça a confirmação do contato sem alterar dano, alcance, janela de ataque ou regras de invulnerabilidade.
