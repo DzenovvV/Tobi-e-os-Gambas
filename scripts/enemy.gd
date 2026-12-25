@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const DAMAGE_NUMBER := preload("res://scripts/damage_number.gd")
+const PICKUP_SCENE := preload("res://scenes/pickup.tscn")
 
 enum State { PATROL, CHASE, WINDUP, STRIKE, RECOVER, HURT }
 
@@ -173,7 +174,30 @@ func take_damage(amount: int) -> void:
 			GameState.register_enemy_defeat()
 		GameState.add_experience(35)
 		GameState.add_coins(8)
+		_drop_loot()
 		queue_free()
+
+
+func _drop_loot() -> void:
+	var roll := randf()
+	var drop_type := ""
+	var drop_amount := 0
+	if roll < 0.10:
+		drop_type = "heart"
+		drop_amount = randi_range(6, 10)
+	elif roll < 0.22:
+		drop_type = "mana"
+		drop_amount = randi_range(5, 8)
+	elif roll < 0.52:
+		drop_type = "coin"
+		drop_amount = randi_range(5, 12)
+	if drop_type.is_empty():
+		return
+	var drop = PICKUP_SCENE.instantiate()
+	drop.pickup_type = drop_type
+	drop.amount = drop_amount
+	get_tree().current_scene.add_child(drop)
+	drop.global_position = global_position + Vector2(0.0, -12.0)
 
 func _draw() -> void:
 	if state == State.WINDUP:
