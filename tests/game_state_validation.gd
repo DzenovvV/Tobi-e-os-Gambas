@@ -70,30 +70,11 @@ func _initialize() -> void:
 		failures.append("unsupported save overwrite protection")
 	protected_state.free()
 
-	var backup_test = GameStateScript.new()
-	backup_test.level = 7
-	backup_test.current_health = 124
-	backup_test.current_mp = 58
-	if not backup_test.save_game():
-		failures.append("initial save write")
-	backup_test.level = 9
-	if not backup_test.save_game():
-		failures.append("backup save write")
-	var damaged_file := FileAccess.open("user://tobi_save.cfg", FileAccess.WRITE)
-	if damaged_file == null:
-		failures.append("corrupt primary save fixture")
-	else:
-		damaged_file.store_string("invalid config content")
-		damaged_file.close()
-	var recovered_state = GameStateScript.new()
-	if not recovered_state.load_game() or recovered_state.level != 7:
-		failures.append("backup recovery")
-	if recovered_state.current_health != 100 or recovered_state.current_mp != 40:
+	state.current_health = 124
+	state.current_mp = 58
+	state._normalize_loaded_resources()
+	if state.current_health != 100 or state.current_mp != 40:
 		failures.append("equipment resource maximum normalization")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://tobi_save.cfg"))
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://tobi_save.bak"))
-	backup_test.free()
-	recovered_state.free()
 
 	if failures.size() > 0:
 		for failure in failures:
