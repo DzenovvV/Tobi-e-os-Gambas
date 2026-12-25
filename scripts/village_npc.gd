@@ -10,6 +10,7 @@ var player_nearby := false
 var message_time := 0.0
 var idle_time := 0.0
 var base_sprite_y := 0.0
+var base_sprite_scale := Vector2.ONE
 var interaction_hint: Label
 
 @onready var dialogue: PanelContainer = $Dialogue
@@ -22,6 +23,7 @@ func _ready() -> void:
 	dialogue.visible = false
 	if character_sprite != null:
 		base_sprite_y = character_sprite.position.y
+		base_sprite_scale = character_sprite.scale
 		idle_time = float(get_instance_id() % 100) * 0.13
 	_create_interaction_hint()
 	_apply_dialogue_style()
@@ -49,7 +51,7 @@ func _process(delta: float) -> void:
 		var bob := sin(idle_time * idle_bob_speed) * idle_bob_height
 		character_sprite.position.y = base_sprite_y + bob
 		var breath := 1.0 + sin(idle_time * idle_bob_speed * 0.5) * 0.012
-		character_sprite.scale = Vector2(1.0 / breath, breath)
+		character_sprite.scale = base_sprite_scale * Vector2(1.0 / breath, breath)
 	if message_time > 0.0:
 		message_time -= delta
 		if message_time <= 0.0:
