@@ -194,3 +194,5 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Os novos arquivos de progresso recebem uma versão explícita de formato.
 - Saves antigos sem esse campo continuam sendo lidos como versão 1; saves com versão futura desconhecida são recusados sem sobrescrever automaticamente os dados.
 - O teste automatizado cobre a compatibilidade com versões anteriores e a recusa de versões não suportadas.
+
+- A experiência carregada também é normalizada para ficar abaixo do próximo limiar de nível, evitando barras acima de 100% em saves inconsistentes.
