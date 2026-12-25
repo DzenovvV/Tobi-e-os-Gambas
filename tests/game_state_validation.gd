@@ -386,6 +386,16 @@ func _initialize() -> void:
 			failures.append("axe swing carries a heavier visual profile")
 		if float(dagger_visual.reach) >= float(sword_visual.reach) or int(dagger_visual.trails) != 2:
 			failures.append("dagger swing stays compact with paired trails")
+		var idle_shear := player_combat_script.get_visual_skew("idle", 1.0, 1)
+		var run_shear := player_combat_script.get_visual_skew("run", 1.0, 1)
+		var reverse_run_shear := player_combat_script.get_visual_skew("run", 1.0, -1)
+		var dodge_shear := player_combat_script.get_visual_skew("dodge", 0.0, 1)
+		if absf(idle_shear) > 0.01:
+			failures.append("Tobi idle shear remains almost imperceptible")
+		if run_shear >= 0.0 or reverse_run_shear <= 0.0:
+			failures.append("Tobi run shear follows facing direction")
+		if dodge_shear >= 0.0:
+			failures.append("Tobi dodge pose leans into travel")
 		var run_transition: Vector2 = player_combat_script.get_transition_scale("idle", "run", 1.0)
 		var jump_transition: Vector2 = player_combat_script.get_transition_scale("run", "jump", 1.0)
 		var landing_transition: Vector2 = player_combat_script.get_transition_scale("jump", "fall", 1.0)
