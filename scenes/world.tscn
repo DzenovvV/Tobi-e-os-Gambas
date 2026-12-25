@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -9,13 +9,17 @@
 [ext_resource type="PackedScene" path="res://scenes/save_shrine.tscn" id="7_shrine"]
 [ext_resource type="PackedScene" path="res://scenes/room_exit.tscn" id="8_exit"]
 [ext_resource type="PackedScene" path="res://scenes/village_npc.tscn" id="9_npc"]
+[ext_resource type="PackedScene" path="res://scenes/huskar.tscn" id="16_huskar"]
+[ext_resource type="PackedScene" path="res://scenes/bolota.tscn" id="17_bolota"]
+[ext_resource type="PackedScene" path="res://scenes/amarelinha.tscn" id="18_amarelinha"]
+[ext_resource type="PackedScene" path="res://scenes/branquinha.tscn" id="19_branquinha"]
+[ext_resource type="PackedScene" path="res://scenes/meg_advisor.tscn" id="20_meg"]
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="10_backdrop"]
 [ext_resource type="Script" path="res://scripts/region_landmarks.gd" id="12_landmarks"]
 [ext_resource type="Script" path="res://scripts/region_ambience.gd" id="13_ambience"]
 [ext_resource type="Script" path="res://scripts/region_lighting.gd" id="14_lighting"]
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="11_floor"]
-
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="15_foreground"]
 [ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 
@@ -33,9 +37,11 @@ region_kind = "village"
 [node name="RegionalLandmarks" type="Node2D" parent="."]
 script = ExtResource("12_landmarks")
 region_kind = "village"
+
 [node name="RegionalAmbience" type="Node2D" parent="."]
 script = ExtResource("13_ambience")
 region_kind = "village"
+
 [node name="RegionalLighting" type="Node2D" parent="."]
 script = ExtResource("14_lighting")
 region_kind = "village"
@@ -43,8 +49,6 @@ region_kind = "village"
 [node name="RegionalForeground" type="Node2D" parent="."]
 script = ExtResource("15_foreground")
 region_kind = "village"
-
-
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_world")
@@ -87,12 +91,28 @@ position = Vector2(170, 302)
 [node name="Laika" parent="." instance=ExtResource("9_npc")]
 position = Vector2(330, 302)
 
+[node name="Huskar" parent="." instance=ExtResource("16_huskar")]
+position = Vector2(560, 302)
+
+[node name="Bolota" parent="." instance=ExtResource("17_bolota")]
+position = Vector2(730, 302)
+
+[node name="Amarelinha" parent="." instance=ExtResource("18_amarelinha")]
+position = Vector2(1060, 302)
+
+[node name="Branquinha" parent="." instance=ExtResource("19_branquinha")]
+position = Vector2(1260, 302)
+
+[node name="Meg" parent="." instance=ExtResource("20_meg")]
+position = Vector2(1480, 302)
+
 [node name="ToDarkForest" parent="." instance=ExtResource("8_exit")]
 position = Vector2(1740, 302)
 target_scene = "res://scenes/forest.tscn"
 destination_label = "Floresta Sombria"
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
+
 [node name="SurfaceArt" type="Node2D" parent="Floor"]
 script = ExtResource("11_floor")
 region_kind = "village"
