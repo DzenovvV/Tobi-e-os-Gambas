@@ -33,3 +33,4 @@ func _draw() -> void:
 
 func _ready() -> void:
 	GameState.visit_region("DarkForest")
+	$Player.position = GameState.consume_transition_spawn($Player.position)
