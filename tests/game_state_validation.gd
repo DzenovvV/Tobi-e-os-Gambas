@@ -57,6 +57,13 @@ func _initialize() -> void:
 	if weapons.size() != 1 or weapons[0] != "rusted_sword":
 		failures.append("owned equipment filtering")
 
+	var warlord = preload("res://scripts/skunk_warlord.gd").new()
+	warlord.defeated = true
+	warlord.take_damage(9999)
+	if warlord.health != 1250:
+		failures.append("one-time Lorde defeat guard")
+	warlord.free()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
