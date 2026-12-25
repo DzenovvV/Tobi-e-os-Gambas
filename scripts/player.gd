@@ -17,7 +17,7 @@ const ATTACK_TIME := 0.19
 const MAGIC_PROJECTILE := preload("res://scenes/magic_projectile.tscn")
 const JUMP_BUFFER_TIME := 0.13
 const COYOTE_TIME := 0.11
-const ATTACK_BUFFER_TIME := 0.16
+const ATTACK_BUFFER_TIME := 0.24
 
 @export var max_health := 100
 var health := 100
@@ -260,9 +260,9 @@ func _physics_process(delta: float) -> void:
 		GameState.cycle_relic()
 	if Input.is_action_just_pressed("attack"):
 		attack_buffer_left = ATTACK_BUFFER_TIME
-	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0 and dodge_left <= 0.0:
+	if can_begin_attack(attack_buffer_left, attack_cooldown, dodge_left):
 		attack_buffer_left = 0.0
-		combo_stage = (combo_stage % 3) + 1 if combo_window_left > 0.0 else 1
+		combo_stage = get_next_combo_stage(combo_stage, combo_window_left)
 		combo_window_left = 0.62
 		attack_left = ATTACK_TIME
 		var weapon: Dictionary = GameState.get_equipped_weapon_data()
@@ -304,6 +304,12 @@ func _resolve_visual_state() -> String:
 	if absf(velocity.x) > 18.0:
 		return "run"
 	return "idle"
+
+static func get_next_combo_stage(current_stage: int, combo_window_remaining: float) -> int:
+	return (clampi(current_stage, 0, 3) % 3) + 1 if combo_window_remaining > 0.0 else 1
+
+static func can_begin_attack(buffer_remaining: float, cooldown_remaining: float, dodge_remaining: float) -> bool:
+	return buffer_remaining > 0.0 and cooldown_remaining <= 0.0 and dodge_remaining <= 0.0
 
 static func calculate_attack_damage(base_strength: int, weapon_damage: int, stage: int, weapon_kind: String) -> int:
 	var normalized_stage := clampi(stage, 1, 3)
