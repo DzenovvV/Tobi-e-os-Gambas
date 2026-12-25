@@ -13,6 +13,7 @@ func _draw() -> void:
 		return
 	var p := _palette()
 	var spacing := 1800.0 / float(bay_count)
+	_draw_backing_masonry(p)
 	_draw_pier_joints(spacing, p)
 	for index in range(bay_count):
 		var center_x := spacing * (float(index) + 0.5)
@@ -34,6 +35,20 @@ func _draw() -> void:
 		draw_rect(Rect2(window_x + 3.0, window_y + 12.0, window_width - 6.0, 2.0), p["mullion"])
 		draw_rect(Rect2(center_x - 20.0, top + 104.0, 40.0, 3.0), p["trim"])
 		draw_rect(Rect2(center_x - 15.0, top + 109.0, 30.0, 2.0), p["shadow"])
+
+func _draw_backing_masonry(p: Dictionary) -> void:
+	# Low-contrast stonework fills the gaps so the facade reads as one structure.
+	var backing := Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48)
+	var seam := Color(p["light"].r, p["light"].g, p["light"].b, 0.16)
+	draw_rect(Rect2(0.0, 112.0, 1800.0, 190.0), backing)
+	for row in range(4):
+		var y := 148.0 + float(row) * 44.0
+		draw_rect(Rect2(0.0, y, 1800.0, 1.0), seam)
+		for column in range(21):
+			var offset := 0.0 if row % 2 == 0 else 42.0
+			var x := float(column) * 86.0 + offset
+			if x > 0.0 and x < 1800.0:
+				draw_rect(Rect2(x, y - 18.0, 1.0, 18.0), seam)
 
 func _draw_pier_joints(spacing: float, p: Dictionary) -> void:
 	# Projecting piers visually join separate wall bays into one believable facade.
