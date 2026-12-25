@@ -156,6 +156,7 @@ func _build_pause_panel() -> void:
 	pause_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	pause_panel.position = Vector2(-176, -142)
 	pause_panel.custom_minimum_size = Vector2(352, 284)
+	pause_panel.size = Vector2(352, 284)
 	pause_panel.visible = false
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.035, 0.045, 0.065, 0.98)
