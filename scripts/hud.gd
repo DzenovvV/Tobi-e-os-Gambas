@@ -1,13 +1,13 @@
 extends CanvasLayer
 
-@onready var level_label: Label = $Margin/VBox/TopRow/Level
-@onready var coins_label: Label = $Margin/VBox/TopRow/Coins
-@onready var weapon_label: Label = $Margin/VBox/Weapon
-@onready var health_bar: ProgressBar = $Margin/VBox/Health
-@onready var xp_bar: ProgressBar = $Margin/VBox/Experience
-@onready var mp_bar: ProgressBar = $Margin/VBox/Magic
-@onready var hint_label: Label = $Margin/VBox/Hint
-@onready var quest_label: Label = $Margin/VBox/Quest
+@onready var level_label: Label = $Frame/Margin/VBox/TopRow/Level
+@onready var coins_label: Label = $Frame/Margin/VBox/TopRow/Coins
+@onready var weapon_label: Label = $Frame/Margin/VBox/Weapon
+@onready var health_bar: ProgressBar = $Frame/Margin/VBox/Health
+@onready var xp_bar: ProgressBar = $Frame/Margin/VBox/Experience
+@onready var mp_bar: ProgressBar = $Frame/Margin/VBox/Magic
+@onready var hint_label: Label = $Frame/Margin/VBox/Hint
+@onready var quest_label: Label = $Frame/Margin/VBox/Quest
 
 var map_panel: PanelContainer
 var map_text: Label
@@ -24,38 +24,37 @@ func _ready() -> void:
 	if current_scene != null:
 		GameState.visit_region(current_scene.name)
 	refresh()
-	hint_label.text = "A/D mover • Espaço pular • Shift esquivar • J golpe • K magia • Q arma • R armadura • F relíquia • E interagir • M mapa"
+	hint_label.text = "A/D mover  •  Espaço pular  •  Shift esquivar  •  J atacar  •  K magia"
 	refresh_quest()
 	refresh_map()
 
-
 func _apply_visual_theme() -> void:
-	var health_fill := StyleBoxFlat.new()
-	health_fill.bg_color = Color("#a83d48")
-	health_fill.border_color = Color("#e0b978")
-	health_fill.set_border_width_all(1)
-	health_fill.corner_radius_top_left = 2
-	health_fill.corner_radius_top_right = 2
-	health_fill.corner_radius_bottom_left = 2
-	health_fill.corner_radius_bottom_right = 2
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.055, 0.065, 0.085, 0.94)
+	panel_style.border_color = Color("#a98558")
+	panel_style.set_border_width_all(2)
+	panel_style.corner_radius_top_left = 5
+	panel_style.corner_radius_top_right = 5
+	panel_style.corner_radius_bottom_left = 5
+	panel_style.corner_radius_bottom_right = 5
+	$Frame.add_theme_stylebox_override("panel", panel_style)
 	var bar_bg := StyleBoxFlat.new()
 	bar_bg.bg_color = Color("#17141d")
 	bar_bg.border_color = Color("#79604c")
 	bar_bg.set_border_width_all(1)
-	health_bar.add_theme_stylebox_override("fill", health_fill)
-	health_bar.add_theme_stylebox_override("background", bar_bg)
+	var health_fill := StyleBoxFlat.new()
+	health_fill.bg_color = Color("#b44850")
+	health_fill.border_color = Color("#e0b978")
+	health_fill.set_border_width_all(1)
 	var xp_fill := StyleBoxFlat.new()
 	xp_fill.bg_color = Color("#c69a52")
-	xp_fill.border_color = Color("#e6c98c")
-	xp_fill.set_border_width_all(1)
-	xp_bar.add_theme_stylebox_override("fill", xp_fill)
-	xp_bar.add_theme_stylebox_override("background", bar_bg)
 	var mp_fill := StyleBoxFlat.new()
 	mp_fill.bg_color = Color("#397fa6")
-	mp_fill.border_color = Color("#9bd7e7")
-	mp_fill.set_border_width_all(1)
+	for bar in [health_bar, xp_bar, mp_bar]:
+		bar.add_theme_stylebox_override("background", bar_bg)
+	health_bar.add_theme_stylebox_override("fill", health_fill)
+	xp_bar.add_theme_stylebox_override("fill", xp_fill)
 	mp_bar.add_theme_stylebox_override("fill", mp_fill)
-	mp_bar.add_theme_stylebox_override("background", bar_bg)
 	for label in [level_label, coins_label, weapon_label, quest_label, hint_label]:
 		label.add_theme_color_override("font_shadow_color", Color("#08070d", 0.95))
 		label.add_theme_constant_override("shadow_offset_x", 1)
