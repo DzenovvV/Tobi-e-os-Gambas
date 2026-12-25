@@ -43,6 +43,7 @@ func _draw() -> void:
 	_draw_abandoned_portraits()
 	_draw_scattered_tomes()
 	_draw_cracked_mirror()
+	_draw_sealed_archive_entrance()
 	_draw_chandelier(820, 12)
 	_draw_wall_sconces()
 	_draw_furniture()
@@ -250,6 +251,24 @@ func _draw_cracked_mirror() -> void:
 	]), Color("#c2d1d5", 0.66))
 	draw_line(Vector2(1088, 74), Vector2(1107, 145), Color("#dce5e4", 0.72), 1)
 	draw_rect(Rect2(1072, 160, 50, 4), GOLD.darkened(0.25))
+
+func _draw_sealed_archive_entrance() -> void:
+	# The covered family portrait conceals a second, lower seam in the masonry.
+	var unlocked := GameState.has_ability("manor_seal") and GameState.has_defeated_boss("commander_gamba")
+	var seal_pulse := 0.55 + 0.45 * sin(ambience_time * 2.2)
+	draw_rect(Rect2(1351, 207, 88, 94), Color("#100f18"))
+	draw_rect(Rect2(1356, 212, 78, 88), Color("#28232e"))
+	draw_rect(Rect2(1361, 218, 68, 82), Color("#1a1b27"))
+	draw_rect(Rect2(1367, 224, 56, 76), Color("#302b37"))
+	draw_line(Vector2(1395, 224), Vector2(1395, 298), Color("#78614d", 0.72), 2.0)
+	draw_line(Vector2(1368, 262), Vector2(1422, 262), Color("#78614d", 0.5), 1.0)
+	draw_rect(Rect2(1387, 254, 16, 18), Color("#17151e"))
+	var sigil_color := Color("#a9dce9", 0.35 + 0.45 * seal_pulse) if unlocked else Color("#8d7965", 0.38)
+	draw_circle(Vector2(1395, 244), 10.0, Color(sigil_color.r, sigil_color.g, sigil_color.b, 0.12))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(1395, 235), Vector2(1402, 244), Vector2(1395, 253), Vector2(1388, 244)
+	]), sigil_color)
+	draw_line(Vector2(1395, 238), Vector2(1395, 250), Color("#e7e2d2", 0.7 if unlocked else 0.25), 1.0)
 
 func _draw_chandelier(x: int, y: int) -> void:
 	draw_rect(Rect2(x - 2, y, 4, 30), Color("#16121a"))
