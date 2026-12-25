@@ -762,7 +762,7 @@ func _initialize() -> void:
 	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
 		failures.append("region allowlist")
 	state.discovered_secrets = {}
-	if not state._validated_secrets({"village_root_cache": "true", "mountain_sky_cache": true, "unknown_cache": true}).has("village_root_cache") or not state._validated_secrets({"mountain_sky_cache": true}).has("mountain_sky_cache"):
+	if not state._validated_secrets({"village_root_cache": "true", "mountain_sky_cache": true, "manor_mirror_cache": true, "unknown_cache": true}).has("village_root_cache") or not state._validated_secrets({"mountain_sky_cache": true}).has("mountain_sky_cache") or not state._validated_secrets({"manor_mirror_cache": true}).has("manor_mirror_cache"):
 		failures.append("secret discovery save validation")
 	if state._validated_secrets({"unknown_cache": true}).has("unknown_cache"):
 		failures.append("unknown secret rejection")
@@ -793,6 +793,12 @@ func _initialize() -> void:
 		failures.append("mountain sky cache reward and persistence")
 	if state.discover_secret("mountain_sky_cache", 95, 110) or state.coins != 140:
 		failures.append("mountain sky cache cannot be farmed")
+	if not state.discover_secret("manor_mirror_cache", 130, 150):
+		failures.append("manor mirror cache first discovery")
+	if state.coins != 270 or state.experience != 315 or not state.has_discovered_secret("manor_mirror_cache"):
+		failures.append("manor mirror cache reward and persistence")
+	if state.discover_secret("manor_mirror_cache", 130, 150) or state.coins != 270:
+		failures.append("manor mirror cache cannot be farmed")
 	var blocked_secret_state = GameStateScript.new()
 	blocked_secret_state.save_blocked = true
 	blocked_secret_state.coins = 12
@@ -916,6 +922,12 @@ func _initialize() -> void:
 		failures.append("manor secret gallery scene resource")
 	else:
 		var manor_platform_root := manor_platform_scene.instantiate()
+		var manor_cache := manor_platform_root.get_node_or_null("ManorMirrorCache") as Area2D
+		if manor_cache == null or manor_cache.secret_id != "manor_mirror_cache" or manor_cache.required_ability != "double_jump" or manor_cache.coin_reward != 130 or manor_cache.experience_reward != 150:
+			failures.append("manor mirror cache scene, ability gate and reward")
+		var manor_cache_shape := manor_cache.get_node_or_null("CollisionShape2D") as CollisionShape2D if manor_cache != null else null
+		if manor_cache_shape == null or not (manor_cache_shape.shape is CircleShape2D):
+			failures.append("manor mirror cache interaction shape")
 		var manor_ledge := manor_platform_root.get_node_or_null("SecretGalleryLedge") as StaticBody2D
 		var manor_surface := manor_ledge.get_node_or_null("PlatformSurfaceArt") if manor_ledge != null else null
 		var manor_collision := manor_ledge.get_node_or_null("CollisionShape2D") as CollisionShape2D if manor_ledge != null else null
