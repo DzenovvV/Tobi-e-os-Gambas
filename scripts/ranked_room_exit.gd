@@ -15,4 +15,9 @@ func _on_body_entered(body: Node2D) -> void:
 		print(locked_message)
 		return
 	transition_started = true
-	get_tree().change_scene_to_file(target_scene)
+	var arrival_x := 120.0 if global_position.x > 900.0 else 1640.0
+	GameState.set_transition_spawn(Vector2(arrival_x, 260.0))
+	var result := get_tree().change_scene_to_file(target_scene)
+	if result != OK:
+		GameState.consume_transition_spawn(Vector2(120.0, 260.0))
+		transition_started = false
