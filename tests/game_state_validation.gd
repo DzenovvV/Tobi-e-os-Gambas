@@ -34,6 +34,30 @@ func _initialize() -> void:
 		if not state.BOSS_NAMES.has(boss_id):
 			failures.append("missing boss registry entry: " + boss_id)
 
+	# Load every campaign region, not just the starting area. This catches
+	# broken PackedScene references before the player reaches a later chapter.
+	var campaign_scenes: Array[String] = [
+		"res://scenes/world.tscn",
+		"res://scenes/forest.tscn",
+		"res://scenes/mountains.tscn",
+		"res://scenes/manor.tscn",
+		"res://scenes/swamp.tscn",
+		"res://scenes/fortress.tscn",
+		"res://scenes/rabbit_sanctum.tscn",
+		"res://scenes/gagongo_forest.tscn"
+	]
+	for scene_path in campaign_scenes:
+		var campaign_scene := load(scene_path) as PackedScene
+		if campaign_scene == null:
+			failures.append("campaign scene resource: " + scene_path)
+			continue
+		var campaign_root := campaign_scene.instantiate()
+		if campaign_root.find_child("Player", true, false) == null:
+			failures.append("campaign scene missing player: " + scene_path)
+		if campaign_root.find_child("HUD", true, false) == null:
+			failures.append("campaign scene missing HUD: " + scene_path)
+		campaign_root.free()
+
 	var forest_scene := load("res://scenes/forest.tscn") as PackedScene
 	if forest_scene == null:
 		failures.append("forest scene resource")
