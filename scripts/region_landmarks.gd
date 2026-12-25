@@ -30,6 +30,13 @@ func _draw_village() -> void:
 	for x in [350.0, 1210.0]:
 		draw_rect(Rect2(x, 230.0, 3.0, 70.0), wood)
 		draw_line(Vector2(x + 1.0, 232.0), Vector2(x + 20.0, 247.0), light, 2.0)
+	# Ancient exposed roots form a natural arch around the concealed village cache.
+	draw_line(Vector2(1365.0, 300.0), Vector2(1372.0, 276.0), Color("#49392f"), 7.0)
+	draw_line(Vector2(1372.0, 276.0), Vector2(1387.0, 267.0), Color("#594431"), 5.0)
+	draw_line(Vector2(1387.0, 267.0), Vector2(1405.0, 272.0), Color("#594431"), 5.0)
+	draw_line(Vector2(1405.0, 272.0), Vector2(1417.0, 300.0), Color("#49392f"), 7.0)
+	draw_line(Vector2(1368.0, 291.0), Vector2(1381.0, 286.0), Color("#786044"), 2.0)
+	draw_line(Vector2(1400.0, 287.0), Vector2(1412.0, 293.0), Color("#786044"), 2.0)
 
 func _draw_forest() -> void:
 	var trunk := Color("#172b28")
