@@ -124,7 +124,7 @@ func add_experience(amount: int) -> void:
 		max_health += 8
 		current_health = get_effective_max_health()
 		current_mp = mini(get_effective_max_mp(), current_mp + 4)
-		stats_changed.emit()
+	stats_changed.emit()
 
 func add_coins(amount: int) -> void:
 	coins = maxi(0, coins + amount)
@@ -336,7 +336,7 @@ func complete_quest(quest_id: String) -> void:
 	quests[quest_id] = {"state": "completed", "progress": 3}
 	add_experience(120)
 	add_coins(60)
-	add_item("Broche de Laika")
+	add_relic("laika_badge")
 	quest_changed.emit(quest_id)
 	save_game()
 
