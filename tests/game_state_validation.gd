@@ -98,6 +98,21 @@ func _initialize() -> void:
 			failures.append("missing checkpoint integration: " + script_path)
 		checkpoint_file.close()
 
+	var hud_source_file := FileAccess.open("res://scripts/hud.gd", FileAccess.READ)
+	if hud_source_file == null:
+		failures.append("HUD pause menu script")
+	else:
+		var hud_source := hud_source_file.get_as_text()
+		for pause_feature in [
+			"func _build_pause_panel()",
+			"pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS",
+			"func _return_to_checkpoint()",
+			"KEY_ESCAPE"
+		]:
+			if not hud_source.contains(pause_feature):
+				failures.append("pause menu feature: " + pause_feature)
+		hud_source_file.close()
+
 	var forest_scene := load("res://scenes/forest.tscn") as PackedScene
 	if forest_scene == null:
 		failures.append("forest scene resource")
