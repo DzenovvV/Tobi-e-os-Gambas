@@ -168,12 +168,12 @@ func _initialize() -> void:
 
 	# Each boss must retain a distinct attack vocabulary; this guards against accidental copy/paste homogenization.
 	var boss_pattern_requirements := {
-		"res://scripts/forest_sergeant.gd": ["brace", "bash"],
-		"res://scripts/forest_captain.gd": ["windup", "charge", "attack_has_hit"],
-		"res://scripts/mountain_lieutenant.gd": ["leap_windup", "impact"],
-		"res://scripts/manor_commander.gd": ["signal", "sweep", "retreat"],
-		"res://scripts/swamp_general.gd": ["spore_windup", "spore_burst", "rush_windup"],
-		"res://scripts/skunk_warlord.gd": ["combo_windup", "slam_windup", "slam"],
+		"res://scripts/forest_sergeant.gd": ["brace", "bash", "func get_boss_health_data()"],
+		"res://scripts/forest_captain.gd": ["windup", "charge", "attack_has_hit", "func get_boss_health_data()"],
+		"res://scripts/mountain_lieutenant.gd": ["leap_windup", "impact", "func get_boss_health_data()"],
+		"res://scripts/manor_commander.gd": ["signal", "sweep", "retreat", "func get_boss_health_data()"],
+		"res://scripts/swamp_general.gd": ["spore_windup", "spore_burst", "rush_windup", "func get_boss_health_data()"],
+		"res://scripts/skunk_warlord.gd": ["combo_windup", "slam_windup", "slam", "func get_boss_health_data()"],
 		"res://scripts/exiled_rabbit.gd": ["phase = 2", "sigil_windup", "shadow_dash"]
 	}
 	for boss_path in boss_pattern_requirements:
