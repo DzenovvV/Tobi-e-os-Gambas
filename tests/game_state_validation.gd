@@ -737,6 +737,19 @@ func _initialize() -> void:
 	var regions := state._validated_region_flags({"World": true, "GagongoForest": "false", "UnknownRegion": true})
 	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
 		failures.append("region allowlist")
+	state.discovered_secrets = {}
+	if not state._validated_secrets({"village_root_cache": "true", "unknown_cache": true}).has("village_root_cache"):
+		failures.append("secret discovery save validation")
+	if state._validated_secrets({"unknown_cache": true}).has("unknown_cache"):
+		failures.append("unknown secret rejection")
+	state.coins = 0
+	state.experience = 0
+	if not state.discover_secret("village_root_cache", 45, 55):
+		failures.append("village secret first discovery")
+	if state.coins != 45 or state.experience != 55 or not state.has_discovered_secret("village_root_cache"):
+		failures.append("village secret reward")
+	if state.discover_secret("village_root_cache", 45, 55) or state.coins != 45:
+		failures.append("village secret cannot be farmed")
 
 	var weapons := state._validated_ids(["fake_weapon", "rusted_sword", "rusted_sword"], state.weapon_data, "rusted_sword")
 	if weapons.size() != 1 or weapons[0] != "rusted_sword":
@@ -788,6 +801,14 @@ func _initialize() -> void:
 		village_architecture_file.close()
 
 	# Forge restoration must charge only when health is missing and cap healing at the effective maximum.
+	var village_scene := load("res://scenes/world.tscn") as PackedScene
+	if village_scene == null:
+		failures.append("village secret cache scene")
+	else:
+		var village_root := village_scene.instantiate()
+		if village_root.get_node_or_null("VillageRootCache") == null:
+			failures.append("village root cache placement")
+		village_root.free()
 	var secret_cache_file := FileAccess.open("res://scripts/secret_cache.gd", FileAccess.READ)
 	if secret_cache_file == null:
 		failures.append("village secret cache script")
