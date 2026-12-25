@@ -1073,6 +1073,25 @@ func _initialize() -> void:
 			failures.append("architectural stair renderer remains collision-free decoration")
 		manor_root.free()
 
+	# Regional gothic arch frames the manor's secret gallery without adding collision.
+	var arch_script_file := FileAccess.open("res://scripts/architectural_arch_art.gd", FileAccess.READ)
+	if arch_script_file == null:
+		failures.append("architectural arch renderer resource")
+	else:
+		var arch_source := arch_script_file.get_as_text()
+		for arch_feature in ["@export_enum(", "var opening_width", "var opening_height", "func _draw()", "func _palette()", "draw_polyline", "TEXTURE_FILTER_NEAREST", "no collision is created"]:
+			if not arch_source.contains(arch_feature):
+				failures.append("architectural arch renderer feature: " + arch_feature)
+		arch_script_file.close()
+	if manor_scene != null:
+		var arch_root := manor_scene.instantiate()
+		var arch_node := arch_root.get_node_or_null("SecretGalleryArch")
+		if arch_node == null or arch_node.region_kind != "manor" or arch_node.opening_width != 144.0 or arch_node.opening_height != 112.0:
+			failures.append("manor secret gallery arch integration")
+		if arch_node != null and arch_node.get_child_count() > 0:
+			failures.append("architectural arch renderer remains collision-free decoration")
+		arch_root.free()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
