@@ -46,7 +46,7 @@ func _ready() -> void:
 	if current_scene != null:
 		GameState.visit_region(current_scene.name)
 	refresh()
-	hint_label.text = "A/D mover  •  Espaço pular  •  Shift esquivar  •  J atacar  •  K magia"
+	hint_label.text = "A/D mover  •  Espaço pular  •  Shift esquivar  •  J atacar  •  K magia  •  L aparar"
 	refresh_quest()
 	refresh_map()
 
@@ -216,7 +216,7 @@ func _build_pause_panel() -> void:
 	var divider := HSeparator.new()
 	column.add_child(divider)
 	var controls := Label.new()
-	controls.text = "A / D  mover     ESPAÇO  saltar\nSHIFT  esquiva     J  atacar\nK  magia     Q / R / F  equipamento\nM  mapa     E  interagir"
+	controls.text = "A / D  mover     ESPAÇO  saltar\nSHIFT  esquiva     J  atacar     L  aparar\nK  magia     Q  arma     R  armadura\nT  luvas     Y  botas     F  relíquia\nM  mapa     E  interagir"
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.add_theme_color_override("font_color", Color("#b9b1a5"))
 	controls.add_theme_font_size_override("font_size", 10)
