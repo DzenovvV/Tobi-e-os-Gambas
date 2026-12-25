@@ -11,6 +11,9 @@ extends CanvasLayer
 
 var map_panel: PanelContainer
 var map_text: Label
+var health_value_label: Label
+var xp_value_label: Label
+var mp_value_label: Label
 
 func _ready() -> void:
 	GameState.stats_changed.connect(refresh)
@@ -18,6 +21,7 @@ func _ready() -> void:
 	GameState.inventory_changed.connect(refresh_map)
 	GameState.quest_changed.connect(_on_quest_changed)
 	_apply_visual_theme()
+	_create_resource_labels()
 	_register_map_action()
 	_build_map_panel()
 	var current_scene := get_tree().current_scene
@@ -59,6 +63,25 @@ func _apply_visual_theme() -> void:
 		label.add_theme_color_override("font_shadow_color", Color("#08070d", 0.95))
 		label.add_theme_constant_override("shadow_offset_x", 1)
 		label.add_theme_constant_override("shadow_offset_y", 1)
+
+func _create_resource_labels() -> void:
+	health_value_label = _make_bar_label(health_bar)
+	xp_value_label = _make_bar_label(xp_bar)
+	mp_value_label = _make_bar_label(mp_bar)
+
+func _make_bar_label(bar: ProgressBar) -> Label:
+	var value_label := Label.new()
+	value_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	value_label.add_theme_color_override("font_color", Color("#f4eee3"))
+	value_label.add_theme_color_override("font_shadow_color", Color("#100d12", 1.0))
+	value_label.add_theme_constant_override("shadow_offset_x", 1)
+	value_label.add_theme_constant_override("shadow_offset_y", 1)
+	value_label.add_theme_font_size_override("font_size", 9)
+	bar.add_child(value_label)
+	return value_label
 
 func _register_map_action() -> void:
 	if not InputMap.has_action("world_map"):
@@ -127,3 +150,6 @@ func refresh() -> void:
 	xp_bar.value = GameState.experience
 	mp_bar.max_value = GameState.get_effective_max_mp()
 	mp_bar.value = GameState.current_mp
+	health_value_label.text = "VIDA  %d / %d" % [GameState.current_health, GameState.get_effective_max_health()]
+	xp_value_label.text = "EXP  %d / %d" % [GameState.experience, GameState.experience_to_next]
+	mp_value_label.text = "MAGIA  %d / %d" % [GameState.current_mp, GameState.get_effective_max_mp()]
