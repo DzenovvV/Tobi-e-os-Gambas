@@ -85,3 +85,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Armaduras e relíquias são persistidas junto do save e exibidas no HUD.
 - Novos achados opcionais: Colete do Patrulheiro nas Montanhas, Amuleto Lunar na Mansão, Malha Rochosa no Pântano e Totem Gagongo na Fortaleza.
 - A defesa efetiva e força efetiva agora consideram o equipamento ativo; o sistema continua compatível com saves antigos por valores padrão.
+
+## Exploração vertical e habilidades
+- Salto Duplo foi adicionado como habilidade desbloqueável. Depois de obtê-lo nas Montanhas Rochosas, Tobi pode executar um segundo salto no ar.
+- O salto extra reinicia ao tocar o chão e respeita o buffer de salto já existente.
+- O novo desbloqueio é persistido no sistema de habilidades do save.
