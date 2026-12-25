@@ -32,7 +32,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [ ] Revisar plataformas, colisões, rotas alternativas e salas secretas.
 
 ### 3. Combate e chefes
-- [x] Isolar e cobrir com testes automatizados o cálculo de dano dos três estágios de combo e a especialização do machado.
+- [x] Isolar e cobrir com testes automatizados o cálculo de dano dos três estágios de combo, a especialização do machado e a janela direcional/vertical dos ataques inimigos.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
 - [ ] Refinar padrões e fases dos sete chefes sem tornar os golpes injustos.
 - [ ] Diferenciar visual e mecanicamente mais arquétipos de inimigos comuns.
