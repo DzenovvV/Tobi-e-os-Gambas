@@ -738,10 +738,12 @@ func _initialize() -> void:
 	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
 		failures.append("region allowlist")
 	state.discovered_secrets = {}
-	if not state._validated_secrets({"village_root_cache": "true", "unknown_cache": true}).has("village_root_cache"):
+	if not state._validated_secrets({"village_root_cache": "true", "mountain_sky_cache": true, "unknown_cache": true}).has("village_root_cache") or not state._validated_secrets({"mountain_sky_cache": true}).has("mountain_sky_cache"):
 		failures.append("secret discovery save validation")
 	if state._validated_secrets({"unknown_cache": true}).has("unknown_cache"):
 		failures.append("unknown secret rejection")
+	if state._validated_secrets({"mountain_sky_cache": "false"}).has("mountain_sky_cache"):
+		failures.append("mountain secret false flag rejection")
 	state.visited_regions = {"World": true, "DarkForest": true}
 	state.defeated_bosses = ["sergeant_gamba", "captain_gamba"]
 	state.discovered_secrets = {}
@@ -877,7 +879,7 @@ func _initialize() -> void:
 		failures.append("mountain vertical route scene resource")
 	else:
 		var mountain_route_root := mountain_route_scene.instantiate()
-		for route_node in ["MountainAscentShelf", "MountainRidgeStep", "MountainSecretLedge", "DoubleJumpSeal"]:
+		for route_node in ["MountainAscentShelf", "MountainRidgeStep", "MountainSecretLedge", "DoubleJumpSeal", "MountainSkyShelf", "MountainSkyCache"]:
 			if mountain_route_root.get_node_or_null(route_node) == null:
 				failures.append("mountain vertical route node: " + route_node)
 		var ascent_shelf := mountain_route_root.get_node_or_null("MountainAscentShelf") as StaticBody2D
@@ -903,6 +905,12 @@ func _initialize() -> void:
 			failures.append("mountain upper route double-jump lock")
 		elif double_jump_seal.position != Vector2(1180, 220):
 			failures.append("mountain double-jump seal rests on ledge surface")
+		var sky_shelf := mountain_route_root.get_node_or_null("MountainSkyShelf") as StaticBody2D
+		var sky_cache := mountain_route_root.get_node_or_null("MountainSkyCache")
+		if sky_shelf == null or sky_shelf.position != Vector2(1535, 160) or sky_shelf.get_node_or_null("CollisionShape2D") == null:
+			failures.append("mountain double-jump sky shelf geometry")
+		if sky_cache == null or sky_cache.secret_id != "mountain_sky_cache" or sky_cache.required_ability != "double_jump" or sky_cache.coin_reward != 95 or sky_cache.experience_reward != 110:
+			failures.append("mountain sky cache gated persistent reward")
 		var gate_scene := load("res://scenes/ability_gate.tscn") as PackedScene
 		if gate_scene == null:
 			failures.append("ability gate scene resource")
