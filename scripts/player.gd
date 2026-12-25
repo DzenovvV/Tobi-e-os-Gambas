@@ -6,7 +6,11 @@ const SPEED := 150.0
 const JUMP_VELOCITY := -330.0
 const GRAVITY := 900.0
 const DODGE_SPEED := 360.0
-const DODGE_TIME := 0.20
+const DODGE_TIME := 0.18
+const DODGE_COOLDOWN := 0.52
+const GROUND_ACCEL := 1150.0
+const AIR_ACCEL := 650.0
+const GROUND_FRICTION := 1450.0
 const ATTACK_TIME := 0.19
 const MAGIC_PROJECTILE := preload("res://scenes/magic_projectile.tscn")
 const JUMP_BUFFER_TIME := 0.13
@@ -17,6 +21,10 @@ const ATTACK_BUFFER_TIME := 0.16
 var health := 100
 var facing := 1
 var dodge_left := 0.0
+var dodge_cooldown := 0.0
+var attack_elapsed := 0.0
+var landing_squash := 0.0
+var was_on_floor := false
 var attack_left := 0.0
 var attack_cooldown := 0.0
 var invulnerable_left := 0.0
@@ -39,7 +47,8 @@ func _ready() -> void:
 	base_sprite_scale = sprite.scale
 	add_to_group("player")
 	health = GameState.current_health
-	max_health = GameState.max_health
+	max_health = GameState.get_effective_max_health()
+	GameState.stats_changed.connect(_sync_equipment_stats)
 	health_changed.emit(health, max_health)
 	_register_key_action("move_left", KEY_A)
 	_register_key_action("move_left", KEY_LEFT)
@@ -70,6 +79,7 @@ func _process(delta: float) -> void:
 	var target_scale := base_sprite_scale
 	var target_rotation := 0.0
 	var target_y := -2.0 + bob
+	landing_squash = maxf(0.0, landing_squash - get_process_delta_time() * 3.8)
 	if not is_on_floor():
 		target_y -= 1.0
 	if attack_left > 0.0:
@@ -79,6 +89,8 @@ func _process(delta: float) -> void:
 		target_scale = base_sprite_scale * Vector2(1.22, 0.78)
 		target_rotation = deg_to_rad(9.0 * facing)
 		target_y += 2.0
+	elif landing_squash > 0.0:
+		target_scale = base_sprite_scale * Vector2(1.0 + landing_squash * 0.16, 1.0 - landing_squash * 0.20)
 	elif moving:
 		target_scale = base_sprite_scale * Vector2(0.94 + absf(sin(visual_time * 12.0)) * 0.08, 1.04)
 		target_rotation = sin(visual_time * 12.0) * 0.035
@@ -95,6 +107,8 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	dodge_cooldown = maxf(0.0, dodge_cooldown - delta)
+	attack_elapsed += delta
 	magic_cooldown = maxf(0.0, magic_cooldown - delta)
 	mp_regen_timer += delta
 	if mp_regen_timer >= 1.5 and GameState.current_mp < GameState.get_effective_max_mp():
@@ -110,9 +124,13 @@ func _physics_process(delta: float) -> void:
 		_perform_attack()
 
 	if is_on_floor():
+		if not was_on_floor and velocity.y > 90.0:
+			landing_squash = 1.0
+		was_on_floor = true
 		coyote_left = COYOTE_TIME
 		air_jump_available = true
 	else:
+		was_on_floor = false
 		coyote_left = maxf(0.0, coyote_left - delta)
 		velocity.y += GRAVITY * delta
 
@@ -134,9 +152,12 @@ func _physics_process(delta: float) -> void:
 		facing = 1 if direction > 0.0 else -1
 		sprite.flip_h = facing < 0
 
-	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0:
+	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0 and dodge_cooldown <= 0.0:
 		dodge_left = DODGE_TIME
-		invulnerable_left = DODGE_TIME + 0.08
+		dodge_cooldown = DODGE_COOLDOWN
+		attack_left = 0.0
+		attack_buffer_left = 0.0
+		invulnerable_left = DODGE_TIME + 0.10
 
 	if Input.is_action_just_pressed("subweapon"):
 		_cast_magic()
@@ -153,16 +174,22 @@ func _physics_process(delta: float) -> void:
 		combo_stage = (combo_stage % 3) + 1 if combo_window_left > 0.0 else 1
 		combo_window_left = 0.62
 		attack_left = ATTACK_TIME
+		attack_elapsed = 0.0
 		var weapon: Dictionary = GameState.get_equipped_weapon_data()
 		attack_cooldown = float(weapon.get("speed", 0.19)) * (1.35 if combo_stage == 3 else 1.0)
 		attack_hit_targets.clear()
 		_perform_attack()
 
 	if dodge_left > 0.0:
-		dodge_left -= delta
+		dodge_left = maxf(0.0, dodge_left - delta)
 		velocity.x = facing * DODGE_SPEED
 	else:
-		velocity.x = move_toward(velocity.x, direction * SPEED, SPEED * 9.0 * delta)
+		var acceleration := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
+		if absf(direction) > 0.01:
+			velocity.x = move_toward(velocity.x, direction * SPEED, acceleration * delta)
+		else:
+			var friction := GROUND_FRICTION if is_on_floor() else AIR_ACCEL * 0.22
+			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
 	move_and_slide()
 
@@ -172,8 +199,13 @@ func _perform_attack() -> void:
 	var shape := RectangleShape2D.new()
 	var weapon: Dictionary = GameState.get_equipped_weapon_data()
 	var weapon_reach := float(weapon.get("reach", 30.0))
+	var weapon_kind := str(weapon.get("kind", "sword"))
 	var reach := weapon_reach + float(combo_stage) * 3.0
-	shape.size = Vector2(weapon_reach * 1.45 + float(combo_stage) * 4.0, 27.0 + float(combo_stage) * 2.0)
+	var hit_height := 38.0 if weapon_kind == "whip" else 25.0
+	var hit_width := weapon_reach * (1.62 if weapon_kind == "whip" else 1.35)
+	if weapon_kind == "dagger":
+		hit_width *= 0.82
+	shape.size = Vector2(hit_width + float(combo_stage) * 4.0, hit_height + float(combo_stage) * 2.0)
 	query.shape = shape
 	query.transform = Transform2D(0.0, global_position + Vector2(facing * reach, -14))
 	query.collision_mask = 2
@@ -202,12 +234,13 @@ func take_damage(amount: int) -> void:
 		return
 	GameState.damage(maxi(1, amount - GameState.get_total_defense()))
 	health = GameState.current_health
-	max_health = GameState.max_health
+	max_health = GameState.get_effective_max_health()
 	invulnerable_left = 0.65
 	hurt_flash_left = 0.18
 	health_changed.emit(health, max_health)
 	if health == 0:
-		GameState.current_health = GameState.max_health
+		GameState.current_health = GameState.get_effective_max_health()
+		GameState.save_game()
 		get_tree().reload_current_scene()
 
 func _draw() -> void:
@@ -222,3 +255,10 @@ func _draw() -> void:
 	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * (35.0 + combo_stage * 5.0), -3.0), Color("#d9e7ed"), 2.0)
 	if combo_stage == 3:
 		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 12, Color("#8bc9e8", 0.7), 2.0, false)
+
+func _sync_equipment_stats() -> void:
+	max_health = GameState.get_effective_max_health()
+	health = mini(health, max_health)
+	GameState.current_health = mini(GameState.current_health, max_health)
+	GameState.current_mp = mini(GameState.current_mp, GameState.get_effective_max_mp())
+	health_changed.emit(health, max_health)
