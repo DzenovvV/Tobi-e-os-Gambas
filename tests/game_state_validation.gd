@@ -910,6 +910,25 @@ func _initialize() -> void:
 			failures.append("interior portal preserves destination spawn")
 		interior_door_file.close()
 
+	# The manor's secret gallery uses the same regional platform skin without replacing collision.
+	var manor_platform_scene := load("res://scenes/manor.tscn") as PackedScene
+	if manor_platform_scene == null:
+		failures.append("manor secret gallery scene resource")
+	else:
+		var manor_platform_root := manor_platform_scene.instantiate()
+		var manor_ledge := manor_platform_root.get_node_or_null("SecretGalleryLedge") as StaticBody2D
+		var manor_surface := manor_ledge.get_node_or_null("PlatformSurfaceArt") if manor_ledge != null else null
+		var manor_collision := manor_ledge.get_node_or_null("CollisionShape2D") as CollisionShape2D if manor_ledge != null else null
+		if manor_surface == null or manor_surface.region_kind != "manor" or manor_surface.surface_width != 360.0:
+			failures.append("manor gallery regional platform surface")
+		if manor_collision == null or not (manor_collision.shape is RectangleShape2D):
+			failures.append("manor gallery collision preserved")
+		var manor_stone := manor_ledge.get_node_or_null("LedgeStone") as Polygon2D if manor_ledge != null else null
+		var manor_trim := manor_ledge.get_node_or_null("LedgeTrim") as Polygon2D if manor_ledge != null else null
+		if manor_stone == null or manor_stone.visible or manor_trim == null or manor_trim.z_index <= 0:
+			failures.append("manor gallery legacy art layering")
+		manor_platform_root.free()
+
 	# The mountain secret route now has a readable two-step ascent before the double-jump seal.
 	var mountain_route_scene := load("res://scenes/mountains.tscn") as PackedScene
 	if mountain_route_scene == null:
@@ -947,39 +966,35 @@ func _initialize() -> void:
 			if player_collision != null and player_collision.shape is RectangleShape2D:
 				player_half_width = (player_collision.shape as RectangleShape2D).size.x * 0.5
 			player_route_root.free()
-		var platform_chain: Array[StaticBody2D] = []
-		for platform_candidate in [ascent_shelf, ridge_step, secret_ledge, sky_shelf]:
-			if platform_candidate != null:
-				platform_chain.append(platform_candidate)
-		var platform_shapes: Array[CollisionShape2D] = []
-		for platform in platform_chain:
-			var platform_shape := platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
-			if platform_shape == null or not (platform_shape.shape is RectangleShape2D):
-				platform_shapes.append(null)
-			else:
-				platform_shapes.append(platform_shape)
-		for chain_index in range(platform_chain.size() - 1):
-			var current_platform := platform_chain[chain_index]
-			var next_platform := platform_chain[chain_index + 1]
-			var current_shape := platform_shapes[chain_index]
-			var next_shape := platform_shapes[chain_index + 1]
-			if current_platform == null or next_platform == null or current_shape == null or next_shape == null:
-				continue
-			var current_rect := current_shape.shape as RectangleShape2D
-			var next_rect := next_shape.shape as RectangleShape2D
-			var current_right := current_platform.position.x + current_rect.size.x * 0.5
-			var next_left := next_platform.position.x - next_rect.size.x * 0.5
-			if next_left - current_right > player_half_width:
-				failures.append("mountain platform chain has an excessive horizontal gap")
-			var current_top := current_platform.position.y - current_rect.size.y * 0.5
-			var next_top := next_platform.position.y - next_rect.size.y * 0.5
-			var rise := current_top - next_top
-			var single_jump_height := 330.0 * 330.0 / (2.0 * 900.0)
-			var double_jump_height := single_jump_height + (330.0 * 0.88) * (330.0 * 0.88) / (2.0 * 900.0)
-			if rise > double_jump_height:
-				failures.append("mountain platform rise exceeds double-jump envelope")
-			if chain_index < 2 and rise > single_jump_height:
-				failures.append("mountain early ascent requires double jump before relic")
+		var platform_chain: Array[StaticBody2D] = [ascent_shelf, ridge_step, secret_ledge, sky_shelf]
+		var platform_chain_complete := true
+		for platform_candidate in platform_chain:
+			if platform_candidate == null:
+				platform_chain_complete = false
+		if platform_chain_complete:
+			for chain_index in range(platform_chain.size() - 1):
+				var current_platform := platform_chain[chain_index]
+				var next_platform := platform_chain[chain_index + 1]
+				var current_shape := current_platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
+				var next_shape := next_platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
+				if current_shape == null or next_shape == null or not (current_shape.shape is RectangleShape2D) or not (next_shape.shape is RectangleShape2D):
+					failures.append("mountain platform chain requires rectangle collision shapes")
+					continue
+				var current_rect := current_shape.shape as RectangleShape2D
+				var next_rect := next_shape.shape as RectangleShape2D
+				var current_right := current_platform.position.x + current_rect.size.x * 0.5
+				var next_left := next_platform.position.x - next_rect.size.x * 0.5
+				if next_left - current_right > player_half_width:
+					failures.append("mountain platform chain has an excessive horizontal gap")
+				var current_top := current_platform.position.y - current_rect.size.y * 0.5
+				var next_top := next_platform.position.y - next_rect.size.y * 0.5
+				var rise := current_top - next_top
+				var single_jump_height := 330.0 * 330.0 / (2.0 * 900.0)
+				var double_jump_height := single_jump_height + (330.0 * 0.88) * (330.0 * 0.88) / (2.0 * 900.0)
+				if rise > double_jump_height:
+					failures.append("mountain platform rise exceeds double-jump envelope")
+				if chain_index < 2 and rise > single_jump_height:
+					failures.append("mountain early ascent requires double jump before relic")
 		# Elevated platforms use the shared biome atlas while retaining separate collision shapes.
 		var platform_atlas_path := "res://assets/tiles/region_platform_atlas.svg"
 		var platform_renderer_path := "res://scripts/platform_surface_art.gd"
