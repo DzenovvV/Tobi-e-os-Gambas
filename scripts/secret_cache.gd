@@ -36,12 +36,24 @@ func _draw() -> void:
 	if GameState.has_discovered_secret(secret_id):
 		return
 	var glow := 0.35 + 0.18 * (0.5 + 0.5 * sin(pulse_time * 2.8))
-	draw_circle(Vector2(0, -3), 17.0, Color(0.72, 0.52, 0.25, glow * 0.22))
-	draw_rect(Rect2(-12, -8, 24, 15), Color("#49352d"))
-	draw_rect(Rect2(-10, -11, 20, 5), Color("#9b7044"))
-	draw_rect(Rect2(-12, -3, 24, 3), Color("#c29a58"))
+	var mirror_cache := secret_id == "manor_mirror_cache"
+	var glow_color := Color("#a8d4e8") if mirror_cache else Color("#b8864b")
+	var chest_body := Color("#34404a") if mirror_cache else Color("#49352d")
+	var chest_lid := Color("#718b9b") if mirror_cache else Color("#9b7044")
+	var chest_trim := Color("#b9d9e4") if mirror_cache else Color("#c29a58")
+	draw_circle(Vector2(0, -3), 17.0, Color(glow_color.r, glow_color.g, glow_color.b, glow * 0.22))
+	draw_rect(Rect2(-12, -8, 24, 15), chest_body)
+	draw_rect(Rect2(-10, -11, 20, 5), chest_lid)
+	draw_rect(Rect2(-12, -3, 24, 3), chest_trim)
 	draw_rect(Rect2(-3, -7, 6, 9), Color("#e5c879"))
-	draw_rect(Rect2(-1, -6, 2, 5), Color("#49352d"))
+	draw_rect(Rect2(-1, -6, 2, 5), chest_body)
+	if mirror_cache:
+		# A cold glass shard marks this cache as part of the manor's broken mirror.
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(-2, -10), Vector2(2, -15), Vector2(5, -8),
+			Vector2(2, -3), Vector2(-1, -5)
+		]), Color("#d9f1f5"))
+		draw_line(Vector2(-1, -9), Vector2(2, -13), Color("#ffffff", 0.9), 1.0)
 	draw_line(Vector2(-15, 7), Vector2(15, 7), Color("#211f29"), 2.0)
 
 func _on_ability_unlocked(ability_id: String) -> void:
