@@ -260,3 +260,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - ESC abre o diário de pausa com nível, vida, moedas, arma, armadura, relíquia, habilidades de movimento, chefes derrotados e estado da missão de Laika.
 - A arena de Gagongo exibe o recorde pessoal persistente junto da onda atual e uma contagem regressiva durante o intervalo entre duelos.
 - A cada cinco ondas, o bônus de marco é informado no intervalo; o recorde só é atualizado após a onda ser vencida.
+
+
+## Controles por gamepad
+- Analógico esquerdo: mover; A: saltar; B: esquivar; X: atacar; Y: interagir.
+- RB: magia; LB: alternar arma; Start: abrir/fechar o diário de pausa.
+- Teclado permanece disponível com os mesmos comandos documentados no menu.
