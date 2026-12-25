@@ -166,7 +166,9 @@ func _apply_strike(player: CharacterBody2D) -> void:
 	# The attack only connects inside the announced forward arc.
 	# A player who dodges through the enemy during the windup can escape behind it.
 	if is_strike_connected(delta_to_player, direction):
-		if player.has_method("take_damage"):
+		if player.has_method("receive_enemy_attack"):
+			player.receive_enemy_attack(contact_damage, 2 if archetype == Archetype.GUARD else 1, global_position, self)
+		elif player.has_method("take_damage"):
 			player.take_damage(contact_damage)
 	attack_has_hit = true
 
