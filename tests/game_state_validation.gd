@@ -14,10 +14,16 @@ func _initialize() -> void:
 		failures.append("false string parsing")
 	if not state._safe_bool("true", false):
 		failures.append("true string parsing")
-	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2):
+	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3):
 		failures.append("backward-compatible save versions")
 	if state._is_supported_save_version(999):
 		failures.append("future save version rejection")
+	if state._safe_float("12.5", -1.0) != 12.5 or state._safe_float("bad", 4.0) != 4.0:
+		failures.append("safe checkpoint coordinate parsing")
+	if not state.is_valid_checkpoint_scene("res://scenes/fortress.tscn") or state.is_valid_checkpoint_scene("res://scenes/unknown.tscn"):
+		failures.append("checkpoint scene allowlist")
+	if state.checkpoint_scene_path != "res://scenes/world.tscn" or state.checkpoint_position != Vector2(120.0, 260.0):
+		failures.append("default checkpoint")
 
 	var flags := state._validated_flags({"dash": true, "shadow_step": "false", "unknown_ability": true}, GameStateScript.ABILITY_IDS)
 	if not flags.has("dash") or flags.has("shadow_step") or flags.has("unknown_ability"):
@@ -135,5 +141,5 @@ func _initialize() -> void:
 		quit(1)
 		return
 
-	print("GameState validation passed: scalar parsing, abilities, quests, regions and equipment.")
+	print("GameState validation passed: saves, checkpoints, campaign scenes, transitions, abilities, quests and equipment.")
 	quit(0)
