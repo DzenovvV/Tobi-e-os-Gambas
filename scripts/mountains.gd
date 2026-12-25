@@ -1,7 +1,13 @@
 extends Node2D
 # Montanhas Rochosas — picos, penhascos e pinheiros em pixel art.
+func _ready() -> void:
+	# RegionalBackdrop owns the sky; keep mountain silhouettes behind architecture,
+	# landmarks, lighting and the pixel-art floor instead of painting over them.
+	z_index = -10
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	queue_redraw()
+
 func _draw() -> void:
-	draw_rect(Rect2(-100, 0, 2100, 360), Color("#111923"))
 	for i in range(10):
 		var x := i * 215 - 90
 		var peak := 42 + (i % 4) * 19
