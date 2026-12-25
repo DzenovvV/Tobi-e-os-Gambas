@@ -176,3 +176,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Missão de patrulha — encontro completo
 - A missão de Laika solicita três gambás da Floresta Sombria. A cena tinha apenas dois inimigos marcados para essa missão, o que impedia concluir o objetivo sem depender de outro sistema.
 - Foi adicionado um terceiro gambá identificado como inimigo da patrulha, mantendo o requisito narrativo de três derrotas.
+
+## Tolerância a valores malformados no save
+- Conversões numéricas e booleanas do arquivo de progresso agora passam por leitores seguros, com valores padrão quando o tipo ou o conteúdo não é válido.
+- Isso complementa a validação de estrutura e de coleções, reduzindo o risco de falha ao carregar arquivos com tipos inesperados em atributos, progresso de missão ou estado de conclusão.
