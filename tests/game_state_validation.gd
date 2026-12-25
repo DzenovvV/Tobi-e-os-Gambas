@@ -319,6 +319,27 @@ func _initialize() -> void:
 				failures.append("warlord boss visual feature: " + visual_feature)
 		warlord_script_file.close()
 
+	var rabbit_art_file := FileAccess.open("res://assets/exiled_rabbit.svg", FileAccess.READ)
+	if rabbit_art_file == null:
+		failures.append("exiled rabbit boss art resource")
+	else:
+		var rabbit_art_source := rabbit_art_file.get_as_text()
+		for art_feature in ["width=\"96\"", "height=\"112\"", "#171522", "#9b405b", "#f0d38c"]:
+			if not rabbit_art_source.contains(art_feature):
+				failures.append("exiled rabbit boss art detail: " + art_feature)
+		rabbit_art_file.close()
+	var rabbit_script_file := FileAccess.open("res://scripts/exiled_rabbit.gd", FileAccess.READ)
+	if rabbit_script_file == null:
+		failures.append("exiled rabbit boss visual script")
+	else:
+		var rabbit_source := rabbit_script_file.get_as_text()
+		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"sigil_windup\"", "state == \"shadow_dash\"", "draw_arc(", "visual_clock", "phase == 2"]:
+			if not rabbit_source.contains(visual_feature):
+				failures.append("exiled rabbit boss visual feature: " + visual_feature)
+		rabbit_script_file.close()
+	if not ResourceLoader.exists("res://scenes/exiled_rabbit.tscn"):
+		failures.append("exiled rabbit boss scene resource")
+
 	# Each boss must retain a distinct attack vocabulary; this guards against accidental copy/paste homogenization.
 	var boss_pattern_requirements := {
 		"res://scripts/forest_sergeant.gd": ["brace", "bash", "func get_boss_health_data()"],
