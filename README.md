@@ -108,3 +108,10 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - A HUD foi reorganizada em um painel com moldura, barras de vida/experiência/magia e texto de controles mais legível.
 - Arquivos alterados nesta etapa: `assets/village_background.svg`, `scripts/world.gd`, `assets/tobi.svg`, `scenes/player.tscn`, `scenes/hud.tscn` e `scripts/hud.gd`.
 - Esta é a primeira passagem de reconstrução e precisa ser aberta no Godot para validar alinhamento, legibilidade e renderização em execução. Ainda não é a reformulação completa, nem uma afirmação de equivalência visual com SOTN.
+
+## Feedback de impacto e aterrissagem
+- A câmera agora aplica tremor curto e amortecido ao receber dano, reforçando o impacto sem manter a tela tremendo continuamente.
+- Aterrissagens mais fortes geram um pequeno pulso de câmera, combinado ao squash visual e às partículas de poeira já existentes.
+- O deslocamento da câmera retorna suavemente ao offset original, preservando o acompanhamento do personagem.
+- Arquivo alterado: `scripts/player.gd`.
+- Esta alteração foi revisada estaticamente no código; ainda precisa de execução no Godot para calibrar intensidade e confirmar o comportamento em diferentes resoluções.
