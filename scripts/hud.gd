@@ -207,8 +207,27 @@ func _open_pause_menu() -> void:
 	pause_open = true
 	get_tree().paused = true
 	pause_panel.visible = true
-	pause_details.text = "NÍVEL %d   •   %d MOEDAS   •   %d/%d VIDA" % [
-		GameState.level, GameState.coins, GameState.current_health, GameState.get_effective_max_health()
+	var ability_names: Array[String] = []
+	var known_abilities := {
+		"double_jump": "Salto duplo",
+		"dash": "Investida",
+		"shadow_step": "Passo sombrio"
+	}
+	for ability_id in known_abilities:
+		if GameState.has_ability(ability_id):
+			ability_names.append(known_abilities[ability_id])
+	var ability_summary := ", ".join(ability_names) if not ability_names.is_empty() else "Nenhuma habilidade especial"
+	pause_details.text = "NÍVEL %d   •   %d MOEDAS   •   %d/%d VIDA\\n%s\\n%s\\n%s\\nCHEFES: %d/%d   •   %s" % [
+		GameState.level,
+		GameState.coins,
+		GameState.current_health,
+		GameState.get_effective_max_health(),
+		GameState.equipped_weapon,
+		GameState.equipped_armor + "  •  " + GameState.equipped_relic,
+		ability_summary,
+		GameState.get_boss_rank_progress(),
+		GameState.BOSS_NAMES.size(),
+		GameState.get_quest_status_text("forest_patrol") if GameState.get_quest_state("forest_patrol") != "not_started" else "Sem missão ativa"
 	]
 
 func _close_pause_menu() -> void:
