@@ -39,11 +39,16 @@ var base_sprite_scale := Vector2.ONE
 var magic_cooldown := 0.0
 var mp_regen_timer := 0.0
 var air_jump_available := true
+var camera_shake := 0.0
+var camera_shake_time := 0.0
+var camera_base_offset := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var camera: Camera2D = $Camera2D
 
 func _ready() -> void:
 	base_sprite_scale = sprite.scale
+	camera_base_offset = camera.offset
 	add_to_group("player")
 	health = GameState.current_health
 	max_health = GameState.get_effective_max_health()
@@ -72,6 +77,12 @@ func _register_key_action(action: String, key: Key) -> void:
 
 func _process(delta: float) -> void:
 	visual_time += delta
+	camera_shake_time += delta
+	camera_shake = move_toward(camera_shake, 0.0, delta * 22.0)
+	if camera_shake > 0.01:
+		camera.offset = camera_base_offset + Vector2(randf_range(-camera_shake, camera_shake), randf_range(-camera_shake * 0.55, camera_shake * 0.55))
+	else:
+		camera.offset = camera.offset.lerp(camera_base_offset, minf(1.0, delta * 14.0))
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
 	var grounded := is_on_floor()
 	var moving := absf(velocity.x) > 18.0 and grounded
@@ -145,6 +156,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if not was_on_floor and velocity.y > 90.0:
 			landing_squash = 1.0
+			camera_shake = maxf(camera_shake, 2.0)
 		was_on_floor = true
 		coyote_left = COYOTE_TIME
 		air_jump_available = true
@@ -254,6 +266,7 @@ func take_damage(amount: int) -> void:
 	max_health = GameState.get_effective_max_health()
 	invulnerable_left = 0.65
 	hurt_flash_left = 0.18
+	camera_shake = maxf(camera_shake, 4.5)
 	health_changed.emit(health, max_health)
 	if health == 0:
 		GameState.current_health = GameState.get_effective_max_health()
