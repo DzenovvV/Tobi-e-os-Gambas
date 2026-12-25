@@ -1,10 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
-<rect width="32" height="32" fill="none"/>
-<rect x="5" y="10" width="22" height="14" fill="#17191c"/><rect x="8" y="7" width="16" height="9" fill="#202327"/>
-<rect x="10" y="5" width="5" height="6" fill="#17191c"/><rect x="19" y="5" width="5" height="6" fill="#17191c"/>
-<rect x="14" y="7" width="5" height="13" fill="#e3dfd2"/><rect x="12" y="11" width="9" height="10" fill="#e3dfd2"/>
-<rect x="9" y="14" width="3" height="2" fill="#d5cfc1"/><rect x="20" y="14" width="3" height="2" fill="#d5cfc1"/>
-<rect x="11" y="17" width="2" height="2" fill="#f0c56c"/><rect x="20" y="17" width="2" height="2" fill="#f0c56c"/>
-<rect x="8" y="23" width="6" height="5" fill="#17191c"/><rect x="20" y="23" width="6" height="5" fill="#17191c"/>
-<rect x="2" y="19" width="6" height="5" fill="#25282a"/><rect x="0" y="17" width="5" height="4" fill="#e3dfd2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="40" viewBox="0 0 48 40" shape-rendering="crispEdges">
+<rect width="48" height="40" fill="none"/>
+<!-- long, low Brazilian opossum body -->
+<rect x="10" y="14" width="27" height="14" fill="#252326"/>
+<rect x="14" y="10" width="21" height="13" fill="#343036"/>
+<rect x="18" y="8" width="13" height="9" fill="#494047"/>
+<!-- pale dorsal stripe and cheek mask -->
+<rect x="21" y="9" width="5" height="13" fill="#e8dfce"/>
+<rect x="17" y="13" width="11" height="8" fill="#d9cfbd"/>
+<rect x="28" y="14" width="8" height="7" fill="#e6d9c6"/>
+<!-- pointed head and muzzle -->
+<rect x="31" y="12" width="9" height="9" fill="#5a4a4b"/>
+<rect x="36" y="17" width="7" height="4" fill="#d4c3b6"/>
+<rect x="41" y="18" width="3" height="2" fill="#d58d91"/>
+<!-- large pink ears -->
+<rect x="30" y="7" width="5" height="5" fill="#302a31"/>
+<rect x="31" y="5" width="3" height="5" fill="#c98288"/>
+<rect x="37" y="9" width="5" height="4" fill="#302a31"/>
+<rect x="38" y="8" width="3" height="3" fill="#c98288"/>
+<!-- eye and mask -->
+<rect x="36" y="14" width="2" height="2" fill="#f2c96f"/>
+<rect x="37" y="14" width="1" height="1" fill="#171519"/>
+<!-- legs and paws -->
+<rect x="13" y="25" width="5" height="8" fill="#171619"/>
+<rect x="22" y="25" width="5" height="8" fill="#171619"/>
+<rect x="32" y="24" width="5" height="9" fill="#171619"/>
+<rect x="11" y="31" width="8" height="3" fill="#a77b76"/>
+<rect x="21" y="31" width="8" height="3" fill="#a77b76"/>
+<rect x="31" y="31" width="8" height="3" fill="#a77b76"/>
+<!-- long naked opossum tail -->
+<rect x="5" y="23" width="7" height="3" fill="#8c6666"/>
+<rect x="2" y="25" width="5" height="2" fill="#b98783"/>
+<rect x="0" y="26" width="3" height="2" fill="#d09b94"/>
+<!-- fur highlights -->
+<rect x="15" y="11" width="4" height="2" fill="#665660"/>
+<rect x="19" y="8" width="3" height="2" fill="#8b777c"/>
+<rect x="28" y="21" width="5" height="2" fill="#51444b"/>
 </svg>
