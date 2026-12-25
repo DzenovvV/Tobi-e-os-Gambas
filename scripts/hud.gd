@@ -21,6 +21,10 @@ var mp_value_label: Label
 var pause_panel: PanelContainer
 var pause_details: Label
 var pause_open := false
+var boss_panel: PanelContainer
+var boss_name_label: Label
+var boss_health_bar: ProgressBar
+var active_boss: Node
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -34,6 +38,7 @@ func _ready() -> void:
 	_register_pause_action()
 	_build_map_panel()
 	_build_pause_panel()
+	_build_boss_panel()
 	var current_scene := get_tree().current_scene
 	if current_scene != null:
 		GameState.visit_region(current_scene.name)
@@ -224,6 +229,75 @@ func _build_pause_panel() -> void:
 	shrine.pressed.connect(_return_to_checkpoint)
 	column.add_child(shrine)
 
+func _build_boss_panel() -> void:
+	boss_panel = PanelContainer.new()
+	boss_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	boss_panel.position = Vector2(-190.0, -52.0)
+	boss_panel.custom_minimum_size = Vector2(380.0, 38.0)
+	boss_panel.size = Vector2(380.0, 38.0)
+	boss_panel.visible = false
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.035, 0.025, 0.04, 0.94)
+	panel_style.border_color = Color("#a98558")
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(4)
+	boss_panel.add_theme_stylebox_override("panel", panel_style)
+	add_child(boss_panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 2)
+	boss_panel.add_child(column)
+	boss_name_label = Label.new()
+	boss_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_name_label.add_theme_color_override("font_color", Color("#ead2a4"))
+	boss_name_label.add_theme_font_size_override("font_size", 10)
+	column.add_child(boss_name_label)
+	boss_health_bar = ProgressBar.new()
+	boss_health_bar.custom_minimum_size = Vector2(350.0, 10.0)
+	boss_health_bar.show_percentage = false
+	boss_health_bar.max_value = 100.0
+	boss_health_bar.value = 100.0
+	var bar_bg := StyleBoxFlat.new()
+	bar_bg.bg_color = Color("#17121a")
+	var bar_fill := StyleBoxFlat.new()
+	bar_fill.bg_color = Color("#b63f52")
+	boss_health_bar.add_theme_stylebox_override("background", bar_bg)
+	boss_health_bar.add_theme_stylebox_override("fill", bar_fill)
+	column.add_child(boss_health_bar)
+
+func _boss_title(boss_id: String) -> String:
+	var titles := {
+		"sergeant_gamba": "SARGENTO GAMBÁ",
+		"captain_gamba": "CAPITÃO GAMBÁ",
+		"lieutenant_gamba": "TENENTE GAMBÁ",
+		"commander_gamba": "COMANDANTE GAMBÁ",
+		"general_gamba": "GENERAL GAMBÁ",
+		"warlord_gamba": "LORDE DOS GAMBÁS",
+		"exiled_rabbit": "COELHO EXILADO"
+	}
+	return str(titles.get(boss_id, "CHEFE"))
+
+func _update_boss_panel() -> void:
+	if not is_instance_valid(boss_panel):
+		return
+	if not is_instance_valid(active_boss) or not active_boss.is_inside_tree():
+		active_boss = null
+		for candidate in get_tree().get_nodes_in_group("boss"):
+			if is_instance_valid(candidate) and not candidate.is_queued_for_deletion():
+				active_boss = candidate
+				break
+	if not is_instance_valid(active_boss):
+		boss_panel.visible = false
+		return
+	var boss_id := str(active_boss.get("BOSS_ID"))
+	var current_health := float(active_boss.get("health"))
+	var maximum_health := float(active_boss.get("MAX_HEALTH"))
+	if maximum_health <= 0.0:
+		maximum_health = current_health
+	boss_name_label.text = _boss_title(boss_id)
+	boss_health_bar.max_value = maxf(1.0, maximum_health)
+	boss_health_bar.value = clampf(current_health, 0.0, maximum_health)
+	boss_panel.visible = current_health > 0.0
+
 func _open_pause_menu() -> void:
 	pause_open = true
 	get_tree().paused = true
@@ -265,6 +339,7 @@ func _return_to_checkpoint() -> void:
 		get_tree().paused = true
 
 func _process(_delta: float) -> void:
+	_update_boss_panel()
 	if Input.is_action_just_pressed("pause_menu"):
 		if pause_open:
 			_close_pause_menu()
