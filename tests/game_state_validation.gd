@@ -742,6 +742,17 @@ func _initialize() -> void:
 		failures.append("secret discovery save validation")
 	if state._validated_secrets({"unknown_cache": true}).has("unknown_cache"):
 		failures.append("unknown secret rejection")
+	state.visited_regions = {"World": true, "DarkForest": true}
+	state.defeated_bosses = ["sergeant_gamba", "captain_gamba"]
+	state.discovered_secrets = {}
+	if state.get_visited_region_count() != 2 or state.get_discovered_secret_count() != 0:
+		failures.append("exploration journal initial counters")
+	var initial_map_status := state.get_map_status_text()
+	if not initial_map_status.contains("Regiões: 2/8") or not initial_map_status.contains("Chefes: 2/7") or initial_map_status.contains("Segredos descobertos"):
+		failures.append("exploration journal map progress before secret")
+	state.discovered_secrets["village_root_cache"] = true
+	if state.get_discovered_secret_count() != 1 or not state.get_map_status_text().contains("Segredos descobertos: 1"):
+		failures.append("exploration journal discovered secret counter")
 	state.coins = 0
 	state.experience = 0
 	if not state.discover_secret("village_root_cache", 45, 55):
