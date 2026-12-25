@@ -898,6 +898,17 @@ func _initialize() -> void:
 		var double_jump_seal := mountain_route_root.get_node_or_null("DoubleJumpSeal")
 		if double_jump_seal == null or double_jump_seal.required_ability != "double_jump":
 			failures.append("mountain upper route double-jump lock")
+		elif double_jump_seal.position != Vector2(1180, 220):
+			failures.append("mountain double-jump seal rests on ledge surface")
+		var gate_scene := load("res://scenes/ability_gate.tscn") as PackedScene
+		if gate_scene == null:
+			failures.append("ability gate scene resource")
+		else:
+			var gate_root := gate_scene.instantiate()
+			var gate_shape := gate_root.get_node_or_null("CollisionShape2D") as CollisionShape2D
+			if gate_shape == null or gate_shape.position != Vector2(0, -18):
+				failures.append("ability gate collision alignment")
+			gate_root.free()
 		mountain_route_root.free()
 
 	if failures.size() > 0:
