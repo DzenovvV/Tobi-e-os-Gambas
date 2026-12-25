@@ -18,6 +18,7 @@ var state_time := 0.0
 var attack_cooldown := 1.4
 var facing := -1
 var defeated_once := false
+var attack_has_hit := false
 
 func _ready() -> void:
 	add_to_group("boss")
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		move_and_slide()
 		return
-	if distance != 0.0:
+	if distance != 0.0 and state == "approach":
 		facing = 1 if distance > 0.0 else -1
 	match state:
 		"approach":
@@ -48,6 +49,7 @@ func _physics_process(delta: float) -> void:
 			if absf(distance) < 115.0 and attack_cooldown <= 0.0:
 				state = "windup"
 				state_time = 0.55
+				attack_has_hit = false
 				velocity.x = 0.0
 		"windup":
 			velocity.x = move_toward(velocity.x, 0.0, 300.0 * delta)
@@ -65,9 +67,14 @@ func _physics_process(delta: float) -> void:
 			if state_time <= 0.0:
 				state = "approach"
 	move_and_slide()
-	if absf(distance) < 24.0 and state == "charge":
-		if player.has_method("take_damage"):
-			player.take_damage(18)
+	if state == "charge" and not attack_has_hit:
+		var in_front := distance * float(facing) >= -6.0
+		var in_reach := absf(distance) <= 30.0
+		var same_level := absf(player.global_position.y - global_position.y) <= 34.0
+		if in_front and in_reach and same_level:
+			if player.has_method("take_damage"):
+				player.take_damage(18)
+			attack_has_hit = true
 	queue_redraw()
 
 func take_damage(amount: int) -> void:
@@ -93,4 +100,8 @@ func _draw() -> void:
 	draw_rect(Rect2(-bar_width / 2.0, -57, bar_width, 7), Color("#241d20"))
 	draw_rect(Rect2(-bar_width / 2.0, -57, bar_width * float(health) / float(MAX_HEALTH), 7), Color("#c65355"))
 	if state == "windup":
-		draw_rect(Rect2(-18, -64, 36, 3), Color("#e4b45f"))
+		var pulse := 0.72 + sin(Time.get_ticks_msec() * 0.018) * 0.18
+		draw_circle(Vector2(facing * 15.0, -24.0), 11.0, Color(0.95, 0.66, 0.30, pulse * 0.24))
+		draw_line(Vector2(facing * 10.0, -22.0), Vector2(facing * 48.0, -22.0), Color(1.0, 0.70, 0.34, pulse), 2.0)
+	elif state == "charge":
+		draw_line(Vector2(-facing * 12.0, -18.0), Vector2(facing * 40.0, -18.0), Color(0.95, 0.55, 0.32, 0.65), 2.0)
