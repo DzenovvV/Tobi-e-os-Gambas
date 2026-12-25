@@ -114,6 +114,23 @@ func _initialize() -> void:
 	if not FileAccess.file_exists("res://assets/tobi_approved_portrait.png"):
 		failures.append("approved Tobi portrait asset missing")
 
+	var player_combat_script = load("res://scripts/player.gd")
+	if player_combat_script == null:
+		failures.append("player combat script")
+	else:
+		if player_combat_script.calculate_attack_damage(10, 15, 1, "sword") != 25:
+			failures.append("first combo damage")
+		if player_combat_script.calculate_attack_damage(10, 15, 2, "sword") != 30:
+			failures.append("second combo damage")
+		if player_combat_script.calculate_attack_damage(10, 15, 3, "sword") != 37:
+			failures.append("finisher combo damage")
+		if player_combat_script.calculate_attack_damage(10, 15, 3, "axe") != 42:
+			failures.append("axe finisher specialization")
+		if player_combat_script.calculate_attack_damage(10, 15, 0, "sword") != 25:
+			failures.append("combo stage lower-bound normalization")
+		if player_combat_script.calculate_attack_damage(10, 15, 9, "sword") != 37:
+			failures.append("combo stage upper-bound normalization")
+
 	var player_input_file := FileAccess.open("res://scripts/player.gd", FileAccess.READ)
 	if player_input_file == null:
 		failures.append("player input script")

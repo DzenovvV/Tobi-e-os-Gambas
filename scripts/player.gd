@@ -305,6 +305,12 @@ func _resolve_visual_state() -> String:
 		return "run"
 	return "idle"
 
+static func calculate_attack_damage(base_strength: int, weapon_damage: int, stage: int, weapon_kind: String) -> int:
+	var normalized_stage := clampi(stage, 1, 3)
+	var combo_bonus := 0 if normalized_stage == 1 else (5 if normalized_stage == 2 else 12)
+	var kind_bonus := 5 if weapon_kind == "axe" and normalized_stage == 3 else 0
+	return maxi(1, base_strength + weapon_damage + combo_bonus + kind_bonus)
+
 func _perform_attack() -> void:
 	# Damage is applied only during the readable middle of the swing,
 	# not during anticipation or recovery.
@@ -332,10 +338,9 @@ func _perform_attack() -> void:
 		var target = hit.collider
 		if target.has_method("take_damage") and not attack_hit_targets.has(target.get_rid()):
 			attack_hit_targets.append(target.get_rid())
-			var combo_bonus := 0 if combo_stage == 1 else (5 if combo_stage == 2 else 12)
 			var weapon_damage := int(weapon.get("damage", 15))
-			var kind_bonus := 5 if weapon_kind == "axe" and combo_stage == 3 else 0
-			target.take_damage(GameState.get_total_strength() + weapon_damage + combo_bonus + kind_bonus)
+			var total_damage := calculate_attack_damage(GameState.get_total_strength(), weapon_damage, combo_stage, weapon_kind)
+			target.take_damage(total_damage)
 			if not landed_hit:
 				_trigger_camera_shake(1.7 if combo_stage < 3 else 2.6, 0.075 if combo_stage < 3 else 0.11)
 				landed_hit = true

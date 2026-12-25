@@ -21,6 +21,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 ## Trabalho necessário para chegar a 80%
 
 ### 1. Protagonista e animação
+- [x] Integrar a arte oficial aprovada do Tobi no diário de pausa, com recorte transparente otimizado e proporção preservada.
 - [ ] Criar spritesheets consistentes a partir do Tobi aprovado (coelho Lionhead, pelagem clara volumosa, marcas castanho-acinzentadas e capa vinho).
 - [ ] Implementar ciclos reais quadro a quadro: idle, caminhada, corrida, salto, queda, esquiva, dano, ataques e derrota.
 - [ ] Validar pivô, escala, colisão e leitura da silhueta em movimento.
@@ -31,6 +32,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [ ] Revisar plataformas, colisões, rotas alternativas e salas secretas.
 
 ### 3. Combate e chefes
+- [x] Isolar e cobrir com testes automatizados o cálculo de dano dos três estágios de combo e a especialização do machado.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
 - [ ] Refinar padrões e fases dos sete chefes sem tornar os golpes injustos.
 - [ ] Diferenciar visual e mecanicamente mais arquétipos de inimigos comuns.
