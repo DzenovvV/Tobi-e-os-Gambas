@@ -147,3 +147,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Os ataques do Sargento, Tenente, Comandante, General, Lorde e Coelho Exilado agora verificam também a diferença de altura entre o chefe e Tobi antes de aplicar dano.
 - A tolerância vertical varia conforme o tipo de golpe: ataques de contato exigem alinhamento mais preciso, enquanto explosões e impactos de área aceitam uma faixa maior.
 - Isso evita que ataques horizontais atinjam Tobi de forma injusta quando ele está claramente em outra plataforma ou no ar. A calibragem final ainda depende de teste manual em jogo.
+
+## IA dos chefes e robustez dos saves
+- Os chefes de patente agora mantêm a direção escolhida durante a preparação e execução de ataques comprometidos, evitando correções instantâneas de mira quando Tobi cruza o adversário.
+- O carregamento de equipamento valida IDs salvos contra os catálogos atuais, remove referências desconhecidas e garante que os itens iniciais permaneçam disponíveis.
+- Se um nome de equipamento salvo não corresponder a um item realmente possuído, o jogo retorna ao equipamento inicial correspondente, evitando referências inválidas em atributos e HUD.
+- A validação automática de projeto não substitui testes manuais de combate, progressão e recuperação de saves no Godot.
