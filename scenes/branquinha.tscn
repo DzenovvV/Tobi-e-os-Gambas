@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/village_npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/branquinha.svg" id="2_sprite"]
+[sub_resource type="CircleShape2D" id="NpcArea"]
+radius = 38.0
+[node name="Branquinha" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_npc")
+npc_name = "Branquinha"
+greeting = "Oi, Tobi! Estou treinando para ser tão corajosa quanto minha mãe. Você pode me contar sobre suas aventuras?"
+quest_id = ""
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+position = Vector2(0, -34)
+texture_filter = 1
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -25)
+shape = SubResource("NpcArea")
+[node name="Dialogue" type="PanelContainer" parent="."]
+visible = false
+offset_left = -120.0
+offset_top = -116.0
+offset_right = 160.0
+offset_bottom = -56.0
+[node name="DialogueLabel" type="Label" parent="Dialogue"]
+custom_minimum_size = Vector2(270, 54)
+theme_override_colors/font_color = Color(0.94, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+text = "Diálogo"
