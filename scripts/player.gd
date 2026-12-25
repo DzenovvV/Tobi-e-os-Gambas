@@ -382,9 +382,61 @@ func _perform_attack() -> void:
 			var weapon_damage := GameState.get_equipped_weapon_damage()
 			var total_damage := calculate_attack_damage(GameState.get_total_strength(), weapon_damage, combo_stage, weapon_kind)
 			target.take_damage(total_damage)
+			_spawn_weapon_impact(target.global_position + Vector2(-facing * 4.0, -18.0), weapon_kind, combo_stage)
 			if not landed_hit:
 				_trigger_camera_shake(1.7 if combo_stage < 3 else 2.6, 0.075 if combo_stage < 3 else 0.11)
 				landed_hit = true
+
+static func get_weapon_impact_color(weapon_kind: String) -> Color:
+	match weapon_kind:
+		"whip":
+			return Color("#a9e58b")
+		"axe":
+			return Color("#f2b86b")
+		"dagger":
+			return Color("#b7a0ff")
+		_:
+			return Color("#fff0c4")
+
+static func get_weapon_impact_scale(weapon_kind: String, combo: int) -> float:
+	var base_scale := 0.82
+	match weapon_kind:
+		"whip":
+			base_scale = 0.72
+		"axe":
+			base_scale = 1.28
+		"dagger":
+			base_scale = 0.62
+	return base_scale * (1.0 + float(clampi(combo, 1, 3) - 1) * 0.16)
+
+func _spawn_weapon_impact(world_position: Vector2, weapon_kind: String, combo: int) -> void:
+	var impact := Node2D.new()
+	impact.name = "WeaponImpact"
+	impact.global_position = world_position
+	impact.z_index = 12
+	get_tree().current_scene.add_child(impact)
+	var color := get_weapon_impact_color(weapon_kind)
+	var points := PackedVector2Array([
+		Vector2(0, -13), Vector2(3, -4), Vector2(12, -8), Vector2(6, 0),
+		Vector2(13, 7), Vector2(3, 5), Vector2(0, 14), Vector2(-3, 5),
+		Vector2(-12, 8), Vector2(-6, 0), Vector2(-13, -7), Vector2(-3, -4)
+	])
+	var flash := Polygon2D.new()
+	flash.polygon = points
+	flash.color = color
+	impact.add_child(flash)
+	var core := Polygon2D.new()
+	core.polygon = PackedVector2Array([Vector2(0, -5), Vector2(4, 0), Vector2(0, 5), Vector2(-4, 0)])
+	core.color = Color("#fff8df")
+	impact.add_child(core)
+	var scale_factor := get_weapon_impact_scale(weapon_kind, combo)
+	impact.scale = Vector2.ONE * scale_factor * 0.45
+	var tween := impact.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(impact, "scale", Vector2.ONE * scale_factor, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(impact, "rotation", deg_to_rad(weapon_kind == "axe" ? 28.0 : 12.0), 0.18)
+	tween.tween_property(impact, "modulate:a", 0.0, 0.18).set_delay(0.035)
+	tween.finished.connect(impact.queue_free)
 
 func _cast_magic() -> void:
 	if magic_cooldown > 0.0 or not GameState.spend_mp(12):
