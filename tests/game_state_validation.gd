@@ -114,6 +114,21 @@ func _initialize() -> void:
 	if not FileAccess.file_exists("res://assets/tobi_approved_portrait.png"):
 		failures.append("approved Tobi portrait asset missing")
 
+	var enemy_combat_script = load("res://scripts/enemy.gd")
+	if enemy_combat_script == null:
+		failures.append("enemy combat script")
+	else:
+		if not enemy_combat_script.is_strike_connected(Vector2(40, 0), 1):
+			failures.append("enemy strike valid forward target")
+		if enemy_combat_script.is_strike_connected(Vector2(-20, 0), 1):
+			failures.append("enemy strike rejects target behind")
+		if enemy_combat_script.is_strike_connected(Vector2(20, 31), 1):
+			failures.append("enemy strike rejects vertical mismatch")
+		if enemy_combat_script.is_strike_connected(Vector2(47, 0), 1):
+			failures.append("enemy strike rejects target outside reach")
+		if not enemy_combat_script.is_strike_connected(Vector2(-40, 0), -1):
+			failures.append("enemy strike mirrored facing")
+
 	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script == null:
 		failures.append("player combat script")

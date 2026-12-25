@@ -106,18 +106,19 @@ func _patrol() -> void:
 		direction = -1
 	velocity.x = move_toward(velocity.x, direction * PATROL_SPEED, PATROL_SPEED * 2.0 * get_physics_process_delta_time())
 
+static func is_strike_connected(delta_to_player: Vector2, attack_direction: int) -> bool:
+	var horizontal_distance := absf(delta_to_player.x)
+	var vertical_distance := absf(delta_to_player.y)
+	var is_in_front := delta_to_player.x * float(attack_direction) >= -4.0
+	return is_in_front and horizontal_distance <= STRIKE_RANGE + 12.0 and vertical_distance <= 30.0
+
 func _apply_strike(player: CharacterBody2D) -> void:
 	if not is_instance_valid(player) or attack_has_hit:
 		return
 	var delta_to_player := player.global_position - global_position
-	var horizontal_distance := absf(delta_to_player.x)
-	var vertical_distance := absf(delta_to_player.y)
 	# The attack only connects inside the announced forward arc.
 	# A player who dodges through the enemy during the windup can escape behind it.
-	var is_in_front := delta_to_player.x * float(direction) >= -4.0
-	var is_in_reach := horizontal_distance <= STRIKE_RANGE + 12.0
-	var is_on_same_level := vertical_distance <= 30.0
-	if is_in_front and is_in_reach and is_on_same_level:
+	if is_strike_connected(delta_to_player, direction):
 		if player.has_method("take_damage"):
 			player.take_damage(contact_damage)
 	attack_has_hit = true
