@@ -12,7 +12,6 @@ var timer := 0.0
 var facing := -1
 var cooldown := 0.0
 var defeated := false
-var defeated := false
 
 func _ready() -> void:
 	add_to_group("boss")
