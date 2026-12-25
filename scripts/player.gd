@@ -30,6 +30,7 @@ var combo_window_left := 0.0
 var attack_hit_targets: Array[RID] = []
 var base_sprite_scale := Vector2.ONE
 var magic_cooldown := 0.0
+var mp_regen_timer := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -92,6 +93,10 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	magic_cooldown = maxf(0.0, magic_cooldown - delta)
+	mp_regen_timer += delta
+	if mp_regen_timer >= 1.5 and GameState.current_mp < GameState.max_mp:
+		mp_regen_timer = 0.0
+		GameState.restore_mp(1)
 	invulnerable_left = maxf(0.0, invulnerable_left - delta)
 	attack_left = maxf(0.0, attack_left - delta)
 	combo_window_left = maxf(0.0, combo_window_left - delta)
