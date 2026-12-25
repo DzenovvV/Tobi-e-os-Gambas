@@ -46,6 +46,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Ativar os acentos de material regionais já definidos no renderer do piso, aplicando marcas de madeira, raízes, neve, rachaduras, turfa, basalto e runas sobre cada módulo superior; teste de integridade verifica a chamada no fluxo de desenho.
 - [x] Variar deterministicamente as faces laterais dos pisos por região (juntas, raízes, fissuras, veios minerais, turfa, blocos e glifos), reduzindo a repetição do atlas sem ruído animado; teste de integridade verifica o renderer.
 - [ ] Expandir os tilesets para plataformas elevadas, escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
+- [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Integrar silhuetas de fundo específicas para Vila, Floresta, Montanhas, Mansão, Pântano, Fortaleza e Santuário, com paletas e camadas próprias; adicionar testes de associação por região.
 - [x] Refinar o piso das sete regiões com módulos de 32 px alinhados à grade, bordas em camadas e marcas de material por bioma; integração coberta por verificações automatizadas. Ainda é desenho procedural, não tileset final em spritesheet.
 - [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.
