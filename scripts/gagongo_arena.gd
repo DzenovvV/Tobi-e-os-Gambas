@@ -26,6 +26,7 @@ var wave_in_progress := false
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	GameState.visit_region("GagongoForest")
 	rng.randomize()
 	_start_next_wave()
 
