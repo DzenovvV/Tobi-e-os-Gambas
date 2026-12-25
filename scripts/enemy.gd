@@ -178,7 +178,7 @@ func _update_visual(delta: float) -> void:
 			target_scale = Vector2(1.12, 0.90)
 			target_rotation = deg_to_rad(sin(visual_time * 65.0) * 3.0 - 5.0 * direction)
 	sprite.flip_h = direction > 0
-	sprite.modulate = Color("#b7d5a1") if archetype == Archetype.SCOUT and hurt_flash <= 0.0 else (Color("#1a1a1d") if hurt_flash <= 0.0 else Color(1.5, 1.2, 1.2))
+	sprite.modulate = (Color("#b7d5a1") if archetype == Archetype.SCOUT else Color("#e8e0d8")) if hurt_flash <= 0.0 else Color(1.5, 1.2, 1.2)
 	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 18.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
 	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 18.0))
