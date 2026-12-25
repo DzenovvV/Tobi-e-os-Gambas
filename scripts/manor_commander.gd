@@ -84,4 +84,7 @@ func _draw() -> void:
 	if state == "signal":
 		draw_circle(Vector2(0, -82), 17, Color(0.83, 0.57, 0.38, 0.3))
 	if state == "sweep":
-		draw_rect(Rect2(-facing * 36, -31, facing * 72, 4), Color("#e7b86f"))
+		var telegraph_color := Color("#f2c477", 0.92)
+		draw_line(Vector2(facing * 12.0, -31.0), Vector2(facing * 82.0, -31.0), telegraph_color, 3.0)
+		draw_line(Vector2(facing * 82.0, -31.0), Vector2(facing * 70.0, -38.0), telegraph_color, 2.0)
+		draw_line(Vector2(facing * 82.0, -31.0), Vector2(facing * 70.0, -24.0), telegraph_color, 2.0)
