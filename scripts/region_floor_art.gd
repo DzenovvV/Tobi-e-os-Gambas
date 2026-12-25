@@ -7,6 +7,7 @@ const TILE_TOP := -24.0
 const TILE_HEIGHT := 16.0
 const WORLD_WIDTH := 1800.0
 const FLOOR_ATLAS := preload("res://assets/tiles/region_floor_atlas.svg")
+const WALL_ATLAS := preload("res://assets/tiles/region_wall_atlas.svg")
 
 func _ready() -> void:
 	z_index = -1
@@ -59,11 +60,11 @@ func _draw_material_mark(x: float, top: float, index: int, p: Dictionary) -> voi
 			draw_rect(Rect2(x + 23.0, top + 5.0, 2.0, 2.0), p.highlight)
 
 func _draw_tile_face(x: float, index: int, p: Dictionary) -> void:
-	# Small foreground pixels break repetition without obscuring the atlas material.
-	if index % 3 == 0:
-		draw_rect(Rect2(x + 4.0, TILE_TOP + 20.0, 5.0, 1.0), p.face_detail)
-	if index % 4 == 2:
-		draw_rect(Rect2(x + 25.0, TILE_TOP + 17.0, 2.0, 2.0), p.seam)
+	var region_index := ["village", "forest", "mountains", "manor", "swamp", "fortress", "sanctum"].find(region_kind)
+	if region_index < 0:
+		region_index = 0
+	var source := Rect2(float(region_index) * TILE_WIDTH, 0.0, TILE_WIDTH, 24.0)
+	draw_texture_rect_region(WALL_ATLAS, Rect2(x, 0.0, TILE_WIDTH, 24.0), source, Color.WHITE, false, true)
 
 func _palette() -> Dictionary:
 	match region_kind:
