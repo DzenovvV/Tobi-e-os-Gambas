@@ -488,6 +488,7 @@ func load_game() -> bool:
 	level = clampi(_safe_int(data.get("level", 1), 1), 1, 999)
 	experience = clampi(_safe_int(data.get("experience", 0)), 0, 999999999)
 	experience_to_next = clampi(_safe_int(data.get("experience_to_next", 100), 100), 1, 999999999)
+	experience = mini(experience, experience_to_next - 1)
 	coins = clampi(_safe_int(data.get("coins", 0)), 0, 999999999)
 	max_health = clampi(_safe_int(data.get("max_health", 100), 100), 1, 999999)
 	current_health = clampi(_safe_int(data.get("current_health", max_health), max_health), 0, max_health + 24)
