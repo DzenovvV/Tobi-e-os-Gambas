@@ -1051,6 +1051,28 @@ func _initialize() -> void:
 			gate_root.free()
 		mountain_route_root.free()
 
+	# Manor stair silhouette is regional decoration only; it must not create invisible traversal geometry.
+	var stair_script_file := FileAccess.open("res://scripts/architectural_stair_art.gd", FileAccess.READ)
+	if stair_script_file == null:
+		failures.append("architectural stair renderer resource")
+	else:
+		var stair_source := stair_script_file.get_as_text()
+		for stair_feature in ["@export_enum(", "var stair_width", "var stair_rise", "var step_count", "func _draw()", "func _palette()", "TEXTURE_FILTER_NEAREST", "Decorative architectural stair silhouette"]:
+			if not stair_source.contains(stair_feature):
+				failures.append("architectural stair renderer feature: " + stair_feature)
+		stair_script_file.close()
+	var manor_scene := load("res://scenes/manor.tscn") as PackedScene
+	if manor_scene == null:
+		failures.append("manor scene load for stair integration")
+	else:
+		var manor_root := manor_scene.instantiate()
+		var stair_node := manor_root.get_node_or_null("ArchitecturalStair")
+		if stair_node == null or stair_node.region_kind != "manor" or stair_node.stair_width != 176.0 or stair_node.stair_rise != 88.0 or stair_node.step_count != 8:
+			failures.append("manor regional stair silhouette integration")
+		if stair_node != null and stair_node.get_child_count() > 0:
+			failures.append("architectural stair renderer remains collision-free decoration")
+		manor_root.free()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
