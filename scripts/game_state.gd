@@ -135,6 +135,18 @@ func add_weapon(weapon_id: String) -> void:
 		inventory_changed.emit()
 		save_game()
 
+func cycle_weapon() -> void:
+	if owned_weapons.size() < 2:
+		return
+	var current_id := "rusted_sword"
+	for weapon_id in owned_weapons:
+		if str(weapon_data[weapon_id]["name"]) == equipped_weapon:
+			current_id = weapon_id
+			break
+	var index := owned_weapons.find(current_id)
+	var next_id := owned_weapons[(index + 1) % owned_weapons.size()]
+	equip_weapon(next_id)
+
 func equip_weapon(weapon_id: String) -> bool:
 	if not owned_weapons.has(weapon_id) or not weapon_data.has(weapon_id):
 		return false
