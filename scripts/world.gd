@@ -8,6 +8,7 @@ var ambience_time := 0.0
 func _ready() -> void:
 	GameState.visit_region("World")
 	$Player.add_to_group("player")
+	$Player.position = GameState.consume_transition_spawn($Player.position)
 	queue_redraw()
 
 func _process(delta: float) -> void:
