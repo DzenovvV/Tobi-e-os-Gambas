@@ -44,15 +44,33 @@ func _process(delta: float) -> void:
 
 func _use_forge() -> void:
 	var missing_health := GameState.get_effective_max_health() - GameState.current_health
-	if missing_health <= 0:
-		_show_feedback("Tobi está em plena forma.")
+	if missing_health > 0:
+		if not GameState.spend_coins(SERVICE_COST):
+			_show_feedback("São necessárias 30 moedas.")
+			return
+		var restored := mini(HEAL_AMOUNT, missing_health)
+		GameState.heal(restored)
+		_show_feedback("Forja restauradora: +%d VIDA" % restored)
 		return
-	if not GameState.spend_coins(SERVICE_COST):
-		_show_feedback("São necessárias 30 moedas.")
+	var weapon_id := _get_equipped_weapon_id()
+	var weapon_level := GameState.get_weapon_upgrade_level(weapon_id)
+	if weapon_level >= 3:
+		_show_feedback("Esta arma alcançou o tempero máximo.")
 		return
-	var restored := mini(HEAL_AMOUNT, missing_health)
-	GameState.heal(restored)
-	_show_feedback("Forja restauradora: +%d VIDA" % restored)
+	var upgrade_cost := GameState.get_weapon_upgrade_cost(weapon_id)
+	if GameState.coins < upgrade_cost:
+		_show_feedback("Temperar exige %d moedas." % upgrade_cost)
+		return
+	if GameState.temper_equipped_weapon():
+		_show_feedback("Arma temperada: +3 DANO • NÍVEL %d/3" % (weapon_level + 1))
+	else:
+		_show_feedback("Não foi possível temperar esta arma.")
+
+func _get_equipped_weapon_id() -> String:
+	for weapon_id in GameState.owned_weapons:
+		if str(GameState.weapon_data[weapon_id]["name"]) == GameState.equipped_weapon:
+			return weapon_id
+	return "rusted_sword"
 
 func _show_feedback(message: String) -> void:
 	feedback_label.text = message
