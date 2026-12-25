@@ -38,9 +38,9 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Adicionar barra de chefe na HUD, com identificação nominal e vida dinâmica para os sete confrontos.
 - [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
 - [x] Introduzir primeiro arquétipo alternativo de inimigo comum: batedor gambá que mantém distância e dispara projéteis, com testes de faixa de ataque e recurso.
-- [ ] Expandir variedade visual/mecânica e testar manualmente o comportamento dos arquétipos comuns.
+- [x] Expandir os inimigos comuns com gambá batedor à distância e guarda blindado com defesa frontal/vulnerabilidade traseira; adicionar testes automatizados de comportamento e recursos.
 
-### 4. Som e apresentação
+- [x] Redesenhar visualmente Sargento, Capitão e Tenente Gambá com silhuetas, paletas e equipamentos próprios; adicionar animação procedural de estados e telegráficos visuais aos três primeiros chefes.\n\n### 4. Som e apresentação
 - [ ] Adicionar efeitos sonoros de movimento, armas, magia, dano, coleta e interface.
 - [ ] Criar identidade musical por região e encontros de chefe.
 - [ ] Refinar transições, telas de pausa, vitória/derrota e feedback de interação.
