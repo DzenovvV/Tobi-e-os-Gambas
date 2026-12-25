@@ -925,6 +925,11 @@ func _initialize() -> void:
 		var manor_cache := manor_platform_root.get_node_or_null("ManorMirrorCache") as Area2D
 		if manor_cache == null or manor_cache.secret_id != "manor_mirror_cache" or manor_cache.required_ability != "double_jump" or manor_cache.coin_reward != 130 or manor_cache.experience_reward != 150:
 			failures.append("manor mirror cache scene, ability gate and reward")
+		if manor_cache != null and manor_cache.position != Vector2(1045, 190):
+			failures.append("manor mirror cache placement beside gallery seal and cracked mirror")
+		var manor_gallery_xp := manor_platform_root.get_node_or_null("GalleryExperience")
+		if manor_cache != null and manor_gallery_xp != null and manor_cache.position.distance_to(manor_gallery_xp.position) < 48.0:
+			failures.append("manor mirror cache must not overlap gallery experience pickup")
 		var manor_cache_shape := manor_cache.get_node_or_null("CollisionShape2D") as CollisionShape2D if manor_cache != null else null
 		if manor_cache_shape == null or not (manor_cache_shape.shape is CircleShape2D):
 			failures.append("manor mirror cache interaction shape")
