@@ -21,6 +21,7 @@ func _ready() -> void:
 	hint.add_theme_constant_override("outline_size", 3)
 	hint.visible = false
 	add_child(hint)
+	GameState.ability_unlocked.connect(_on_ability_unlocked)
 	if GameState.has_discovered_secret(SECRET_ID):
 		queue_free()
 
@@ -42,11 +43,19 @@ func _draw() -> void:
 	draw_rect(Rect2(-1, -6, 2, 5), Color("#49352d"))
 	draw_line(Vector2(-15, 7), Vector2(15, 7), Color("#211f29"), 2.0)
 
+func _on_ability_unlocked(ability_id: String) -> void:
+	if ability_id == "dash":
+		_refresh_hint()
+
+func _refresh_hint() -> void:
+	if is_instance_valid(hint):
+		hint.visible = player_nearby and GameState.has_ability("dash") and not GameState.has_discovered_secret(SECRET_ID)
+
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	player_nearby = true
-	hint.visible = GameState.has_ability("dash") and not GameState.has_discovered_secret(SECRET_ID)
+	_refresh_hint()
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
