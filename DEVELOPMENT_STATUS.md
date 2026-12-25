@@ -52,6 +52,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Alinhar a barreira do Salto Duplo à superfície da plataforma secreta e verificar sua posição/colisão nos testes de integridade.
 - [x] Dar às plataformas elevadas silhuetas de rocha estratificada e veios minerais próprios, preservando a superfície de colisão e verificando os detalhes no teste de cena.
 - [x] Criar um afloramento secreto acima da crista, alcançável com Salto Duplo, com cache de 95 moedas + 110 XP salvo como descoberta única; validar geometria, requisito e persistência. A colisão do novo patamar também é coberta pela regressão de plataformas unidirecionais.
+- [x] Esconder um cache na galeria da Mansão, próximo ao espelho rachado, acessível com Salto Duplo e recompensando 130 moedas + 150 XP; registrar descoberta única no save e validar cena, colisão, requisito e recompensa.
 - [x] Integrar o patamar celeste à formação montanhosa com rocha de sustentação, faceta e veio mineral em camada posterior; adicionar regressão para garantir que o suporte permaneça decorativo e não altere a colisão/plataforma.
 - [x] Estender a base visual do afloramento até a borda da crista inferior, eliminando a fresta aparente entre as formações; cobrir o alcance da rocha com uma verificação geométrica.
 - [x] Criar pistas ambientais de quartzo em três alturas da subida, conduzindo visualmente do primeiro patamar à crista e ao afloramento celeste sem alterar colisões; adicionar regressão para posições, função de desenho e brilho.
