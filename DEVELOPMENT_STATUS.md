@@ -61,6 +61,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Acrescentar dois focos frios de luz ambiental nos patamares superiores, reforçando a leitura de profundidade e a descoberta do afloramento sem iluminar excessivamente a rota; verificar os pontos de luz em regressão.
 - [x] Criar atlas pixel-art modular de superfícies elevadas com variações visuais para os sete biomas e renderer reutilizável com filtragem nearest; integrar nas quatro plataformas da rota das Montanhas sem alterar colisões, mantendo veios minerais como detalhes superiores e cobrindo a integração com testes.
 - [x] Reutilizar o atlas de superfícies elevadas também na Galeria Secreta da Mansão, com paleta de pedra rachada, colisão preservada e friso antigo mantido como acabamento superior; testes cobrem integração e camadas.
+- [x] Refinar as superfícies elevadas com arremates laterais por bioma, filete superior de luz e sombra inferior em camadas; regressão verifica os recursos do renderer.
 - [ ] Expandir o conjunto modular para escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
