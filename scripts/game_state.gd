@@ -388,6 +388,33 @@ func _validated_ids(raw_ids: Variant, catalog: Dictionary, starter_id: String) -
 		result.push_front(starter_id)
 	return result
 
+func _safe_int(value: Variant, fallback: int = 0) -> int:
+	match typeof(value):
+		TYPE_INT:
+			return value
+		TYPE_FLOAT:
+			return int(value) if is_finite(value) else fallback
+		TYPE_BOOL:
+			return 1 if value else 0
+		TYPE_STRING:
+			var text_value: String = value.strip_edges()
+			return text_value.to_int() if text_value.is_valid_int() else fallback
+	return fallback
+
+func _safe_bool(value: Variant, fallback: bool = false) -> bool:
+	match typeof(value):
+		TYPE_BOOL:
+			return value
+		TYPE_INT:
+			return value != 0
+		TYPE_STRING:
+			var text_value: String = value.strip_edges().to_lower()
+			if text_value == "true":
+				return true
+			if text_value == "false":
+				return false
+	return fallback
+
 func _validated_string_list(raw_values: Variant, max_items: int = 256) -> Array[String]:
 	var result: Array[String] = []
 	if raw_values is Array:
@@ -423,7 +450,7 @@ func _validated_quests(raw_quests: Variant) -> Dictionary:
 		var state := str(raw_quest.get("state", "not_started"))
 		if not ["active", "ready", "completed"].has(state):
 			continue
-		var progress := clampi(int(raw_quest.get("progress", 0)), 0, 3)
+		var progress := clampi(_safe_int(raw_quest.get("progress", 0)), 0, 3)
 		if state == "ready" or state == "completed":
 			progress = 3
 		elif progress >= 3:
@@ -448,14 +475,14 @@ func load_game() -> bool:
 	if not (raw_data is Dictionary):
 		return false
 	var data: Dictionary = raw_data
-	level = clampi(int(data.get("level", 1)), 1, 999)
-	experience = clampi(int(data.get("experience", 0)), 0, 999999999)
-	experience_to_next = clampi(int(data.get("experience_to_next", 100)), 1, 999999999)
-	coins = clampi(int(data.get("coins", 0)), 0, 999999999)
-	max_health = clampi(int(data.get("max_health", 100)), 1, 999999)
-	current_health = clampi(int(data.get("current_health", max_health)), 0, max_health + 24)
-	max_mp = clampi(int(data.get("max_mp", 40)), 0, 999999)
-	current_mp = clampi(int(data.get("current_mp", max_mp)), 0, max_mp + 18)
+	level = clampi(_safe_int(data.get("level", 1), 1), 1, 999)
+	experience = clampi(_safe_int(data.get("experience", 0)), 0, 999999999)
+	experience_to_next = clampi(_safe_int(data.get("experience_to_next", 100), 100), 1, 999999999)
+	coins = clampi(_safe_int(data.get("coins", 0)), 0, 999999999)
+	max_health = clampi(_safe_int(data.get("max_health", 100), 100), 1, 999999)
+	current_health = clampi(_safe_int(data.get("current_health", max_health), max_health), 0, max_health + 24)
+	max_mp = clampi(_safe_int(data.get("max_mp", 40), 40), 0, 999999)
+	current_mp = clampi(_safe_int(data.get("current_mp", max_mp), max_mp), 0, max_mp + 18)
 	owned_weapons.assign(_validated_ids(data.get("owned_weapons", ["rusted_sword"]), weapon_data, "rusted_sword"))
 	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
 	owned_armor.assign(_validated_ids(data.get("owned_armor", ["traveler_tunic"]), armor_data, "traveler_tunic"))
@@ -468,8 +495,8 @@ func load_game() -> bool:
 		equipped_armor = str(armor_data["traveler_tunic"]["name"])
 	if not _has_equipped_name(owned_relics, relic_data, equipped_relic):
 		equipped_relic = str(relic_data["plain_brooch"]["name"])
-	strength = clampi(int(data.get("strength", 10)), 0, 999999)
-	defense = clampi(int(data.get("defense", 0)), 0, 999999)
+	strength = clampi(_safe_int(data.get("strength", 10), 10), 0, 999999)
+	defense = clampi(_safe_int(data.get("defense", 0)), 0, 999999)
 	inventory.assign(_validated_string_list(data.get("inventory", ["Espada enferrujada"])))
 	if inventory.is_empty():
 		inventory.append("Espada enferrujada")
@@ -480,8 +507,8 @@ func load_game() -> bool:
 		if BOSS_NAMES.has(boss_id):
 			defeated_bosses.append(boss_id)
 	visited_regions = _validated_region_flags(data.get("visited_regions", {}))
-	best_gagongo_wave = clampi(int(data.get("best_gagongo_wave", 0)), 0, 999999)
-	game_completed = bool(data.get("game_completed", false))
+	best_gagongo_wave = clampi(_safe_int(data.get("best_gagongo_wave", 0)), 0, 999999)
+	game_completed = _safe_bool(data.get("game_completed", false))
 
 	stats_changed.emit()
 	inventory_changed.emit()
