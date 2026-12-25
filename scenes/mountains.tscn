@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ability_gate.tscn" id="8_gate"]
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="9_backdrop"]
+[ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="10_floor"]
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
 size = Vector2(1800, 48)
@@ -100,3 +101,6 @@ item_id = "double_jump"
 item_name = "Salto Duplo"
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
+[node name="SurfaceArt" type="Node2D" parent="Floor"]
+script = ExtResource("10_floor")
+region_kind = "mountains"
