@@ -1110,7 +1110,7 @@ func _initialize() -> void:
 		failures.append("architectural depth renderer resource")
 	else:
 		var depth_source := depth_script_file.get_as_text()
-		for depth_feature in ["var bay_count", "func _draw()", "func _draw_pier_joints(", "broken cornice", "Projecting piers", "func _palette()", "z_index = -7", "window_width", "window_height", "TEXTURE_FILTER_NEAREST"]:
+		for depth_feature in ["var bay_count", "func _draw()", "func _draw_backing_masonry(", "Low-contrast stonework fills the gaps", "func _draw_pier_joints(", "broken cornice", "Projecting piers", "func _palette()", "z_index = -7", "window_width", "window_height", "TEXTURE_FILTER_NEAREST"]:
 			if not depth_source.contains(depth_feature):
 				failures.append("architectural depth renderer feature: " + depth_feature)
 		depth_script_file.close()
