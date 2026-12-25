@@ -6,6 +6,7 @@ const WORLD_WIDTH := 1800.0
 var ambience_time := 0.0
 
 func _ready() -> void:
+	GameState.visit_region("World")
 	$Player.add_to_group("player")
 	queue_redraw()
 
