@@ -28,6 +28,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [ ] Validar pivô, escala, colisão e leitura da silhueta em movimento.
 
 ### 2. Cenários e identidade das regiões
+- [x] Integrar uma camada arquitetônica de média distância nas sete regiões, com fachadas, telhados, janelas, copas monumentais, picos, palafitas, torres e arcos próprios; filtragem nearest e testes de recurso/associação por cena.
 - [x] Criar e integrar um atlas de pisos pixel-art artesanal (32×24 por bioma) para as sete regiões, com filtragem nearest e leitura de material própria; testes verificam o recurso e a integração.
 - [x] Integrar detalhes de primeiro plano em pixel art para as sete regiões (vegetação, rochas, ruínas, juncos, tijolos e cristais), sem cobrir a área principal de combate; testes verificam os sete temas.
 - [x] Adicionar atlas modular de paredes/face lateral (32×32 por bioma) e integrar a renderização das sete regiões com filtragem nearest; testes verificam o recurso.
