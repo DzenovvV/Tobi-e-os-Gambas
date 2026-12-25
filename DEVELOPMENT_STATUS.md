@@ -54,6 +54,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Criar um afloramento secreto acima da crista, alcançável com Salto Duplo, com cache de 95 moedas + 110 XP salvo como descoberta única; validar geometria, requisito e persistência. A colisão do novo patamar também é coberta pela regressão de plataformas unidirecionais.
 - [x] Integrar o patamar celeste à formação montanhosa com rocha de sustentação, faceta e veio mineral em camada posterior; adicionar regressão para garantir que o suporte permaneça decorativo e não altere a colisão/plataforma.
 - [x] Estender a base visual do afloramento até a borda da crista inferior, eliminando a fresta aparente entre as formações; cobrir o alcance da rocha com uma verificação geométrica.
+- [x] Criar pistas ambientais de quartzo em três alturas da subida, conduzindo visualmente do primeiro patamar à crista e ao afloramento celeste sem alterar colisões; adicionar regressão para posições, função de desenho e brilho.
 - [ ] Expandir os tilesets para plataformas elevadas, escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
