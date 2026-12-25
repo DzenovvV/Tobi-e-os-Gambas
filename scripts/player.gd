@@ -52,6 +52,11 @@ var visual_state := "idle"
 var visual_state_time := 0.0
 var visual_transition_from := "idle"
 var visual_transition_pulse := 0.0
+var parry_window_left := 0.0
+var shield_stamina := 100.0
+var shield_flash_left := 0.0
+var parry_recovery_left := 0.0
+var parry_success_count := 0
 
 const ATTACK_ACTIVE_START := 0.22
 const ATTACK_ACTIVE_END := 0.78
@@ -75,6 +80,7 @@ func _ready() -> void:
 	_register_key_action("dodge", KEY_SHIFT)
 	_register_key_action("attack", KEY_J)
 	_register_key_action("interact", KEY_E)
+	_register_key_action("parry", KEY_L)
 	_register_key_action("subweapon", KEY_K)
 	_register_key_action("cycle_weapon", KEY_Q)
 	_register_key_action("cycle_armor", KEY_R)
@@ -98,7 +104,8 @@ func _register_gamepad_actions() -> void:
 		"attack": JOY_BUTTON_X,
 		"interact": JOY_BUTTON_Y,
 		"subweapon": JOY_BUTTON_RIGHT_SHOULDER,
-		"cycle_weapon": JOY_BUTTON_LEFT_SHOULDER
+		"cycle_weapon": JOY_BUTTON_LEFT_SHOULDER,
+		"parry": JOY_BUTTON_LEFT_TRIGGER
 	}
 	for action_name in bindings:
 		var event := InputEventJoypadButton.new()
@@ -140,6 +147,10 @@ func _process(delta: float) -> void:
 		camera_shake = 0.0
 		camera.offset = camera.offset.lerp(camera_base_offset, minf(1.0, delta * 14.0))
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
+	shield_flash_left = maxf(0.0, shield_flash_left - delta)
+	parry_recovery_left = maxf(0.0, parry_recovery_left - delta)
+	var shield_data: Dictionary = GameState.get_equipped_shield_data()
+	shield_stamina = minf(float(shield_data.get("max_stamina", 100.0)), shield_stamina + delta * 18.0)
 	var grounded := is_on_floor()
 	var moving := visual_state == "run" or visual_state == "walk"
 	var running := moving and absf(velocity.x) > SPEED * 0.78
@@ -237,6 +248,7 @@ func _physics_process(delta: float) -> void:
 		mp_regen_timer = 0.0
 		GameState.restore_mp(1)
 	invulnerable_left = maxf(0.0, invulnerable_left - delta)
+	parry_window_left = maxf(0.0, parry_window_left - delta)
 	attack_left = maxf(0.0, attack_left - delta)
 	combo_window_left = maxf(0.0, combo_window_left - delta)
 	jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
@@ -276,6 +288,11 @@ func _physics_process(delta: float) -> void:
 		facing = 1 if direction > 0.0 else -1
 		sprite.flip_h = facing < 0
 
+	if Input.is_action_just_pressed("parry") and parry_recovery_left <= 0.0 and dodge_left <= 0.0 and is_on_floor():
+		var equipped_shield: Dictionary = GameState.get_equipped_shield_data()
+		parry_window_left = float(equipped_shield.get("parry_window", 0.18))
+		attack_left = 0.0
+		velocity.x *= 0.35
 	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0 and dodge_cooldown <= 0.0:
 		var has_dash_upgrade := GameState.has_ability("dash")
 		dodge_left = DODGE_TIME + (DASH_UNLOCK_EXTRA_TIME if has_dash_upgrade else 0.0)
@@ -507,6 +524,71 @@ func _cast_magic() -> void:
 	projectile.damage = GameState.get_total_strength() + 24
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = global_position + Vector2(facing * 18.0, -17.0)
+
+static func get_attack_classification(attack_tier: int) -> Dictionary:
+	match attack_tier:
+		1:
+			return {"name": "aparavel", "parryable": true, "blockable": true, "stamina_multiplier": 1.0}
+		2:
+			return {"name": "pesado", "parryable": true, "blockable": true, "stamina_multiplier": 1.65}
+		3:
+			return {"name": "devastador", "parryable": false, "blockable": false, "stamina_multiplier": 0.0}
+		_:
+			return {"name": "especial", "parryable": false, "blockable": false, "stamina_multiplier": 0.0}
+
+func receive_enemy_attack(amount: int, attack_tier: int, source_position: Vector2) -> void:
+	var classification := get_attack_classification(attack_tier)
+	var shield: Dictionary = GameState.get_equipped_shield_data()
+	var from_direction := signf(source_position.x - global_position.x)
+	var facing_source := from_direction == 0.0 or int(from_direction) == facing
+	if bool(classification.parryable) and parry_window_left > 0.0 and facing_source:
+		parry_window_left = 0.0
+		var stamina_cost := float(shield.get("stamina_cost", 24.0)) * float(classification.stamina_multiplier) * 0.45
+		if shield_stamina >= stamina_cost:
+			shield_stamina = minf(float(shield.get("max_stamina", 100.0)), shield_stamina + 18.0)
+			parry_success_count += 1
+			shield_flash_left = 0.24
+			parry_recovery_left = 0.16
+			velocity.x = -facing * 38.0
+			_trigger_camera_shake(3.2 if attack_tier == 1 else 4.2, 0.12)
+			_spawn_parry_impact(source_position + Vector2(0.0, -18.0), attack_tier)
+			if is_instance_valid(get_tree().get_first_node_in_group("enemies")):
+				var attacker := get_tree().get_first_node_in_group("enemies")
+				if attacker is Node2D and attacker.global_position.distance_to(source_position) < 42.0 and attacker.has_method("apply_parry_stagger"):
+					attacker.apply_parry_stagger(0.62 if attack_tier == 1 else 0.42)
+			return
+	if bool(classification.blockable) and facing_source and shield_stamina > 0.0:
+		var cost := float(shield.get("stamina_cost", 24.0)) * float(classification.stamina_multiplier)
+		var available_ratio := clampf(shield_stamina / maxf(cost, 1.0), 0.0, 1.0)
+		shield_stamina = maxf(0.0, shield_stamina - cost)
+		shield_flash_left = 0.10
+		var reduction := float(shield.get("block_reduction", 0.62)) * available_ratio
+		take_damage(maxi(1, roundi(float(amount) * (1.0 - reduction))))
+		return
+	take_damage(amount)
+
+func _spawn_parry_impact(world_position: Vector2, attack_tier: int) -> void:
+	var impact := Node2D.new()
+	impact.name = "PerfectParryImpact"
+	impact.z_index = 18
+	get_tree().current_scene.add_child(impact)
+	impact.global_position = world_position
+	var gold := Color("#ffe08a") if attack_tier == 1 else Color("#ffb45f")
+	var burst := Polygon2D.new()
+	burst.polygon = PackedVector2Array([Vector2(0,-22),Vector2(5,-7),Vector2(20,-12),Vector2(9,0),Vector2(20,12),Vector2(5,7),Vector2(0,22),Vector2(-5,7),Vector2(-20,12),Vector2(-9,0),Vector2(-20,-12),Vector2(-5,-7)])
+	burst.color = gold
+	impact.add_child(burst)
+	var core := Polygon2D.new()
+	core.polygon = PackedVector2Array([Vector2(0,-8),Vector2(8,0),Vector2(0,8),Vector2(-8,0)])
+	core.color = Color("#fff9df")
+	impact.add_child(core)
+	impact.scale = Vector2(0.25, 0.25)
+	var tween := impact.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(impact, "scale", Vector2(1.35, 1.35), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(impact, "rotation", 0.65, 0.24)
+	tween.tween_property(impact, "modulate:a", 0.0, 0.24).set_delay(0.04)
+	tween.finished.connect(impact.queue_free)
 
 func take_damage(amount: int) -> void:
 	if invulnerable_left > 0.0:
