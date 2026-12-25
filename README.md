@@ -211,3 +211,5 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Isso impede que ataques adicionais durante a espera da revelação concedam XP, moedas e desbloqueios repetidos ou iniciem várias transições para o Santuário do Exílio.
 - A suíte também verifica que o Lorde dos Gambás não aceita dano adicional depois de derrotado, evitando recompensas e transições duplicadas.
 - A suíte automatizada também cria dois salvamentos, danifica o arquivo principal e confirma que o backup anterior é recuperado sem perder o estado válido.
+
+- A validação headless detectou uma declaração duplicada no estado de derrota do Lorde durante a primeira revisão; ela foi removida antes da nova execução de CI.
