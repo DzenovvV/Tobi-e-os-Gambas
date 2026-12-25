@@ -1104,6 +1104,17 @@ func _initialize() -> void:
 		arch_root.free()
 
 
+	# Manor candle flames and local halos must animate with the room ambience.
+	var manor_visual_file := FileAccess.open("res://scripts/manor.gd", FileAccess.READ)
+	if manor_visual_file == null:
+		failures.append("manor atmospheric lighting source")
+	else:
+		var manor_visual_source := manor_visual_file.get_as_text()
+		for candle_feature in ["func _draw_chandelier(", "func _draw_wall_sconces(", "var flicker :=", "draw_circle(Vector2(x + dx, y + 47)", "draw_circle(Vector2(index, 57)"]:
+			if not manor_visual_source.contains(candle_feature):
+				failures.append("manor animated candlelight feature: " + candle_feature)
+		manor_visual_file.close()
+
 	# Manor mid-ground wall bays add depth while remaining decorative and collision-free.
 	var depth_script_file := FileAccess.open("res://scripts/architectural_depth_art.gd", FileAccess.READ)
 	if depth_script_file == null:
