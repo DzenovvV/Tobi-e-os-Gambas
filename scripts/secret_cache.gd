@@ -50,7 +50,7 @@ func _on_ability_unlocked(ability_id: String) -> void:
 
 func _refresh_hint() -> void:
 	if is_instance_valid(hint):
-		hint.visible = player_nearby and GameState.has_ability("dash") and not GameState.has_discovered_secret(SECRET_ID)
+		hint.visible = player_nearby and GameState.has_ability(required_ability) and not GameState.has_discovered_secret(secret_id)
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
@@ -65,8 +65,8 @@ func _on_body_exited(body: Node2D) -> void:
 	hint.visible = false
 
 func _investigate() -> void:
-	if not GameState.has_ability("dash"):
+	if not GameState.has_ability(required_ability):
 		return
-	if GameState.discover_secret(SECRET_ID, coin_reward, experience_reward):
+	if GameState.discover_secret(secret_id, coin_reward, experience_reward):
 		hint.visible = false
 		queue_free()
