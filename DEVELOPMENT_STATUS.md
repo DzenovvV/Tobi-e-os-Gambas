@@ -91,7 +91,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 
 ### 4. Combate e chefes
 - [x] Isolar e cobrir com testes automatizados o cálculo de dano, progressão do combo, janela de encadeamento e buffer de entrada, perfis de hitbox por arma e janela direcional/vertical dos ataques inimigos.
-- [x] Criar catálogo persistente de três escudos (Broquel da Vila, Escudo do Patrulheiro e Escudo da Fortaleza), com janelas de parry, mitigação e resistência distintas; o Broquel é o equipamento inicial e versões antigas do save são migradas para a versão 6.
+- [x] Criar catálogo persistente de três escudos (Broquel da Vila, Escudo do Patrulheiro e Escudo da Fortaleza), com janelas de parry, mitigação e resistência distintas; o Broquel é o equipamento inicial e versões antigas do save são migradas para a versão 6. O comando de aparo está mapeado para L no teclado e gatilho esquerdo no gamepad; os outros dois escudos já estão no catálogo, mas ainda precisam de distribuição por lojas/recompensas e integração de seleção na interface.
 - [x] Implementar janela ativa de parry, bloqueio direcional com gasto de resistência, regeneração gradual, impacto visual dourado e reação de stagger em inimigos comuns; classificar golpes comuns como aparáveis e golpes pesados dos guardas como aparáveis com maior custo. Ataques devastadores e especiais permanecem não aparáveis na tabela de classificação; integração dos chefes e projéteis especiais continua pendente.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
 - [x] Aplicar o dano temperado da arma equipada diretamente no cálculo de ataque, sem alterar alcance, velocidade ou hitboxes.
