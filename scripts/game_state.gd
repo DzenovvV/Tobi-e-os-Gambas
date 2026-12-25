@@ -44,6 +44,7 @@ var relic_data := {
 	"moon_charm": {"name": "Amuleto Lunar", "strength": 1, "mp": 18},
 	"gagongo_token": {"name": "Totem Gagongo", "strength": 3, "mp": 0}
 }
+var weapon_upgrade_levels: Dictionary = {}
 var weapon_data := {
 	"rusted_sword": {"name": "Espada enferrujada", "damage": 15, "reach": 30.0, "speed": 0.19, "kind": "sword"},
 	"village_blade": {"name": "Lâmina da Vila", "damage": 22, "reach": 34.0, "speed": 0.18, "kind": "sword"},
@@ -63,7 +64,7 @@ const REGION_NAMES := {
 	"RabbitSanctum": "Santuário do Exílio",
 	"GagongoForest": "Floresta Gagongo"
 }
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const DEFAULT_CHECKPOINT_SCENE := "res://scenes/world.tscn"
 const CHECKPOINT_SCENES: Array[String] = [
 	"res://scenes/world.tscn", "res://scenes/forest.tscn",
@@ -259,6 +260,36 @@ func get_total_defense() -> int:
 func get_total_strength() -> int:
 	return strength + int(get_equipped_relic_data().get("strength", 0))
 
+
+func get_weapon_upgrade_level(weapon_id: String) -> int:
+	return clampi(_safe_int(weapon_upgrade_levels.get(weapon_id, 0)), 0, 3)
+
+func get_weapon_upgrade_cost(weapon_id: String) -> int:
+	return 60 + get_weapon_upgrade_level(weapon_id) * 45
+
+func get_equipped_weapon_damage() -> int:
+	var weapon_id := _get_equipped_id(owned_weapons, weapon_data, equipped_weapon)
+	if weapon_id.is_empty():
+		weapon_id = "rusted_sword"
+	return int(weapon_data[weapon_id].get("damage", 15)) + get_weapon_upgrade_level(weapon_id) * 3
+
+func temper_equipped_weapon() -> bool:
+	if save_blocked:
+		return false
+	var weapon_id := _get_equipped_id(owned_weapons, weapon_data, equipped_weapon)
+	if weapon_id.is_empty():
+		return false
+	var level_now := get_weapon_upgrade_level(weapon_id)
+	var cost := get_weapon_upgrade_cost(weapon_id)
+	if level_now >= 3 or coins < cost:
+		return false
+	coins -= cost
+	weapon_upgrade_levels[weapon_id] = level_now + 1
+	save_game()
+	stats_changed.emit()
+	inventory_changed.emit()
+	return true
+
 func get_equipped_weapon_data() -> Dictionary:
 	for weapon_id in owned_weapons:
 		if weapon_data.has(weapon_id) and str(weapon_data[weapon_id]["name"]) == equipped_weapon:
@@ -401,6 +432,7 @@ func save_game() -> bool:
 		"coins": coins, "max_health": max_health, "current_health": current_health,
 		"max_mp": max_mp, "current_mp": current_mp, "owned_weapons": owned_weapons,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
+		"weapon_upgrade_levels": weapon_upgrade_levels,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
 		"best_gagongo_wave": best_gagongo_wave, "game_completed": game_completed,
@@ -522,6 +554,18 @@ func _validated_quests(raw_quests: Variant) -> Dictionary:
 		result[quest_id] = {"state": state, "progress": progress}
 	return result
 
+func _validated_weapon_upgrades(raw_levels: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if not (raw_levels is Dictionary):
+		return result
+	for weapon_id in weapon_data:
+		if not owned_weapons.has(weapon_id):
+			continue
+		var level_now := clampi(_safe_int(raw_levels.get(weapon_id, 0)), 0, 3)
+		if level_now > 0:
+			result[weapon_id] = level_now
+	return result
+
 func _validated_region_flags(raw_flags: Variant) -> Dictionary:
 	var result: Dictionary = {}
 	if not (raw_flags is Dictionary):
@@ -567,6 +611,7 @@ func load_game() -> bool:
 	max_mp = clampi(_safe_int(data.get("max_mp", 40), 40), 0, 999999)
 	current_mp = clampi(_safe_int(data.get("current_mp", max_mp), max_mp), 0, max_mp + 18)
 	owned_weapons.assign(_validated_ids(data.get("owned_weapons", ["rusted_sword"]), weapon_data, "rusted_sword"))
+	weapon_upgrade_levels = _validated_weapon_upgrades(data.get("weapon_upgrade_levels", {}))
 	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
 	owned_armor.assign(_validated_ids(data.get("owned_armor", ["traveler_tunic"]), armor_data, "traveler_tunic"))
 	equipped_relic = str(data.get("equipped_relic", "Broche simples"))
