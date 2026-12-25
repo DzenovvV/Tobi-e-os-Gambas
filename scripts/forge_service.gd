@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func _create_labels() -> void:
 	interaction_hint = Label.new()
-	interaction_hint.text = "E  •  REFORÇAR"
+	interaction_hint.text = "E  •  FORJA"
 	interaction_hint.position = Vector2(-58.0, -84.0)
 	interaction_hint.size = Vector2(116.0, 20.0)
 	interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
