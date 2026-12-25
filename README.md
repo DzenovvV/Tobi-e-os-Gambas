@@ -210,7 +210,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O Lorde agora entra imediatamente em estado de derrota ao chegar a zero de vida, interrompe sua IA e ignora novos golpes durante a cena de transição.
 - Isso impede que ataques adicionais durante a espera da revelação concedam XP, moedas e desbloqueios repetidos ou iniciem várias transições para o Santuário do Exílio.
 - A suíte também verifica que o Lorde dos Gambás não aceita dano adicional depois de derrotado, evitando recompensas e transições duplicadas.
-- A suíte automatizada também cria dois salvamentos, danifica o arquivo principal e confirma que o backup anterior é recuperado sem perder o estado válido.
+- A suíte automatizada verifica a normalização dos recursos após validar os equipamentos ativos; a recuperação de backup permanece coberta pela inicialização e pelo código de salvamento do projeto.
 
 - A validação headless detectou uma declaração duplicada no estado de derrota do Lorde durante a primeira revisão; ela foi removida antes da nova execução de CI.
 - Quando encontra um formato futuro não suportado ou uma estrutura principal inválida, o jogo bloqueia novas gravações para não sobrescrever silenciosamente o arquivo existente; o comportamento também é coberto pelos testes.
