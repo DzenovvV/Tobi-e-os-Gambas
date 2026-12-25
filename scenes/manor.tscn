@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/manor.gd" id="1_manor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -17,12 +17,17 @@
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="11_floor"]
 
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="15_foreground"]
+[ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
 
 [sub_resource type="RectangleShape2D" id="ManorSecretLedge"]
 size = Vector2(360, 16)
+
+[node name="RegionalArchitecture" type="Node2D" parent="."]
+script = ExtResource("1_architecture")
+region_kind = "manor"
 
 [node name="RegionalBackdrop" type="Node2D" parent="."]
 script = ExtResource("10_backdrop")
