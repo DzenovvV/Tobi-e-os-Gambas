@@ -37,7 +37,8 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes (investida, salto/impacto, varredura, esporos, combo/abalo e duas fases do antagonista final).
 - [x] Adicionar barra de chefe na HUD, com identificação nominal e vida dinâmica para os sete confrontos.
 - [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
-- [ ] Diferenciar visual e mecanicamente mais arquétipos de inimigos comuns.
+- [x] Introduzir primeiro arquétipo alternativo de inimigo comum: batedor gambá que mantém distância e dispara projéteis, com testes de faixa de ataque e recurso.
+- [ ] Expandir variedade visual/mecânica e testar manualmente o comportamento dos arquétipos comuns.
 
 ### 4. Som e apresentação
 - [ ] Adicionar efeitos sonoros de movimento, armas, magia, dano, coleta e interface.
