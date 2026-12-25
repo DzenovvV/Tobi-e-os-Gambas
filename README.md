@@ -99,3 +99,12 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Inimigos comuns só entram em perseguição quando Tobi está em uma faixa vertical próxima, evitando perseguições horizontais sem sentido entre plataformas; a preparação do golpe recebeu um indicador visual pulsante.
 - Vida máxima efetiva considera bônus de armadura, MP máximo considera relíquias, cura e evolução respeitam esses limites, e a HUD exibe a vida máxima efetiva.
 - Estas alterações foram publicadas por revisão de código. Ainda não foram executadas no Godot nesta sessão; validação de runtime e ajuste de valores continuam pendentes.
+
+## Reconstrução visual — primeira passagem da Vila dos Animais
+- O panorama da vila foi reconstruído como uma única composição horizontal de 1800×360, eliminando a repetição visível do mesmo painel a cada 640 pixels.
+- O cenário ganhou silhuetas de montanhas em profundidade, casas com fachadas e telhados distintos, janelas iluminadas, lanternas, cercas, vegetação em planos e pavimento de pedra.
+- A ambientação recebe pequenos vaga-lumes e brilho discreto na linha do chão, sem depender de efeitos pesados.
+- Tobi recebeu um novo sprite SVG de maior resolução interna, com orelhas, marcas faciais, pelagem, capa vinho, cinto, botas e espada redesenhados. Escala e colisão foram reajustadas para alinhar os pés ao chão.
+- A HUD foi reorganizada em um painel com moldura, barras de vida/experiência/magia e texto de controles mais legível.
+- Arquivos alterados nesta etapa: `assets/village_background.svg`, `scripts/world.gd`, `assets/tobi.svg`, `scenes/player.tscn`, `scenes/hud.tscn` e `scripts/hud.gd`.
+- Esta é a primeira passagem de reconstrução e precisa ser aberta no Godot para validar alinhamento, legibilidade e renderização em execução. Ainda não é a reformulação completa, nem uma afirmação de equivalência visual com SOTN.
