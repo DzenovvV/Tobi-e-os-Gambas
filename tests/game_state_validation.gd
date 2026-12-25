@@ -64,6 +64,35 @@ func _initialize() -> void:
 			failures.append("campaign scene missing HUD: " + scene_path)
 		campaign_root.free()
 
+	var backdrop_script_file := FileAccess.open("res://scripts/region_backdrop.gd", FileAccess.READ)
+	if backdrop_script_file == null:
+		failures.append("regional backdrop renderer resource")
+	else:
+		var backdrop_source := backdrop_script_file.get_as_text()
+		for backdrop_feature in ["func _draw_far_silhouette", "func _draw_mid_silhouette", "func _draw_ground_fog", '"forest"', '"mountains"', '"manor"', '"swamp"', '"fortress"', '"sanctum"']:
+			if not backdrop_source.contains(backdrop_feature):
+				failures.append("regional backdrop feature: " + backdrop_feature)
+		backdrop_script_file.close()
+	var backdrop_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for backdrop_scene_path in backdrop_expectations:
+		var backdrop_scene := load(backdrop_scene_path) as PackedScene
+		if backdrop_scene == null:
+			failures.append("backdrop scene load: " + backdrop_scene_path)
+			continue
+		var backdrop_root := backdrop_scene.instantiate()
+		var backdrop_node := backdrop_root.get_node_or_null("RegionalBackdrop")
+		if backdrop_node == null or backdrop_node.region_kind != backdrop_expectations[backdrop_scene_path]:
+			failures.append("backdrop theme assignment: " + backdrop_scene_path)
+		backdrop_root.free()
+
 	var region_scripts: Array[String] = [
 		"res://scripts/world.gd",
 		"res://scripts/forest.gd",
