@@ -124,6 +124,35 @@ func _initialize() -> void:
 			failures.append("floor art theme assignment: " + floor_scene_path)
 		floor_root.free()
 
+	var foreground_file := FileAccess.open("res://scripts/region_foreground.gd", FileAccess.READ)
+	if foreground_file == null:
+		failures.append("regional foreground renderer resource")
+	else:
+		var foreground_source := foreground_file.get_as_text()
+		for foreground_feature in ["func _draw()", "func _draw_fern(", "func _draw_rock_cluster(", "func _draw_reeds(", "func _draw_arcane_crystal(", "texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST"]:
+			if not foreground_source.contains(foreground_feature):
+				failures.append("regional foreground feature: " + foreground_feature)
+		foreground_file.close()
+	var foreground_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for foreground_scene_path in foreground_expectations:
+		var foreground_scene := load(foreground_scene_path) as PackedScene
+		if foreground_scene == null:
+			failures.append("foreground scene load: " + foreground_scene_path)
+			continue
+		var foreground_root := foreground_scene.instantiate()
+		var foreground_node := foreground_root.get_node_or_null("RegionalForeground")
+		if foreground_node == null or foreground_node.region_kind != foreground_expectations[foreground_scene_path]:
+			failures.append("foreground theme assignment: " + foreground_scene_path)
+		foreground_root.free()
+
 	var landmark_file := FileAccess.open("res://scripts/region_landmarks.gd", FileAccess.READ)
 	if landmark_file == null:
 		failures.append("regional landmark renderer resource")
