@@ -763,6 +763,12 @@ func _initialize() -> void:
 		failures.append("village secret reward")
 	if state.discover_secret("village_root_cache", 45, 55) or state.coins != 45:
 		failures.append("village secret cannot be farmed")
+	if not state.discover_secret("mountain_sky_cache", 95, 110):
+		failures.append("mountain sky cache first discovery")
+	if state.coins != 140 or state.experience != 165 or not state.has_discovered_secret("mountain_sky_cache"):
+		failures.append("mountain sky cache reward and persistence")
+	if state.discover_secret("mountain_sky_cache", 95, 110) or state.coins != 140:
+		failures.append("mountain sky cache cannot be farmed")
 	var blocked_secret_state = GameStateScript.new()
 	blocked_secret_state.save_blocked = true
 	blocked_secret_state.coins = 12
@@ -832,6 +838,13 @@ func _initialize() -> void:
 			failures.append("village root cache placement")
 		village_root.free()
 	var secret_cache_file := FileAccess.open("res://scripts/secret_cache.gd", FileAccess.READ)
+	var cache_script_source := ""
+	if secret_cache_file != null:
+		cache_script_source = secret_cache_file.get_as_text()
+		if not cache_script_source.contains("@export var required_ability") or not cache_script_source.contains("GameState.discover_secret(secret_id, coin_reward, experience_reward)"):
+			failures.append("secret cache configurable persistent reward")
+		secret_cache_file.close()
+	secret_cache_file = FileAccess.open("res://scripts/secret_cache.gd", FileAccess.READ)
 	if secret_cache_file == null:
 		failures.append("village secret cache script")
 	else:
