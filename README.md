@@ -61,6 +61,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Tobi recebeu uma nova arte original em SVG com resolução interna maior, manchas e pelagem mais definidas, capa vinho em camadas, cinto, botas e espada; a escala na cena foi ajustada para preservar a proporção de jogo.
 - Gambás comuns agora usam estados de patrulha, perseguição, preparação de ataque, golpe e recuperação. O ataque é anunciado antes de acertar, permitindo leitura e esquiva; os inimigos também recebem reação de dano e recuo.
 - HUD recebeu barras de vida e experiência com molduras e cores temáticas, além de sombras nos textos.
+- HUD agora exibe valores numéricos de vida, experiência e magia diretamente sobre as barras, facilitando a leitura dos recursos durante o combate e a exploração.
 - As mudanças foram publicadas, mas não foram executadas no Godot nesta sessão. É necessário validar scripts, escalas, colisões e sensação de combate no runtime antes de aprovar esta etapa.
 
 ## Reconstrução visual — Vila dos Animais
