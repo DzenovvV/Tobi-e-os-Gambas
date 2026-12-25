@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="9_backdrop"]
 [ext_resource type="Script" path="res://scripts/region_landmarks.gd" id="11_landmarks"]
 [ext_resource type="Script" path="res://scripts/region_ambience.gd" id="12_ambience"]
+[ext_resource type="Script" path="res://scripts/region_lighting.gd" id="13_lighting"]
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="10_floor"]
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
@@ -30,6 +31,10 @@ region_kind = "mountains"
 [node name="RegionalAmbience" type="Node2D" parent="."]
 script = ExtResource("12_ambience")
 region_kind = "mountains"
+[node name="RegionalLighting" type="Node2D" parent="."]
+script = ExtResource("13_lighting")
+region_kind = "mountains"
+
 
 
 [node name="RockyMountains" type="Node2D"]
