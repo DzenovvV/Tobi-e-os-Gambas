@@ -188,3 +188,4 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Testes automatizados de integridade
 - Adicionado um teste executável do GameState para leitura segura de valores, lista permitida de habilidades, normalização de missões, validação de regiões e filtragem de equipamentos.
 - O GitHub Actions agora executa esse teste entre a importação dos recursos e a inicialização headless da cena principal.
+- Os testes também conferem se todos os selos de chefes continuam reconhecidos e se a Floresta Sombria contém os três inimigos exigidos pela missão de Laika.
