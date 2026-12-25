@@ -353,11 +353,14 @@ static func get_attack_hitbox(weapon_reach: float, combo: int, weapon_kind: Stri
 		"height": hit_height + float(stage) * 2.0
 	}
 
+static func is_attack_active(progress: float) -> bool:
+	return progress >= ATTACK_ACTIVE_START and progress <= ATTACK_ACTIVE_END
+
 func _perform_attack() -> void:
 	# Damage is applied only during the readable middle of the swing,
 	# not during anticipation or recovery.
 	var attack_progress := 1.0 - clampf(attack_left / ATTACK_TIME, 0.0, 1.0)
-	if attack_progress < ATTACK_ACTIVE_START or attack_progress > ATTACK_ACTIVE_END:
+	if not is_attack_active(attack_progress):
 		return
 	var space := get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
