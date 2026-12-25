@@ -69,6 +69,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Refinar a fachada intermediária da Mansão com contrafortes salientes, capitéis, bases e cornijas segmentadas; manter a composição decorativa sem colisões e cobrir os novos elementos por regressão.
 - [x] Unificar os vãos da fachada com alvenaria de fundo e juntas discretas de pedra, evitando a leitura de painéis soltos; adicionar cobertura de regressão do renderer.
 - [x] Animar a chama do lustre e das arandelas da Mansão com oscilação individual e halos âmbar localizados, preservando a leitura do combate; adicionar regressão dos pontos de luz e do flicker.
+- [x] Acrescentar pistas narrativas ambientais à biblioteca: retratos familiares parcialmente apagados, um retrato coberto com silhueta de orelhas longas, tomos caídos e espelho rachado; cobrir recursos e posições por regressão, sem adicionar colisões.
 - [ ] Expandir o conjunto modular para encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
