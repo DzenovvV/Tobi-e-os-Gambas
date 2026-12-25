@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/manor.gd" id="1_manor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" path="res://scripts/platform_surface_art.gd" id="16_platform_surface"]
 [ext_resource type="Script" path="res://scripts/architectural_stair_art.gd" id="17_stair_art"]
 [ext_resource type="Script" path="res://scripts/architectural_arch_art.gd" id="18_arch_art"]
+[ext_resource type="Script" path="res://scripts/architectural_depth_art.gd" id="19_depth_art"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
@@ -51,6 +52,11 @@ script = ExtResource("15_foreground")
 region_kind = "manor"
 
 
+
+[node name="ArchitecturalDepth" type="Node2D" parent="."]
+script = ExtResource("19_depth_art")
+region_kind = "manor"
+bay_count = 4
 
 [node name="ArchitecturalStair" type="Node2D" parent="."]
 position = Vector2(470, 224)
