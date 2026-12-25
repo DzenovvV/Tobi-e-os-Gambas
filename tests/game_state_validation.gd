@@ -14,6 +14,10 @@ func _initialize() -> void:
 		failures.append("false string parsing")
 	if not state._safe_bool("true", false):
 		failures.append("true string parsing")
+	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2):
+		failures.append("backward-compatible save versions")
+	if state._is_supported_save_version(999):
+		failures.append("future save version rejection")
 
 	var flags := state._validated_flags({"dash": true, "unknown_ability": true}, GameStateScript.ABILITY_IDS)
 	if not flags.has("dash") or flags.has("unknown_ability"):
