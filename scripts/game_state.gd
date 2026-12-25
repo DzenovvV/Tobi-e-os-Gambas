@@ -21,6 +21,16 @@ var strength := 10
 var defense := 0
 var equipped_weapon := "Espada enferrujada"
 var inventory: Array[String] = ["Espada enferrujada"]
+var owned_weapons: Array[String] = ["rusted_sword"]
+var current_mp := 40
+var max_mp := 40
+var weapon_data := {
+	"rusted_sword": {"name": "Espada enferrujada", "damage": 15, "reach": 30.0, "speed": 0.19, "kind": "sword"},
+	"village_blade": {"name": "Lâmina da Vila", "damage": 22, "reach": 34.0, "speed": 0.18, "kind": "sword"},
+	"forest_whip": {"name": "Chicote de Raízes", "damage": 18, "reach": 54.0, "speed": 0.24, "kind": "whip"},
+	"mountain_axe": {"name": "Machado Rochoso", "damage": 34, "reach": 38.0, "speed": 0.31, "kind": "axe"},
+	"shadow_daggers": {"name": "Adagas Sombrias", "damage": 13, "reach": 27.0, "speed": 0.11, "kind": "dagger"}
+}
 var abilities: Dictionary = {}
 
 const REGION_NAMES := {
@@ -110,6 +120,41 @@ func unlock_ability(ability_id: String) -> void:
 func has_ability(ability_id: String) -> bool:
 	return abilities.get(ability_id, false)
 
+func get_equipped_weapon_data() -> Dictionary:
+	for weapon_id in owned_weapons:
+		if str(weapon_data[weapon_id]["name"]) == equipped_weapon:
+			return weapon_data[weapon_id]
+	return weapon_data["rusted_sword"]
+
+func add_weapon(weapon_id: String) -> void:
+	if not weapon_data.has(weapon_id):
+		return
+	if not owned_weapons.has(weapon_id):
+		owned_weapons.append(weapon_id)
+		add_item(str(weapon_data[weapon_id]["name"]))
+		inventory_changed.emit()
+		save_game()
+
+func equip_weapon(weapon_id: String) -> bool:
+	if not owned_weapons.has(weapon_id) or not weapon_data.has(weapon_id):
+		return false
+	equipped_weapon = str(weapon_data[weapon_id]["name"])
+	inventory_changed.emit()
+	stats_changed.emit()
+	save_game()
+	return true
+
+func spend_mp(amount: int) -> bool:
+	if amount < 0 or current_mp < amount:
+		return false
+	current_mp -= amount
+	stats_changed.emit()
+	return true
+
+func restore_mp(amount: int) -> void:
+	current_mp = mini(max_mp, current_mp + maxi(0, amount))
+	stats_changed.emit()
+
 func add_item(item_name: String) -> void:
 	if item_name != "" and not inventory.has(item_name):
 		inventory.append(item_name)
@@ -191,7 +236,7 @@ func get_quest_status_text(quest_id: String) -> String:
 func save_game() -> void:
 	var data := {
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
-		"coins": coins, "max_health": max_health, "current_health": current_health,
+		"coins": coins, "max_health": max_health, "current_health": current_health,\n\t\t"max_mp": max_mp, "current_mp": current_mp, "owned_weapons": owned_weapons,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
@@ -211,7 +256,7 @@ func load_game() -> bool:
 	experience_to_next = int(data.get("experience_to_next", 100))
 	coins = int(data.get("coins", 0))
 	max_health = int(data.get("max_health", 100))
-	current_health = int(data.get("current_health", max_health))
+	current_health = int(data.get("current_health", max_health))\n\tmax_mp = int(data.get("max_mp", 40))\n\tcurrent_mp = int(data.get("current_mp", max_mp))\n\towned_weapons.assign(data.get("owned_weapons", ["rusted_sword"]))
 	strength = int(data.get("strength", 10))
 	defense = int(data.get("defense", 0))
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
