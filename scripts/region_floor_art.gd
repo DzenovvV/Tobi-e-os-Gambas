@@ -66,6 +66,39 @@ func _draw_tile_face(x: float, index: int, p: Dictionary) -> void:
 		region_index = 0
 	var source := Rect2(float(region_index) * TILE_WIDTH, 0.0, TILE_WIDTH, 24.0)
 	draw_texture_rect_region(WALL_ATLAS, Rect2(x, 0.0, TILE_WIDTH, 24.0), source, Color.WHITE, false, true)
+	_draw_face_detail(x, index, p)
+
+func _draw_face_detail(x: float, index: int, p: Dictionary) -> void:
+	# Deterministic variation breaks repetition without introducing visual shimmer.
+	match region_kind:
+		"village":
+			if index % 3 == 1:
+				draw_rect(Rect2(x + 15.0, 7.0, 2.0, 12.0), p.seam)
+				draw_rect(Rect2(x + 5.0, 21.0, 8.0, 1.0), p.highlight)
+		"forest":
+			if index % 2 == 0:
+				draw_line(Vector2(x + 5.0, 8.0), Vector2(x + 8.0, 19.0), p.seam, 2.0)
+				draw_line(Vector2(x + 8.0, 19.0), Vector2(x + 15.0, 22.0), p.seam, 2.0)
+		"mountains":
+			if index % 3 == 0:
+				draw_line(Vector2(x + 20.0, 6.0), Vector2(x + 16.0, 12.0), p.seam, 1.0)
+				draw_line(Vector2(x + 16.0, 12.0), Vector2(x + 21.0, 18.0), p.highlight, 1.0)
+		"manor":
+			if index % 2 == 1:
+				draw_line(Vector2(x + 10.0, 5.0), Vector2(x + 6.0, 12.0), p.seam, 1.0)
+				draw_line(Vector2(x + 6.0, 12.0), Vector2(x + 11.0, 18.0), p.seam, 1.0)
+		"swamp":
+			if index % 3 == 2:
+				draw_rect(Rect2(x + 18.0, 12.0, 5.0, 2.0), p.accent)
+				draw_rect(Rect2(x + 21.0, 14.0, 2.0, 3.0), p.seam)
+		"fortress":
+			if index % 2 == 0:
+				draw_rect(Rect2(x + 14.0, 9.0, 2.0, 7.0), p.seam)
+				draw_rect(Rect2(x + 13.0, 15.0, 5.0, 2.0), p.accent)
+		"sanctum":
+			if index % 3 == 1:
+				draw_rect(Rect2(x + 6.0, 9.0, 2.0, 8.0), p.seam)
+				draw_rect(Rect2(x + 5.0, 12.0, 5.0, 2.0), p.highlight)
 
 func _palette() -> Dictionary:
 	match region_kind:
