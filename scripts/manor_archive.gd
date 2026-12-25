@@ -31,7 +31,7 @@ func _draw() -> void:
 			for book in range(9):
 				var bx := shelf_x + 7 + book * 17
 				var by := 132 + row * 76 - (book % 3) * 5
-				var book_color := [Color("#74434a"), Color("#465e68"), Color("#9a7952"), Color("#51445f")][(book + row) % 4]
+				var book_color: Color = [Color("#74434a"), Color("#465e68"), Color("#9a7952"), Color("#51445f")][(book + row) % 4]
 				draw_rect(Rect2(bx, by - 38, 12, 38), book_color)
 				draw_rect(Rect2(bx + 2, by - 34, 2, 30), Color("#d3b982", 0.65))
 	# A cold beam marks the record left by the exiled rabbit.
