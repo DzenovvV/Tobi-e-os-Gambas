@@ -101,7 +101,8 @@ func _register_pause_action() -> void:
 		InputMap.action_add_event("pause_menu", event)
 	var gamepad_pause := InputEventJoypadButton.new()
 	gamepad_pause.button_index = JOY_BUTTON_START
-	InputMap.action_add_event("pause_menu", gamepad_pause)
+	if not InputMap.action_has_event("pause_menu", gamepad_pause):
+		InputMap.action_add_event("pause_menu", gamepad_pause)
 
 func _register_map_action() -> void:
 	if not InputMap.has_action("world_map"):
