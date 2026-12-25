@@ -19,6 +19,8 @@ var attack_cooldown := 1.4
 var facing := -1
 var defeated_once := false
 var attack_has_hit := false
+var charge_start_x := 0.0
+var charge_lane_length := 115.0
 var visual_time := 0.0
 @onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
 
@@ -52,6 +54,8 @@ func _physics_process(delta: float) -> void:
 				state = "windup"
 				state_time = 0.55
 				attack_has_hit = false
+				charge_start_x = global_position.x
+				charge_lane_length = clampf(absf(distance) + 42.0, 78.0, 190.0)
 				velocity.x = 0.0
 		"windup":
 			velocity.x = move_toward(velocity.x, 0.0, 300.0 * delta)
@@ -60,7 +64,8 @@ func _physics_process(delta: float) -> void:
 				state_time = 0.65
 		"charge":
 			velocity.x = facing * CHARGE_SPEED
-			if state_time <= 0.0:
+			var charge_travelled := absf(global_position.x - charge_start_x)
+			if state_time <= 0.0 or charge_travelled >= charge_lane_length:
 				state = "recover"
 				state_time = 0.8
 				attack_cooldown = 1.6
@@ -139,7 +144,8 @@ func _draw() -> void:
 		var pulse := 0.72 + sin(Time.get_ticks_msec() * 0.018) * 0.18
 		draw_arc(Vector2(facing * 14.0, -25.0), 26.0, -0.78, 0.78, 16, Color(0.95, 0.72, 0.34, pulse), 2.5, true)
 		draw_circle(Vector2(facing * 15.0, -24.0), 11.0, Color(0.95, 0.66, 0.30, pulse * 0.24))
-		draw_line(Vector2(facing * 10.0, -22.0), Vector2(facing * 52.0, -22.0), Color(1.0, 0.70, 0.34, pulse), 2.0)
+		draw_line(Vector2(facing * 10.0, -22.0), Vector2(facing * (10.0 + charge_lane_length), -22.0), Color(1.0, 0.70, 0.34, pulse), 2.0)
+		draw_line(Vector2(facing * (10.0 + charge_lane_length), -29.0), Vector2(facing * (10.0 + charge_lane_length), -15.0), Color(1.0, 0.82, 0.48, pulse), 2.0)
 	elif state == "charge":
 		draw_line(Vector2(-facing * 18.0, -18.0), Vector2(facing * 48.0, -18.0), Color(0.95, 0.55, 0.32, 0.78), 3.0)
 		draw_line(Vector2(-facing * 14.0, -25.0), Vector2(facing * 36.0, -25.0), Color(0.95, 0.82, 0.56, 0.48), 1.5)
