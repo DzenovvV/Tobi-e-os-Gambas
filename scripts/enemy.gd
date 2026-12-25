@@ -123,6 +123,9 @@ func _physics_process(delta: float) -> void:
 	_update_visual(delta)
 	queue_redraw()
 
+static func get_hit_stop_duration(enemy_archetype: int) -> float:
+	return 0.055 if enemy_archetype == Archetype.GUARD else 0.04
+
 static func _is_attack_range(distance: float, enemy_archetype: int = Archetype.BRUISER) -> bool:
 	if enemy_archetype == Archetype.SCOUT:
 		return distance >= SCOUT_MIN_RANGE and distance <= SCOUT_RANGE
@@ -217,7 +220,7 @@ func take_damage(amount: int) -> void:
 	health -= applied_damage
 	DAMAGE_NUMBER.spawn(self, applied_damage)
 	hurt_flash = 0.14
-	hit_stop_left = 0.055 if archetype == Archetype.GUARD else 0.04
+	hit_stop_left = get_hit_stop_duration(archetype)
 	state = State.HURT
 	state_timer = 0.16
 	knockback = Vector2(-direction * 92.0, -35.0)
