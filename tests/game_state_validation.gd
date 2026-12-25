@@ -218,6 +218,22 @@ func _initialize() -> void:
 				failures.append("Gagongo arena feature: " + arena_feature)
 		gagongo_source_file.close()
 
+	var boss_hud_file := FileAccess.open("res://scripts/hud.gd", FileAccess.READ)
+	if boss_hud_file == null:
+		failures.append("boss HUD script")
+	else:
+		var boss_hud_source := boss_hud_file.get_as_text()
+		for boss_hud_feature in [
+			"func _build_boss_panel()",
+			"func _update_boss_panel()",
+			"get_nodes_in_group(\"boss\")",
+			"boss_health_bar.value",
+			"COELHO EXILADO"
+		]:
+			if not boss_hud_source.contains(boss_hud_feature):
+				failures.append("boss HUD feature: " + boss_hud_feature)
+		boss_hud_file.close()
+
 	var hud_source_file := FileAccess.open("res://scripts/hud.gd", FileAccess.READ)
 	if hud_source_file == null:
 		failures.append("HUD pause menu script")
