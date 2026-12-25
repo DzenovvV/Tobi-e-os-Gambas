@@ -189,3 +189,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Adicionado um teste executável do GameState para leitura segura de valores, lista permitida de habilidades, normalização de missões, validação de regiões e filtragem de equipamentos.
 - O GitHub Actions agora executa esse teste entre a importação dos recursos e a inicialização headless da cena principal.
 - Os testes também conferem se todos os selos de chefes continuam reconhecidos e se a Floresta Sombria contém os três inimigos exigidos pela missão de Laika.
+
+## Versionamento do salvamento
+- Os novos arquivos de progresso recebem uma versão explícita de formato.
+- Saves antigos sem esse campo continuam sendo lidos como versão 1; saves com versão futura desconhecida são recusados sem sobrescrever automaticamente os dados.
+- O teste automatizado cobre a compatibilidade com versões anteriores e a recusa de versões não suportadas.
