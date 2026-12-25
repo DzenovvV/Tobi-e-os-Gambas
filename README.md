@@ -184,3 +184,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Guardas adicionais de estado
 - A rotina de cura ignora valores nulos ou negativos, evitando que uma chamada de cura malformada reduza a vida.
 - O registro de chefes derrotados agora aceita somente IDs oficiais do catálogo, mantendo o mapa e o progresso de patentes consistentes.
+
+## Testes automatizados de integridade
+- Adicionado um teste executável do GameState para leitura segura de valores, lista permitida de habilidades, normalização de missões, validação de regiões e filtragem de equipamentos.
+- O GitHub Actions agora executa esse teste entre a importação dos recursos e a inicialização headless da cena principal.
