@@ -36,6 +36,7 @@ func _draw() -> void:
 	_draw_backdrop()
 	_draw_architecture()
 	_draw_windows()
+	_draw_atmospheric_light()
 	_draw_bookshelves(430, 26, 210, 268, 0)
 	_draw_bookshelves(1120, 18, 250, 276, 1)
 	_draw_gallery()
@@ -105,6 +106,36 @@ func _draw_gothic_window(x: int, y: int, w: int, h: int, glass: Color) -> void:
 	draw_line(Vector2(x + w / 2, y + 8), Vector2(x + w - 13, y + 63), Color("#7d8a9a"), 2)
 	draw_rect(Rect2(x - 16, y + h, w + 32, 9), GOLD)
 	draw_rect(Rect2(x - 12, y + h + 9, w + 24, 5), WOOD_DARK)
+
+func _draw_atmospheric_light() -> void:
+	# Moonlight enters through the stained glass and breaks into broad,
+	# deliberately pixel-edged shafts across the abandoned gallery.
+	var moon_strength := 0.82 + 0.18 * sin(ambience_time * 0.42)
+	var moon := Color(0.52, 0.68, 0.88, 0.055 * moon_strength)
+	var moon_core := Color(0.68, 0.78, 0.94, 0.035 * moon_strength)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(126, 222), Vector2(164, 222), Vector2(260, 300), Vector2(88, 300)
+	]), moon)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(882, 214), Vector2(928, 214), Vector2(1040, 300), Vector2(790, 300)
+	]), moon_core)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(1520, 222), Vector2(1570, 222), Vector2(1710, 300), Vector2(1450, 300)
+	]), moon)
+
+	# The old chandelier and wall flames cast restrained amber pools.
+	var flame := 0.72 + 0.28 * sin(ambience_time * 5.4)
+	var warm := Color(1.0, 0.63, 0.29, 0.035 * flame)
+	for x in range(270, W, 360):
+		draw_rect(Rect2(x - 26, 74, 52, 3), warm)
+		draw_rect(Rect2(x - 18, 77, 36, 2), Color(1.0, 0.72, 0.39, 0.045 * flame))
+	draw_rect(Rect2(760, 68, 120, 3), Color(1.0, 0.66, 0.32, 0.035 * flame))
+	draw_rect(Rect2(790, 71, 60, 2), Color(1.0, 0.76, 0.46, 0.05 * flame))
+
+	# Thin floor reflections make the light readable without washing out combat.
+	draw_rect(Rect2(110, 296, 150, 2), Color(0.56, 0.68, 0.82, 0.16 * moon_strength))
+	draw_rect(Rect2(800, 296, 210, 2), Color(0.56, 0.68, 0.82, 0.11 * moon_strength))
+	draw_rect(Rect2(1460, 296, 190, 2), Color(0.56, 0.68, 0.82, 0.14 * moon_strength))
 
 func _draw_bookshelves(x: int, y: int, w: int, h: int, variant: int) -> void:
 	draw_rect(Rect2(x - 11, y - 9, w + 22, h + 18), SHADOW)
