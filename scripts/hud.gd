@@ -122,7 +122,7 @@ func refresh() -> void:
 	level_label.text = "NÍVEL %02d" % GameState.level
 	coins_label.text = "◆ %d" % GameState.coins
 	weapon_label.text = "ARMA  %s   •   ARMADURA  %s   •   RELÍQUIA  %s" % [GameState.equipped_weapon, GameState.equipped_armor, GameState.equipped_relic]
-	health_bar.max_value = GameState.max_health
+	health_bar.max_value = GameState.get_effective_max_health()
 	health_bar.value = GameState.current_health
 	xp_bar.max_value = GameState.experience_to_next
 	xp_bar.value = GameState.experience
