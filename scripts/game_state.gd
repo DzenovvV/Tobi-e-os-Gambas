@@ -335,7 +335,7 @@ func save_game() -> void:
 		"equipped_relic": equipped_relic, "owned_relics": owned_relics,
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
 		"coins": coins, "max_health": max_health, "current_health": current_health,
-	\t"max_mp": max_mp, "current_mp": current_mp, "owned_weapons": owned_weapons,
+		"max_mp": max_mp, "current_mp": current_mp, "owned_weapons": owned_weapons,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
