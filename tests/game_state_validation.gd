@@ -1121,7 +1121,7 @@ func _initialize() -> void:
 		failures.append("manor environmental storytelling source")
 	else:
 		var manor_story_source := manor_story_source_file.get_as_text()
-		for story_feature in ["func _draw_abandoned_portraits()", "func _draw_scattered_tomes()", "func _draw_cracked_mirror()", "Vector2(560.0, 62.0)", "Vector2(1360.0, 70.0)", "Vector2(1018, 58)", "Vector2(1260.0, 286.0)"]:
+		for story_feature in ["func _draw_abandoned_portraits()", "func _draw_scattered_tomes()", "func _draw_cracked_mirror()", "Vector2(560.0, 62.0)", "Vector2(1360.0, 70.0)", "Rect2(1080, 58, 34, 104)", "Vector2(1260.0, 286.0)", "_draw_abandoned_portraits()", "_draw_scattered_tomes()", "_draw_cracked_mirror()"]:
 			if not manor_story_source.contains(story_feature):
 				failures.append("manor environmental storytelling feature: " + story_feature)
 		if manor_story_source.contains("draw_ellipse("):
