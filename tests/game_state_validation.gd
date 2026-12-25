@@ -98,6 +98,22 @@ func _initialize() -> void:
 			failures.append("missing checkpoint integration: " + script_path)
 		checkpoint_file.close()
 
+	var player_input_file := FileAccess.open("res://scripts/player.gd", FileAccess.READ)
+	if player_input_file == null:
+		failures.append("player input script")
+	else:
+		var player_input_source := player_input_file.get_as_text()
+		for binding in [
+			"func _register_gamepad_actions()",
+			"JOY_AXIS_LEFT_X",
+			"JOY_BUTTON_A",
+			"JOY_BUTTON_X",
+			"JOY_BUTTON_RIGHT_SHOULDER"
+		]:
+			if not player_input_source.contains(binding):
+				failures.append("controller binding: " + binding)
+		player_input_file.close()
+
 	var gagongo_source_file := FileAccess.open("res://scripts/gagongo_arena.gd", FileAccess.READ)
 	if gagongo_source_file == null:
 		failures.append("Gagongo survival arena script")
