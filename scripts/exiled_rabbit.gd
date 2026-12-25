@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.55
 		"shadow_dash":
 			velocity.x = facing * (300.0 if phase == 1 else 390.0)
-			if absf(dx) < 92.0 and cooldown <= 0.0:
+			if absf(dx) < 92.0 and absf(player.global_position.y - global_position.y) <= 44.0 and cooldown <= 0.0:
 				_damage_player(25 if phase == 1 else 34)
 				cooldown = 0.85
 			if timer <= 0.0:
