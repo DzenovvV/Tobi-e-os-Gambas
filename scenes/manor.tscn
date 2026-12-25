@@ -149,7 +149,7 @@ pickup_type = "coin"
 amount = 110
 
 [node name="ManorMirrorCache" type="Area2D" parent="."]
-position = Vector2(850, 190)
+position = Vector2(1045, 190)
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("20_secret_cache")
