@@ -220,6 +220,10 @@ func equip_relic(relic_id: String) -> bool:
 	save_game()
 	return true
 
+func _normalize_loaded_resources() -> void:
+	current_health = mini(current_health, get_effective_max_health())
+	current_mp = mini(current_mp, get_effective_max_mp())
+
 func get_effective_max_health() -> int:
 	return max_health + int(get_equipped_armor_data().get("health", 0))
 
@@ -538,8 +542,7 @@ func load_game() -> bool:
 		equipped_armor = str(armor_data["traveler_tunic"]["name"])
 	if not _has_equipped_name(owned_relics, relic_data, equipped_relic):
 		equipped_relic = str(relic_data["plain_brooch"]["name"])
-	current_health = mini(current_health, get_effective_max_health())
-	current_mp = mini(current_mp, get_effective_max_mp())
+	_normalize_loaded_resources()
 	strength = clampi(_safe_int(data.get("strength", 10), 10), 0, 999999)
 	defense = clampi(_safe_int(data.get("defense", 0)), 0, 999999)
 	inventory.assign(_validated_string_list(data.get("inventory", ["Espada enferrujada"])))
