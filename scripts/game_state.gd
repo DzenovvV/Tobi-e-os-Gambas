@@ -115,7 +115,7 @@ func has_discovered_secret(secret_id: String) -> bool:
 	return discovered_secrets.get(secret_id, false)
 
 func discover_secret(secret_id: String, coin_reward: int, experience_reward: int) -> bool:
-	if save_blocked or secret_id != "village_root_cache" or has_discovered_secret(secret_id):
+	if save_blocked or not ["village_root_cache", "mountain_sky_cache"].has(secret_id) or has_discovered_secret(secret_id):
 		return false
 
 	# Keep the reward and its one-time flag atomic: never grant loot that cannot be saved.
@@ -150,7 +150,7 @@ func _validated_secrets(raw_secrets: Variant) -> Dictionary:
 	var result: Dictionary = {}
 	if not (raw_secrets is Dictionary):
 		return result
-	for secret_id in ["village_root_cache"]:
+	for secret_id in ["village_root_cache", "mountain_sky_cache"]:
 		if _safe_bool(raw_secrets.get(secret_id, false)):
 			result[secret_id] = true
 	return result
