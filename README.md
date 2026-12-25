@@ -142,3 +142,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O Capitão Gambá agora fixa a direção durante a preparação e a investida, anuncia a trajetória com um indicador frontal e só causa dano uma vez por investida.
 - O golpe também exige alinhamento vertical e que Tobi permaneça à frente do chefe; saltar ou atravessar o adversário durante a preparação pode evitar o impacto.
 - A mudança melhora a justiça do combate e reduz dano repetido por contato durante a mesma investida. Ainda requer teste manual de ritmo e colisões no Godot.
+
+## Chefes — precisão de colisão em combate vertical
+- Os ataques do Sargento, Tenente, Comandante, General, Lorde e Coelho Exilado agora verificam também a diferença de altura entre o chefe e Tobi antes de aplicar dano.
+- A tolerância vertical varia conforme o tipo de golpe: ataques de contato exigem alinhamento mais preciso, enquanto explosões e impactos de área aceitam uma faixa maior.
+- Isso evita que ataques horizontais atinjam Tobi de forma injusta quando ele está claramente em outra plataforma ou no ar. A calibragem final ainda depende de teste manual em jogo.
