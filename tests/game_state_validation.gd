@@ -360,6 +360,10 @@ func _initialize() -> void:
 
 	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script != null:
+		if player_combat_script.is_attack_active(0.0) or player_combat_script.is_attack_active(0.21) or player_combat_script.is_attack_active(0.79) or player_combat_script.is_attack_active(1.0):
+			failures.append("player attack has no damage during anticipation or recovery")
+		if not player_combat_script.is_attack_active(0.22) or not player_combat_script.is_attack_active(0.5) or not player_combat_script.is_attack_active(0.78):
+			failures.append("player attack active window includes readable swing frames")
 		var sword_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "sword")
 		var whip_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "whip")
 		var dagger_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "dagger")
