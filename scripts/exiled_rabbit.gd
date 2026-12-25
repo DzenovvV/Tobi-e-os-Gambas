@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const DAMAGE_NUMBER := preload("res://scripts/damage_number.gd")
+
 signal defeated_boss
 
 const GRAVITY := 1050.0
@@ -85,7 +87,9 @@ func _damage_player(amount: int) -> void:
 func take_damage(amount: int) -> void:
 	if defeated:
 		return
-	health = maxi(0, health - maxi(1, amount - 6))
+	var applied_damage := maxi(1, amount - 6)
+	health = maxi(0, health - applied_damage)
+	DAMAGE_NUMBER.spawn(self, applied_damage, phase == 2)
 	if health <= MAX_HEALTH / 2:
 		phase = 2
 	if health <= 0:
