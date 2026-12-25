@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/final_arena.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/exiled_rabbit.tscn" id="4_boss"]
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="5_backdrop"]
+[ext_resource type="Script" path="res://scripts/region_landmarks.gd" id="7_landmarks"]
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="6_floor"]
 
 [sub_resource type="RectangleShape2D" id="SanctumFloor"]
@@ -13,6 +14,10 @@ size = Vector2(1800, 48)
 
 [node name="RegionalBackdrop" type="Node2D" parent="."]
 script = ExtResource("5_backdrop")
+region_kind = "sanctum"
+
+[node name="RegionalLandmarks" type="Node2D" parent="."]
+script = ExtResource("7_landmarks")
 region_kind = "sanctum"
 
 [node name="RabbitSanctum" type="Node2D"]
