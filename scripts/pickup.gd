@@ -1,6 +1,6 @@
 extends Area2D
 
-@export_enum("coin", "heart", "experience", "ability", "weapon", "mana") var pickup_type := "coin"
+@export_enum("coin", "heart", "experience", "ability", "weapon", "mana", "armor", "relic") var pickup_type := "coin"
 @export var amount := 10
 @export var item_id := ""
 @export var item_name := ""
@@ -55,6 +55,10 @@ func _on_body_entered(body: Node2D) -> void:
 				GameState.add_weapon(item_id)
 			else:
 				GameState.add_item(item_name)
+		"armor":
+			GameState.add_armor(item_id)
+		"relic":
+			GameState.add_relic(item_id)
 		"mana":
 			GameState.restore_mp(amount)
 	queue_free()
