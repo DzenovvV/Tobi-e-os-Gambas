@@ -145,6 +145,14 @@ func _initialize() -> void:
 	if player_combat_script == null:
 		failures.append("player combat script")
 	else:
+		if player_combat_script.get_next_combo_stage(1, 0.01) != 2 or player_combat_script.get_next_combo_stage(2, 0.01) != 3 or player_combat_script.get_next_combo_stage(3, 0.01) != 1:
+			failures.append("combo stage progression inside link window")
+		if player_combat_script.get_next_combo_stage(3, 0.0) != 1 or player_combat_script.get_next_combo_stage(9, 1.0) != 1:
+			failures.append("combo stage reset and bounds")
+		if not player_combat_script.can_begin_attack(0.01, 0.0, 0.0):
+			failures.append("buffered attack becomes available after cooldown")
+		if player_combat_script.can_begin_attack(0.0, 0.0, 0.0) or player_combat_script.can_begin_attack(0.1, 0.01, 0.0) or player_combat_script.can_begin_attack(0.1, 0.0, 0.1):
+			failures.append("attack eligibility rejects empty buffer, cooldown and dodge")
 		if player_combat_script.calculate_attack_damage(10, 15, 1, "sword") != 25:
 			failures.append("first combo damage")
 		if player_combat_script.calculate_attack_damage(10, 15, 2, "sword") != 30:
