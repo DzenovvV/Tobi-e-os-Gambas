@@ -12,6 +12,7 @@ var timer := 0.0
 var facing := -1
 var cooldown := 0.0
 var defeated := false
+var phase := 1
 var visual_clock := 0.0
 var sprite: Sprite2D
 
@@ -49,9 +50,9 @@ func _physics_process(delta: float) -> void:
 				timer = 0.75
 		"combo":
 			velocity.x = move_toward(velocity.x, facing * 190.0, 500.0 * delta)
-			if absf(dx) < 112.0 and absf(player.global_position.y - global_position.y) <= 48.0 and cooldown <= 0.0:
+			if absf(dx) < (112.0 if phase == 1 else 128.0) and absf(player.global_position.y - global_position.y) <= 48.0 and cooldown <= 0.0:
 				if player.has_method("take_damage"):
-					player.take_damage(30)
+					player.take_damage(30 if phase == 1 else 36)
 				cooldown = 0.8
 			if timer <= 0.0:
 				state = "slam_windup"
@@ -64,10 +65,10 @@ func _physics_process(delta: float) -> void:
 				timer = 0.6
 		"slam":
 			velocity.x = 0.0
-			if absf(dx) < 205.0 and absf(player.global_position.y - global_position.y) <= 78.0 and cooldown <= 0.0:
+			if absf(dx) < (205.0 if phase == 1 else 245.0) and absf(player.global_position.y - global_position.y) <= 78.0 and cooldown <= 0.0:
 				if player.has_method("take_damage"):
-					player.take_damage(34)
-				cooldown = 1.2
+					player.take_damage(34 if phase == 1 else 42)
+				cooldown = 1.2 if phase == 1 else 1.0
 			if timer <= 0.0:
 				state = "recover"
 				timer = 1.15
@@ -114,6 +115,11 @@ func take_damage(amount: int) -> void:
 		return
 	var applied_damage := maxi(1, amount - 4)
 	health = maxi(0, health - applied_damage)
+	if health <= MAX_HEALTH / 2 and phase == 1:
+		phase = 2
+		state = "slam_windup"
+		timer = 0.85
+		velocity.x = 0.0
 	DAMAGE_NUMBER.spawn(self, applied_damage)
 	if health <= 0:
 		defeated = true
@@ -131,6 +137,8 @@ func take_damage(amount: int) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(-62, -78, 124, 9), Color("#17131c"))
 	draw_rect(Rect2(-62, -78, 124.0 * float(health) / MAX_HEALTH, 9), Color("#b13c4b"))
+	if phase == 2:
+		draw_rect(Rect2(-62, -78, 124.0 * float(health) / MAX_HEALTH, 2), Color("#f0bd73", 0.9))
 	if state == "combo_windup":
 		var pulse := 1.0 + sin(visual_clock * 14.0) * 0.12
 		draw_arc(Vector2(0, -35), 34.0 * pulse, PI, TAU, 24, Color("#f4d27a"), 3.0)
