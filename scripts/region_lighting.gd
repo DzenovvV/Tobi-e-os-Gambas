@@ -31,7 +31,7 @@ func _light_anchors() -> Array[Vector2]:
 	match region_kind:
 		"village": return [Vector2(131.0, 244.0), Vector2(1001.0, 244.0), Vector2(1471.0, 244.0)]
 		"forest": return [Vector2(244.0, 210.0), Vector2(624.0, 190.0), Vector2(1034.0, 220.0), Vector2(1394.0, 205.0)]
-		"mountains": return [Vector2(310.0, 270.0), Vector2(770.0, 260.0), Vector2(1190.0, 275.0), Vector2(1520.0, 265.0)]
+		"mountains": return [Vector2(310.0, 270.0), Vector2(770.0, 260.0), Vector2(1190.0, 275.0), Vector2(1520.0, 265.0), Vector2(1152.0, 222.0), Vector2(1518.0, 145.0)]
 		"manor": return [Vector2(127.0, 236.0), Vector2(547.0, 236.0), Vector2(967.0, 236.0), Vector2(1387.0, 236.0)]
 		"swamp": return [Vector2(385.0, 260.0), Vector2(725.0, 268.0), Vector2(1235.0, 258.0), Vector2(1525.0, 266.0)]
 		"fortress": return [Vector2(101.0, 246.0), Vector2(491.0, 246.0), Vector2(881.0, 246.0), Vector2(1271.0, 246.0), Vector2(1661.0, 246.0)]
