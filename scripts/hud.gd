@@ -24,7 +24,7 @@ func _ready() -> void:
 	if current_scene != null:
 		GameState.visit_region(current_scene.name)
 	refresh()
-	hint_label.text = "A/D mover • Espaço pular • Shift esquivar • J golpe • K magia • Q trocar arma • E interagir • M mapa"
+	hint_label.text = "A/D mover • Espaço pular • Shift esquivar • J golpe • K magia • Q arma • R armadura • F relíquia • E interagir • M mapa"
 	refresh_quest()
 	refresh_map()
 
@@ -121,7 +121,7 @@ func refresh_quest() -> void:
 func refresh() -> void:
 	level_label.text = "NÍVEL %02d" % GameState.level
 	coins_label.text = "◆ %d" % GameState.coins
-	weapon_label.text = "ARMA  %s" % GameState.equipped_weapon
+	weapon_label.text = "ARMA  %s   •   ARMADURA  %s   •   RELÍQUIA  %s" % [GameState.equipped_weapon, GameState.equipped_armor, GameState.equipped_relic]
 	health_bar.max_value = GameState.max_health
 	health_bar.value = GameState.current_health
 	xp_bar.max_value = GameState.experience_to_next
