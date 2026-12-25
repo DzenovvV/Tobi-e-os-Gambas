@@ -180,6 +180,35 @@ func _initialize() -> void:
 			failures.append("ambience theme assignment: " + ambience_scene_path)
 		ambience_root.free()
 
+	var lighting_file := FileAccess.open("res://scripts/region_lighting.gd", FileAccess.READ)
+	if lighting_file == null:
+		failures.append("regional lighting renderer resource")
+	else:
+		var lighting_source := lighting_file.get_as_text()
+		for lighting_feature in ["func _process(delta: float)", "func _draw()", "func _draw_soft_glow(", "func _light_anchors()", "func _glow_color()"]:
+			if not lighting_source.contains(lighting_feature):
+				failures.append("regional lighting feature: " + lighting_feature)
+		lighting_file.close()
+	var lighting_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for lighting_scene_path in lighting_expectations:
+		var lighting_scene := load(lighting_scene_path) as PackedScene
+		if lighting_scene == null:
+			failures.append("lighting scene load: " + lighting_scene_path)
+			continue
+		var lighting_root := lighting_scene.instantiate()
+		var lighting_node := lighting_root.get_node_or_null("RegionalLighting")
+		if lighting_node == null or lighting_node.region_kind != lighting_expectations[lighting_scene_path]:
+			failures.append("lighting theme assignment: " + lighting_scene_path)
+		lighting_root.free()
+
 	var region_scripts: Array[String] = [
 		"res://scripts/world.gd",
 		"res://scripts/forest.gd",
