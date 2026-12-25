@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var weapon_label: Label = $Margin/VBox/Weapon
 @onready var health_bar: ProgressBar = $Margin/VBox/Health
 @onready var xp_bar: ProgressBar = $Margin/VBox/Experience
+@onready var mp_bar: ProgressBar = $Margin/VBox/Magic
 @onready var hint_label: Label = $Margin/VBox/Hint
 @onready var quest_label: Label = $Margin/VBox/Quest
 
@@ -23,7 +24,7 @@ func _ready() -> void:
 	if current_scene != null:
 		GameState.visit_region(current_scene.name)
 	refresh()
-	hint_label.text = "A/D mover  •  Espaço saltar  •  Shift esquivar  •  J atacar  •  E interagir  •  M mapa"
+	hint_label.text = "A/D mover • Espaço pular • Shift esquivar • J golpe • K magia • Q trocar arma • E interagir • M mapa"
 	refresh_quest()
 	refresh_map()
 
@@ -49,6 +50,12 @@ func _apply_visual_theme() -> void:
 	xp_fill.set_border_width_all(1)
 	xp_bar.add_theme_stylebox_override("fill", xp_fill)
 	xp_bar.add_theme_stylebox_override("background", bar_bg)
+	var mp_fill := StyleBoxFlat.new()
+	mp_fill.bg_color = Color("#397fa6")
+	mp_fill.border_color = Color("#9bd7e7")
+	mp_fill.set_border_width_all(1)
+	mp_bar.add_theme_stylebox_override("fill", mp_fill)
+	mp_bar.add_theme_stylebox_override("background", bar_bg)
 	for label in [level_label, coins_label, weapon_label, quest_label, hint_label]:
 		label.add_theme_color_override("font_shadow_color", Color("#08070d", 0.95))
 		label.add_theme_constant_override("shadow_offset_x", 1)
@@ -119,3 +126,5 @@ func refresh() -> void:
 	health_bar.value = GameState.current_health
 	xp_bar.max_value = GameState.experience_to_next
 	xp_bar.value = GameState.experience
+	mp_bar.max_value = GameState.max_mp
+	mp_bar.value = GameState.current_mp
