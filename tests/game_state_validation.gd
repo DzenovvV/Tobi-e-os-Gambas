@@ -564,6 +564,9 @@ func _initialize() -> void:
 		for phase_feature in ["var phase := 1", "if health <= MAX_HEALTH / 2 and phase == 1:", "phase = 2", "player.take_damage(34 if phase == 1 else 42)", "var size_factor := 1.0 if phase == 1 else 1.07"]:
 			if not warlord_source.contains(phase_feature):
 				failures.append("warlord phase escalation: " + phase_feature)
+		for feint_feature in ["feint_windup", "feint_dash", "feint_has_hit", "feint_cycle_complete", "player.take_damage(28)", "draw_line(Vector2(-facing * 35, -18)"]:
+			if not warlord_source.contains(feint_feature):
+				failures.append("warlord phase-two feint attack: " + feint_feature)
 		warlord_script_file.close()
 
 	var rabbit_art_file := FileAccess.open("res://assets/exiled_rabbit.svg", FileAccess.READ)
