@@ -98,6 +98,22 @@ func _initialize() -> void:
 			failures.append("missing checkpoint integration: " + script_path)
 		checkpoint_file.close()
 
+	var hud_portrait_file := FileAccess.open("res://scripts/hud.gd", FileAccess.READ)
+	if hud_portrait_file == null:
+		failures.append("HUD portrait integration")
+	else:
+		var hud_portrait_source := hud_portrait_file.get_as_text()
+		for portrait_feature in [
+			"res://assets/tobi_approved_portrait.png",
+			"portrait.texture = TOBI_PORTRAIT",
+			"TextureRect.STRETCH_KEEP_ASPECT_CENTERED"
+		]:
+			if not hud_portrait_source.contains(portrait_feature):
+				failures.append("approved Tobi portrait: " + portrait_feature)
+		hud_portrait_file.close()
+	if not FileAccess.file_exists("res://assets/tobi_approved_portrait.png"):
+		failures.append("approved Tobi portrait asset missing")
+
 	var player_input_file := FileAccess.open("res://scripts/player.gd", FileAccess.READ)
 	if player_input_file == null:
 		failures.append("player input script")

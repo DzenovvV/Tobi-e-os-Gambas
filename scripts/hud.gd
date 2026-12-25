@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const VALDORA_MAP_SCRIPT = preload("res://scripts/valdora_map.gd")
+const TOBI_PORTRAIT = preload("res://assets/tobi_approved_portrait.png")
 
 @onready var level_label: Label = $Frame/Margin/VBox/TopRow/Level
 @onready var coins_label: Label = $Frame/Margin/VBox/TopRow/Coins
@@ -158,9 +159,9 @@ func _build_pause_panel() -> void:
 	pause_panel = PanelContainer.new()
 	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	pause_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	pause_panel.position = Vector2(-176, -142)
-	pause_panel.custom_minimum_size = Vector2(352, 284)
-	pause_panel.size = Vector2(352, 284)
+	pause_panel.position = Vector2(-196, -150)
+	pause_panel.custom_minimum_size = Vector2(392, 300)
+	pause_panel.size = Vector2(392, 300)
 	pause_panel.visible = false
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.035, 0.045, 0.065, 0.98)
@@ -184,11 +185,26 @@ func _build_pause_panel() -> void:
 	title.add_theme_color_override("font_color", Color("#e8c98b"))
 	title.add_theme_font_size_override("font_size", 18)
 	column.add_child(title)
+	var hero_row := HBoxContainer.new()
+	hero_row.add_theme_constant_override("separation", 12)
+	hero_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_child(hero_row)
+	var portrait := TextureRect.new()
+	portrait.texture = TOBI_PORTRAIT
+	portrait.custom_minimum_size = Vector2(112, 112)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero_row.add_child(portrait)
 	pause_details = Label.new()
-	pause_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pause_details.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pause_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	pause_details.add_theme_color_override("font_color", Color("#ddd5c8"))
-	pause_details.add_theme_font_size_override("font_size", 10)
-	column.add_child(pause_details)
+	pause_details.add_theme_font_size_override("font_size", 9)
+	pause_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hero_row.add_child(pause_details)
 	var divider := HSeparator.new()
 	column.add_child(divider)
 	var controls := Label.new()
