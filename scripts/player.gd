@@ -31,6 +31,7 @@ var attack_hit_targets: Array[RID] = []
 var base_sprite_scale := Vector2.ONE
 var magic_cooldown := 0.0
 var mp_regen_timer := 0.0
+var air_jump_available := true
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -110,6 +111,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor():
 		coyote_left = COYOTE_TIME
+		air_jump_available = true
 	else:
 		coyote_left = maxf(0.0, coyote_left - delta)
 		velocity.y += GRAVITY * delta
@@ -120,6 +122,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		jump_buffer_left = 0.0
 		coyote_left = 0.0
+	elif jump_buffer_left > 0.0 and air_jump_available and GameState.has_ability("double_jump"):
+		velocity.y = JUMP_VELOCITY * 0.88
+		air_jump_available = false
+		jump_buffer_left = 0.0
 	if Input.is_action_just_released("jump") and velocity.y < -100.0:
 		velocity.y *= 0.48
 
