@@ -384,6 +384,18 @@ func _initialize() -> void:
 			failures.append("axe swing carries a heavier visual profile")
 		if float(dagger_visual.reach) >= float(sword_visual.reach) or int(dagger_visual.trails) != 2:
 			failures.append("dagger swing stays compact with paired trails")
+		var run_transition: Vector2 = player_combat_script.get_transition_scale("idle", "run", 1.0)
+		var jump_transition: Vector2 = player_combat_script.get_transition_scale("run", "jump", 1.0)
+		var landing_transition: Vector2 = player_combat_script.get_transition_scale("jump", "fall", 1.0)
+		var stop_transition: Vector2 = player_combat_script.get_transition_scale("run", "idle", 1.0)
+		if run_transition.x <= 1.0 or run_transition.y >= 1.0:
+			failures.append("idle-to-run transition has a restrained acceleration squash")
+		if jump_transition.y <= 1.0 or jump_transition.x >= 1.0:
+			failures.append("run-to-jump transition stretches vertically")
+		if landing_transition.x <= 1.0 or landing_transition.y >= 1.0:
+			failures.append("jump-to-fall transition prepares a soft landing")
+		if stop_transition.x <= 1.0 or stop_transition.y >= 1.0:
+			failures.append("run-to-idle transition settles the character")
 		var sword_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "sword")
 		var whip_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "whip")
 		var dagger_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "dagger")
