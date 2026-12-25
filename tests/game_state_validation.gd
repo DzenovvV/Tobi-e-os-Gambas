@@ -64,6 +64,27 @@ func _initialize() -> void:
 		failures.append("one-time Lorde defeat guard")
 	warlord.free()
 
+	var backup_test = GameStateScript.new()
+	backup_test.level = 7
+	if not backup_test.save_game():
+		failures.append("initial save write")
+	backup_test.level = 9
+	if not backup_test.save_game():
+		failures.append("backup save write")
+	var damaged_file := FileAccess.open("user://tobi_save.cfg", FileAccess.WRITE)
+	if damaged_file == null:
+		failures.append("corrupt primary save fixture")
+	else:
+		damaged_file.store_string("invalid config content")
+		damaged_file.close()
+	var recovered_state = GameStateScript.new()
+	if not recovered_state.load_game() or recovered_state.level != 7:
+		failures.append("backup recovery")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://tobi_save.cfg"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://tobi_save.bak"))
+	backup_test.free()
+	recovered_state.free()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
