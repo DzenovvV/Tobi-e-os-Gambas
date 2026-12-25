@@ -938,6 +938,45 @@ func _initialize() -> void:
 			var platform_shape := platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
 			if platform_shape == null or not platform_shape.one_way_collision or platform_shape.one_way_collision_margin < 5.0:
 				failures.append("mountain platform one-way collision: " + platform.name)
+		# Validate platform spacing against Tobi's actual body width and jump reach.
+		var player_scene_for_route := load("res://scenes/player.tscn") as PackedScene
+		var player_half_width := 9.0
+		if player_scene_for_route != null:
+			var player_route_root := player_scene_for_route.instantiate()
+			var player_collision := player_route_root.get_node_or_null("CollisionShape2D") as CollisionShape2D
+			if player_collision != null and player_collision.shape is RectangleShape2D:
+				player_half_width = (player_collision.shape as RectangleShape2D).size.x * 0.5
+			player_route_root.free()
+		var platform_chain: Array[StaticBody2D] = [ascent_shelf, ridge_step, secret_ledge, sky_shelf]
+		var platform_shapes: Array[CollisionShape2D] = []
+		for platform in platform_chain:
+			var platform_shape := platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
+			if platform_shape == null or not (platform_shape.shape is RectangleShape2D):
+				platform_shapes.append(null)
+			else:
+				platform_shapes.append(platform_shape)
+		for chain_index in range(platform_chain.size() - 1):
+			var current_platform := platform_chain[chain_index]
+			var next_platform := platform_chain[chain_index + 1]
+			var current_shape := platform_shapes[chain_index]
+			var next_shape := platform_shapes[chain_index + 1]
+			if current_platform == null or next_platform == null or current_shape == null or next_shape == null:
+				continue
+			var current_rect := current_shape.shape as RectangleShape2D
+			var next_rect := next_shape.shape as RectangleShape2D
+			var current_right := current_platform.position.x + current_rect.size.x * 0.5
+			var next_left := next_platform.position.x - next_rect.size.x * 0.5
+			if next_left - current_right > player_half_width:
+				failures.append("mountain platform chain has an excessive horizontal gap")
+			var current_top := current_platform.position.y - current_rect.size.y * 0.5
+			var next_top := next_platform.position.y - next_rect.size.y * 0.5
+			var rise := current_top - next_top
+			var single_jump_height := 330.0 * 330.0 / (2.0 * 900.0)
+			var double_jump_height := single_jump_height + (330.0 * 0.88) * (330.0 * 0.88) / (2.0 * 900.0)
+			if rise > double_jump_height:
+				failures.append("mountain platform rise exceeds double-jump envelope")
+			if chain_index < 2 and rise > single_jump_height:
+				failures.append("mountain early ascent requires double jump before relic")
 		var double_jump_seal := mountain_route_root.get_node_or_null("DoubleJumpSeal")
 		if double_jump_seal == null or double_jump_seal.required_ability != "double_jump":
 			failures.append("mountain upper route double-jump lock")
