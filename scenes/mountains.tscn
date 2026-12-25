@@ -139,7 +139,7 @@ polygon = PackedVector2Array(-150, 0, 150, 0, 142, 4, -142, 4)
 color = Color(0.66, 0.7, 0.68, 1)
 
 [node name="DoubleJumpSeal" parent="." instance=ExtResource("8_gate")]
-position = Vector2(1180, 210)
+position = Vector2(1180, 220)
 required_ability = "double_jump"
 display_name = "Selo do Salto Duplo"
 
