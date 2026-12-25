@@ -376,7 +376,7 @@ func _perform_attack() -> void:
 		var target = hit.collider
 		if target.has_method("take_damage") and not attack_hit_targets.has(target.get_rid()):
 			attack_hit_targets.append(target.get_rid())
-			var weapon_damage := int(weapon.get("damage", 15))
+			var weapon_damage := GameState.get_equipped_weapon_damage()
 			var total_damage := calculate_attack_damage(GameState.get_total_strength(), weapon_damage, combo_stage, weapon_kind)
 			target.take_damage(total_damage)
 			if not landed_hit:
