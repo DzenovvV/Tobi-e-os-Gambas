@@ -1,8 +1,9 @@
 extends Area2D
 ## One-time cache tucked beneath the old roots at the edge of the village.
-const SECRET_ID := "village_root_cache"
-const COIN_REWARD := 45
-const EXPERIENCE_REWARD := 55
+@export var secret_id := "village_root_cache"
+@export var coin_reward := 45
+@export var experience_reward := 55
+@export var required_ability := required_ability
 var player_nearby := false
 var pulse_time := 0.0
 var hint: Label
@@ -22,7 +23,7 @@ func _ready() -> void:
 	hint.visible = false
 	add_child(hint)
 	GameState.ability_unlocked.connect(_on_ability_unlocked)
-	if GameState.has_discovered_secret(SECRET_ID):
+	if GameState.has_discovered_secret(secret_id):
 		queue_free()
 
 func _process(delta: float) -> void:
@@ -66,6 +67,6 @@ func _on_body_exited(body: Node2D) -> void:
 func _investigate() -> void:
 	if not GameState.has_ability("dash"):
 		return
-	if GameState.discover_secret(SECRET_ID, COIN_REWARD, EXPERIENCE_REWARD):
+	if GameState.discover_secret(SECRET_ID, coin_reward, experience_reward):
 		hint.visible = false
 		queue_free()
