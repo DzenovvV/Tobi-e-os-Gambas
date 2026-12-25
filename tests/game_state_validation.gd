@@ -14,7 +14,7 @@ func _initialize() -> void:
 		failures.append("false string parsing")
 	if not state._safe_bool("true", false):
 		failures.append("true string parsing")
-	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4):
+	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4) or not state._is_supported_save_version(5):
 		failures.append("backward-compatible save versions")
 	if state._is_supported_save_version(999):
 		failures.append("future save version rejection")
@@ -788,6 +788,15 @@ func _initialize() -> void:
 		village_architecture_file.close()
 
 	# Forge restoration must charge only when health is missing and cap healing at the effective maximum.
+	var secret_cache_file := FileAccess.open("res://scripts/secret_cache.gd", FileAccess.READ)
+	if secret_cache_file == null:
+		failures.append("village secret cache script")
+	else:
+		var secret_cache_source := secret_cache_file.get_as_text()
+		for secret_feature in ["village_root_cache", "GameState.has_ability", "GameState.discover_secret", "INVESTIGAR"]:
+			if not secret_cache_source.contains(secret_feature):
+				failures.append("village secret cache feature: " + secret_feature)
+		secret_cache_file.close()
 	var forge_service_file := FileAccess.open("res://scripts/forge_service.gd", FileAccess.READ)
 	if forge_service_file == null:
 		failures.append("forge service script resource")
