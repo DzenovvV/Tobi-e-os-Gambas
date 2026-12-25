@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/final_arena.gd" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/exiled_rabbit.tscn" id="4_boss"]
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="5_backdrop"]
+[ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="6_floor"]
 
 [sub_resource type="RectangleShape2D" id="SanctumFloor"]
 size = Vector2(1800, 48)
@@ -79,3 +80,6 @@ theme_override_colors/font_color = Color(0.94, 0.92, 0.88, 1)
 theme_override_font_sizes/font_size = 15
 autowrap_mode = 2
 text = "O Coelho Exilado foi derrotado. As comunidades de Valdora podem reconstruir suas vidas.\n\nSua conclusão foi registrada no salvamento."
+[node name="SurfaceArt" type="Node2D" parent="Floor"]
+script = ExtResource("6_floor")
+region_kind = "sanctum"
