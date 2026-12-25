@@ -47,6 +47,17 @@ position = Vector2(980, 288)
 pickup_type = "coin"
 amount = 25
 
+[node name="RootWhip" parent="." instance=ExtResource("6_pickup")]
+position = Vector2(1110, 278)
+pickup_type = "weapon"
+item_id = "forest_whip"
+item_name = "Chicote de Raízes"
+
+[node name="ManaShard" parent="." instance=ExtResource("6_pickup")]
+position = Vector2(780, 280)
+pickup_type = "mana"
+amount = 18
+
 [node name="GagongoHiddenTrail" parent="." instance=ExtResource("10_gagongo")]
 position = Vector2(1080, 302)
 
