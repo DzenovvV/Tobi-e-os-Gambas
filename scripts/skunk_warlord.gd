@@ -14,6 +14,7 @@ var cooldown := 0.0
 var defeated := false
 var phase := 1
 var feint_has_hit := false
+var feint_cycle_complete := false
 var visual_clock := 0.0
 var sprite: Sprite2D
 
@@ -76,7 +77,11 @@ func _physics_process(delta: float) -> void:
 		"recover":
 			velocity.x = move_toward(velocity.x, 0.0, 500.0 * delta)
 			if timer <= 0.0:
-				if phase == 2:
+				if phase == 2 and feint_cycle_complete:
+					feint_cycle_complete = false
+					state = "combo_windup"
+					timer = 0.72
+				elif phase == 2:
 					state = "feint_windup"
 					timer = 0.62
 					feint_has_hit = false
@@ -96,6 +101,7 @@ func _physics_process(delta: float) -> void:
 			if timer <= 0.0:
 				state = "recover"
 				timer = 0.7
+				feint_cycle_complete = true
 				velocity.x = 0.0
 	move_and_slide()
 	_update_boss_visual(delta)
