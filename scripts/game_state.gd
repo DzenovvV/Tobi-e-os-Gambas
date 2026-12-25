@@ -60,6 +60,7 @@ const REGION_NAMES := {
 	"RabbitSanctum": "Santuário do Exílio",
 	"GagongoForest": "Floresta Gagongo"
 }
+const SAVE_VERSION := 2
 const ABILITY_IDS: Array[String] = [
 	"double_jump", "dash", "shadow_step",
 	"sergeant_badge", "forest_crest", "mountain_breaker",
@@ -359,6 +360,7 @@ func get_quest_status_text(quest_id: String) -> String:
 
 func save_game() -> void:
 	var data := {
+		"save_version": SAVE_VERSION,
 		"equipped_armor": equipped_armor, "owned_armor": owned_armor,
 		"equipped_relic": equipped_relic, "owned_relics": owned_relics,
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
@@ -402,6 +404,10 @@ func _safe_int(value: Variant, fallback: int = 0) -> int:
 			var text_value: String = value.strip_edges()
 			return text_value.to_int() if text_value.is_valid_int() else fallback
 	return fallback
+
+func _is_supported_save_version(value: Variant) -> bool:
+	var version := _safe_int(value, 1)
+	return version >= 1 and version <= SAVE_VERSION
 
 func _safe_bool(value: Variant, fallback: bool = false) -> bool:
 	match typeof(value):
@@ -477,6 +483,8 @@ func load_game() -> bool:
 	if not (raw_data is Dictionary):
 		return false
 	var data: Dictionary = raw_data
+	if not _is_supported_save_version(data.get("save_version", 1)):
+		return false
 	level = clampi(_safe_int(data.get("level", 1), 1), 1, 999)
 	experience = clampi(_safe_int(data.get("experience", 0)), 0, 999999999)
 	experience_to_next = clampi(_safe_int(data.get("experience_to_next", 100), 100), 1, 999999999)
