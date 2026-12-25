@@ -5,6 +5,7 @@ extends Node2D
 
 func _ready() -> void:
 	GameState.visit_region("RabbitSanctum")
+	$Player.position = GameState.consume_transition_spawn($Player.position)
 	victory_panel.visible = false
 	$ExiledRabbit.defeated_boss.connect(_on_final_boss_defeated)
 	_hide_opening_dialogue()
