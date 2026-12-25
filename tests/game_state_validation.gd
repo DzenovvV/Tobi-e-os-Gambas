@@ -166,6 +166,27 @@ func _initialize() -> void:
 		if player_combat_script.calculate_attack_damage(10, 15, 9, "sword") != 37:
 			failures.append("combo stage upper-bound normalization")
 
+	# Each boss must retain a distinct attack vocabulary; this guards against accidental copy/paste homogenization.
+	var boss_pattern_requirements := {
+		"res://scripts/forest_sergeant.gd": ["brace", "bash"],
+		"res://scripts/forest_captain.gd": ["windup", "charge", "attack_has_hit"],
+		"res://scripts/mountain_lieutenant.gd": ["leap_windup", "impact"],
+		"res://scripts/manor_commander.gd": ["signal", "sweep", "retreat"],
+		"res://scripts/swamp_general.gd": ["spore_windup", "spore_burst", "rush_windup"],
+		"res://scripts/skunk_warlord.gd": ["combo_windup", "slam_windup", "slam"],
+		"res://scripts/exiled_rabbit.gd": ["phase = 2", "sigil_windup", "shadow_dash"]
+	}
+	for boss_path in boss_pattern_requirements:
+		var boss_file := FileAccess.open(boss_path, FileAccess.READ)
+		if boss_file == null:
+			failures.append("boss pattern script: " + boss_path)
+			continue
+		var boss_source := boss_file.get_as_text()
+			for pattern_token in boss_pattern_requirements[boss_path]:
+				if not boss_source.contains(pattern_token):
+					failures.append("boss pattern missing " + pattern_token + " in " + boss_path)
+		boss_file.close()
+
 	var player_input_file := FileAccess.open("res://scripts/player.gd", FileAccess.READ)
 	if player_input_file == null:
 		failures.append("player input script")
