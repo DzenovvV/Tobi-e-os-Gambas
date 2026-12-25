@@ -98,7 +98,7 @@ func _initialize() -> void:
 		failures.append("regional floor art renderer resource")
 	else:
 		var floor_art_source := floor_art_file.get_as_text()
-		for floor_feature in ["func _draw()", "func _palette()", "draw_colored_polygon", '"forest"', '"mountains"', '"manor"', '"swamp"', '"fortress"', '"sanctum"']:
+		for floor_feature in ["const TILE_WIDTH := 32.0", "func _draw()", "func _draw_tile_top(", "func _draw_material_mark(", "func _draw_tile_face(", "func _palette()", "draw_colored_polygon", '"forest"', '"mountains"', '"manor"', '"swamp"', '"fortress"', '"sanctum"']:
 			if not floor_art_source.contains(floor_feature):
 				failures.append("regional floor art feature: " + floor_feature)
 		floor_art_file.close()
