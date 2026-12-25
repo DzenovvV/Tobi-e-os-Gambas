@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	timer -= delta
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	var dx := player.global_position.x - global_position.x
-	if absf(dx) > 1.0:
+	if absf(dx) > 1.0 and state in ["guard"]:
 		facing = 1 if dx > 0.0 else -1
 	match state:
 		"guard":
