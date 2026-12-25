@@ -133,6 +133,14 @@ func _initialize() -> void:
 			failures.append("scout engages inside ranged band")
 		if enemy_combat_script._is_attack_range(40.0, 1) or enemy_combat_script._is_attack_range(170.0, 1):
 			failures.append("scout maintains safe attack distance")
+		if not enemy_combat_script._is_attack_range(36.0, 2) or enemy_combat_script._is_attack_range(50.0, 2):
+			failures.append("guard melee engagement range")
+		if enemy_combat_script.calculate_received_damage(20, 2, 1, 40.0) != 11:
+			failures.append("guard frontal damage reduction")
+		if enemy_combat_script.calculate_received_damage(20, 2, 1, -40.0) != 20:
+			failures.append("guard rear vulnerability")
+		if enemy_combat_script.calculate_received_damage(20, 0, 1, 40.0) != 20:
+			failures.append("bruiser damage remains unchanged")
 		if not enemy_combat_script._is_attack_range(30.0, 0) or enemy_combat_script._is_attack_range(110.0, 0):
 			failures.append("bruiser retains melee engagement range")
 	var scout_projectile_scene := load("res://scenes/skunk_spit.tscn") as PackedScene
@@ -148,7 +156,7 @@ func _initialize() -> void:
 		failures.append("enemy archetype source")
 	else:
 		var enemy_source := enemy_source_file.get_as_text()
-		for scout_feature in ["enum Archetype", "SPIT_PROJECTILE", "SCOUT_MIN_RANGE", "SCOUT_RANGE", "Color(\"#e8e0d8\")", "Color(\"#b7d5a1\")", "Poison shooters announce the projectile lane", "aim_end"]:
+		for scout_feature in ["enum Archetype", "SPIT_PROJECTILE", "SCOUT_MIN_RANGE", "SCOUT_RANGE", "Color(\"#e8e0d8\")", "Color(\"#b7d5a1\")", "Poison shooters announce the projectile lane", "aim_end", "Archetype.GUARD", "calculate_received_damage", "skunk_guard.svg"]:
 			if not enemy_source.contains(scout_feature):
 				failures.append("scout archetype feature: " + scout_feature)
 		enemy_source_file.close()
