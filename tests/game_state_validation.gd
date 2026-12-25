@@ -371,10 +371,15 @@ func _initialize() -> void:
 			"JOY_AXIS_LEFT_X",
 			"JOY_BUTTON_A",
 			"JOY_BUTTON_X",
-			"JOY_BUTTON_RIGHT_SHOULDER"
+			"JOY_BUTTON_RIGHT_SHOULDER",
+			"match visual_state:",
+			"target_rotation += 0.16 * facing",
+			"target_x = -sin(visual_time",
+			"target_x = -3.0 * facing",
+			"target_x = 1.0 * facing"
 		]:
 			if not player_input_source.contains(binding):
-				failures.append("controller binding: " + binding)
+				failures.append("player visual/input feature: " + binding)
 		player_input_file.close()
 
 	var gagongo_source_file := FileAccess.open("res://scripts/gagongo_arena.gd", FileAccess.READ)
