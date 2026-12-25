@@ -155,6 +155,24 @@ func add_armor(armor_id: String) -> void:
 		inventory_changed.emit()
 		save_game()
 
+func cycle_armor() -> void:
+	if owned_armor.size() < 2:
+		return
+	var current := owned_armor.find(_get_equipped_id(owned_armor, armor_data, equipped_armor))
+	equip_armor(owned_armor[(current + 1) % owned_armor.size()])
+
+func cycle_relic() -> void:
+	if owned_relics.size() < 2:
+		return
+	var current := owned_relics.find(_get_equipped_id(owned_relics, relic_data, equipped_relic))
+	equip_relic(owned_relics[(current + 1) % owned_relics.size()])
+
+func _get_equipped_id(owned: Array[String], catalog: Dictionary, equipped_name: String) -> String:
+	for item_id in owned:
+		if str(catalog[item_id]["name"]) == equipped_name:
+			return item_id
+	return owned[0] if not owned.is_empty() else ""
+
 func equip_armor(armor_id: String) -> bool:
 	if not owned_armor.has(armor_id) or not armor_data.has(armor_id):
 		return false
