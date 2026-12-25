@@ -1,56 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72" shape-rendering="crispEdges">
-<rect width="64" height="72" fill="none"/>
-<!-- sombra projetada -->
-<rect x="13" y="66" width="39" height="3" fill="#111018" opacity=".65"/>
-<!-- orelha traseira -->
-<path d="M15 5h10v7h4v17h-5v-6h-5v-8h-4z" fill="#e8dfd0"/>
-<path d="M19 8h4v16h-4zM23 20h3v7h-3z" fill="#9b634e"/>
-<path d="M17 7h3v13h-3z" fill="#fff8e9"/>
-<!-- orelha dianteira -->
-<path d="M34 2h12v6h4v21h-5v-5h-6v-8h-5z" fill="#eee7d9"/>
-<path d="M39 6h4v16h-4zM43 20h4v7h-4z" fill="#a56e54"/>
-<path d="M36 5h3v13h-3z" fill="#fff9ed"/>
-<!-- cabeça e juba -->
-<path d="M13 24h6v-5h8v-4h15v4h8v6h5v15h-4v8h-8v4H23v-4h-7v-7h-4z" fill="#e9e2d4"/>
-<path d="M16 25h6v-4h7v-4h12v4h7v5h5v12h-4v7h-7v4H24v-4h-7v-7h-3z" fill="#f5efe2"/>
-<!-- manchas características -->
-<path d="M17 25h8v-4h8v5h-4v7h-7v5h-6v-7h-3v-4h4z" fill="#a9775b"/>
-<path d="M37 20h8v4h5v8h-5v5h-7v-5h-4v-7h3z" fill="#9d6b51"/>
-<path d="M19 25h5v5h-5zM40 23h5v5h-5z" fill="#c18d6d"/>
-<!-- focinho -->
-<path d="M24 35h17v7h-5v4H27v-4h-4v-5h1z" fill="#f4eadb"/>
-<rect x="27" y="34" width="3" height="3" fill="#17191d"/>
-<rect x="39" y="34" width="3" height="3" fill="#17191d"/>
-<rect x="32" y="41" width="5" height="3" fill="#5c433b"/>
-<rect x="30" y="44" width="8" height="2" fill="#c99a83"/>
-<!-- tufos laterais -->
-<path d="M12 32h4v7h-3v6h-3v-9h2zM49 34h5v8h-3v5h-4v-7h2z" fill="#e9e2d4"/>
-<!-- pescoço e roupa -->
-<path d="M24 49h18v6h7v9H16v-8h8z" fill="#4b2934"/>
-<path d="M20 52h8v5h-5v8h-5v-7h2z" fill="#7c3446"/>
-<path d="M40 51h6v7h5v8h-7v-6h-5z" fill="#682b3b"/>
-<!-- capa vinho com dobras -->
-<path d="M19 54h27l5 5-3 10H14l2-9z" fill="#742b3c"/>
-<path d="M18 59h8v10h-9zM29 56h6v13h-6zM40 57h7v12h-7z" fill="#8d3a4b"/>
-<path d="M17 66h7v3h-8zM31 67h5v2h-5zM42 66h7v3h-8z" fill="#4a202d"/>
-<path d="M23 54h4v8h-4zM37 54h3v8h-3z" fill="#b65b60"/>
-<!-- cinto e fivela -->
-<rect x="19" y="62" width="27" height="3" fill="#33252a"/>
-<rect x="30" y="61" width="7" height="5" fill="#c49a5d"/>
-<rect x="32" y="62" width="3" height="3" fill="#f0d18a"/>
-<!-- botas -->
-<path d="M19 67h9v3H16v-2h3zM39 67h9v3h-12v-2h3z" fill="#30252a"/>
-<rect x="17" y="69" width="11" height="2" fill="#15141a"/>
-<rect x="38" y="69" width="11" height="2" fill="#15141a"/>
-<!-- espada e guarda -->
-<path d="M53 35h3v25h-3z" fill="#aebfc5"/>
-<path d="M54 34h2v24h-2z" fill="#edf4ed"/>
-<rect x="49" y="57" width="11" height="3" fill="#b88b50"/>
-<rect x="53" y="60" width="3" height="7" fill="#55352c"/>
-<rect x="52" y="67" width="5" height="2" fill="#c49a5d"/>
-<!-- brilho e detalhes -->
-<rect x="21" y="27" width="3" height="2" fill="#e4b28a"/>
-<rect x="42" y="25" width="3" height="2" fill="#d9a17d"/>
-<rect x="25" y="51" width="3" height="2" fill="#d9a15b"/>
-<rect x="45" y="59" width="2" height="5" fill="#c76b70"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="96" viewBox="0 0 80 96" shape-rendering="crispEdges">
+<rect width="80" height="96" fill="none"/>
+<!-- ground shadow -->
+<path d="M14 89H65V93H14Z" fill="#090d15" opacity=".72"/><path d="M21 87H59V90H21Z" fill="#171b24"/>
+<!-- back ear -->
+<path d="M17 5H29V10H33V31H29V38H23V29H18V18H14V10H17Z" fill="#eee6d8"/>
+<path d="M20 10H27V29H24V33H21V25H18V15H20Z" fill="#a66f56"/>
+<path d="M17 9H20V22H17Z" fill="#fff9ed"/>
+<!-- front ear -->
+<path d="M43 2H58V8H63V15H66V35H60V41H53V32H48V22H43Z" fill="#f0e9dc"/>
+<path d="M49 8H57V28H60V34H55V29H50V20H47V11H49Z" fill="#a36a52"/>
+<path d="M46 7H50V22H47V16H45Z" fill="#fff9ec"/>
+<!-- fur silhouette -->
+<path d="M13 31H18V25H23V20H31V17H44V20H55V24H62V30H67V40H64V49H59V56H53V61H27V58H20V53H15V46H11V37H13Z" fill="#cfc8bb"/>
+<path d="M16 32H21V27H26V23H33V21H44V23H54V27H60V33H64V41H60V48H56V53H50V57H29V54H23V50H18V44H14V37H16Z" fill="#f4eee2"/>
+<!-- fur tufts -->
+<path d="M12 37H16V45H12ZM17 49H22V55H18ZM57 50H62V57H57ZM62 40H67V47H63Z" fill="#e7dfd1"/>
+<path d="M18 27H22V31H18ZM28 20H33V24H28ZM52 23H57V28H52Z" fill="#fff8ed"/>
+<!-- face markings -->
+<path d="M17 31H26V27H35V31H31V39H26V45H19V41H15V35H17Z" fill="#a87559"/>
+<path d="M43 25H53V29H60V37H56V43H48V39H43V33H39V28H43Z" fill="#98664f"/>
+<path d="M20 31H26V35H22V40H18V35H20Z" fill="#bd8a6a"/>
+<path d="M47 28H53V32H57V37H52V34H47Z" fill="#c08b6a"/>
+<!-- cheeks and muzzle -->
+<path d="M26 40H52V46H48V52H30V49H25V45H22V42H26Z" fill="#fff7e9"/>
+<path d="M28 43H39V49H31V47H27Z M41 43H50V47H45V49H41Z" fill="#e6d9c9"/>
+<rect x="29" y="37" width="4" height="4" fill="#151820"/><rect x="49" y="37" width="4" height="4" fill="#151820"/>
+<rect x="30" y="37" width="2" height="2" fill="#fff4dc"/><rect x="50" y="37" width="2" height="2" fill="#fff4dc"/>
+<path d="M37 47H44V50H41V52H38V50H35V48H37Z" fill="#5d4038"/>
+<path d="M36 53H45" stroke="#9b6d5b" stroke-width="2"/>
+<!-- neck and tunic -->
+<path d="M29 56H49V61H57V69H23V62H29Z" fill="#4a2935"/>
+<path d="M24 62H34V68H29V80H19V69H24Z" fill="#7e3548"/>
+<path d="M47 60H54V66H60V81H51V72H46Z" fill="#652b3b"/>
+<!-- cape silhouette -->
+<path d="M23 61H54L61 68L57 88H17L15 75L19 66Z" fill="#6e293b"/>
+<path d="M21 68H29V86H17L18 74Z" fill="#913d50"/>
+<path d="M32 64H39V88H31Z" fill="#843448"/>
+<path d="M43 64H50V86H43Z" fill="#8f394c"/>
+<path d="M52 69H58L55 87H50Z" fill="#592433"/>
+<path d="M23 66H27V77H23ZM35 65H38V81H35ZM46 66H49V79H46Z" fill="#b75b62"/>
+<path d="M18 84H28V88H17ZM31 85H40V89H30ZM45 84H56V88H44Z" fill="#4b202d"/>
+<!-- belt and buckle -->
+<path d="M20 77H57V82H20Z" fill="#30242a"/><path d="M34 76H43V84H34Z" fill="#c39a5d"/><path d="M36 78H41V82H36Z" fill="#f0d18a"/>
+<!-- boots -->
+<path d="M21 86H31V91H14V88H21ZM45 86H55V89H64V92H43V89H45Z" fill="#34272a"/>
+<path d="M15 91H32V93H14ZM43 91H64V93H42Z" fill="#15151b"/>
+<path d="M22 86H28V89H22ZM48 86H54V89H48Z" fill="#76513c"/>
+<!-- sword hilt and blade -->
+<path d="M65 34H68V71H65Z" fill="#9caeb9"/><path d="M66 33H68V67H66Z" fill="#eef3e8"/>
+<path d="M63 35H65V62H63Z" fill="#6f8795"/>
+<path d="M60 66H73V70H60Z" fill="#c39a5d"/><path d="M65 70H69V80H65Z" fill="#53372e"/><path d="M63 79H71V82H63Z" fill="#d0a65f"/>
+<!-- tiny stitching and highlights -->
+<path d="M25 59H29V62H25ZM47 58H50V61H47Z" fill="#d7a96c"/>
+<path d="M20 72H23V80H20ZM53 73H56V81H53Z" fill="#c56c70"/>
+<rect x="24" y="29" width="3" height="2" fill="#e9b38c"/><rect x="52" y="30" width="3" height="2" fill="#dca17e"/>
 </svg>
