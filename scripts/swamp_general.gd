@@ -11,6 +11,7 @@ var state := "stalk"
 var timer := 0.8
 var facing := -1
 var damage_cooldown := 0.0
+var spore_lanes: Array[Vector2] = []
 var defeated := false
 var visual_clock := 0.0
 var sprite: Sprite2D
@@ -45,15 +46,22 @@ func _physics_process(delta: float) -> void:
 		"spore_windup":
 			velocity.x = 0.0
 			if timer <= 0.0:
+				var predicted_x := clampf(player.global_position.x - global_position.x, -230.0, 230.0)
+				spore_lanes = [Vector2(predicted_x, 8.0), Vector2(predicted_x - 72.0, 8.0), Vector2(predicted_x + 72.0, 8.0)]
 				state = "spore_burst"
 				timer = 0.65
 		"spore_burst":
 			velocity.x = 0.0
-			if absf(dx) < 175.0 and absf(player.global_position.y - global_position.y) <= 72.0 and damage_cooldown <= 0.0:
-				if player.has_method("take_damage"):
-					player.take_damage(19)
-				damage_cooldown = 1.0
+			var player_local := to_local(player.global_position)
+			if absf(player_local.y - 8.0) <= 72.0 and damage_cooldown <= 0.0:
+				for lane in spore_lanes:
+					if absf(player_local.x - lane.x) <= 34.0:
+						if player.has_method("take_damage"):
+							player.take_damage(19)
+						damage_cooldown = 1.0
+						break
 			if timer <= 0.0:
+				spore_lanes.clear()
 				state = "rush_windup"
 				timer = 0.7
 		"rush_windup":
@@ -132,8 +140,10 @@ func _draw() -> void:
 		draw_circle(Vector2(0, -82), 25.0 * pulse, Color(0.55, 0.78, 0.43, 0.28))
 		draw_arc(Vector2(0, -20), 38.0, PI, TAU, 24, Color("#b8c77c"), 2.5)
 	elif state == "spore_burst":
-		draw_circle(Vector2(0, 8), 80, Color(0.57, 0.78, 0.39, 0.23))
-		draw_arc(Vector2(0, 8), 78.0, 0.0, TAU, 32, Color(0.72, 0.9, 0.48, 0.55), 3.0)
+		for lane in spore_lanes:
+			draw_circle(lane, 34.0, Color(0.57, 0.78, 0.39, 0.23))
+			draw_arc(lane, 34.0, 0.0, TAU, 24, Color(0.72, 0.9, 0.48, 0.72), 3.0)
+			draw_circle(lane + Vector2(0, -8), 8.0, Color(0.8, 0.92, 0.52, 0.5))
 	elif state == "rush_windup":
 		draw_rect(Rect2(-22, -82, 44, 5), Color("#e5c36d"))
 		draw_line(Vector2(facing * 18, -30), Vector2(facing * 90, -30), Color("#d4b65e"), 3.0)
