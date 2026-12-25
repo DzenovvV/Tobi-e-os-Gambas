@@ -258,6 +258,7 @@ func _perform_attack() -> void:
 	query.transform = Transform2D(0.0, global_position + Vector2(facing * reach, -14))
 	query.collision_mask = 2
 	query.exclude = [get_rid()]
+	var landed_hit := false
 	for hit in space.intersect_shape(query, 12):
 		var target = hit.collider
 		if target.has_method("take_damage") and not attack_hit_targets.has(target.get_rid()):
@@ -266,6 +267,9 @@ func _perform_attack() -> void:
 			var weapon_damage := int(weapon.get("damage", 15))
 			var kind_bonus := 5 if weapon_kind == "axe" and combo_stage == 3 else 0
 			target.take_damage(GameState.get_total_strength() + weapon_damage + combo_bonus + kind_bonus)
+			if not landed_hit:
+				_trigger_camera_shake(1.7 if combo_stage < 3 else 2.6, 0.075 if combo_stage < 3 else 0.11)
+				landed_hit = true
 
 func _cast_magic() -> void:
 	if magic_cooldown > 0.0 or not GameState.spend_mp(12):
