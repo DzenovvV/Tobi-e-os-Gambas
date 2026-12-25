@@ -9,7 +9,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Inventário, armas, armaduras, relíquias, XP, moedas e magia.
 - [x] Missão de Laika, arena secreta de Gagongo e recorde de ondas.
 - [x] Salvamento com validação, versionamento e proteção contra sobrescrita incompatível.
-- [x] Combate com combo, esquiva, magia, telegráficos e feedback de impacto.
+- [x] Combate com combo, esquiva, magia, telegráficos e feedback de impacto. Tornar explícita e testável a janela ativa do golpe do Tobi: antecipação e recuperação não causam dano, apenas o intervalo central da animação consulta colisões.
 - [x] Mapa ilustrado com regiões, exploração e marcadores de chefes.
 - [x] Teste headless de integridade e carregamento das oito cenas de campanha.
 - [x] Checkpoint persistente: região e posição do último santuário, retomada de sessão e retorno após derrota, preservando posições de chegada dos portais.
