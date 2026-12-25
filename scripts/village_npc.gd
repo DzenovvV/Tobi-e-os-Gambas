@@ -13,7 +13,8 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	dialogue.visible = false
-	GameState.quest_changed.connect(_on_quest_changed)
+	if not quest_id.is_empty():
+		GameState.quest_changed.connect(_on_quest_changed)
 
 func _process(delta: float) -> void:
 	if message_time > 0.0:
@@ -24,18 +25,21 @@ func _process(delta: float) -> void:
 		_interact()
 
 func _interact() -> void:
+	if quest_id.is_empty():
+		_show_message(npc_name + ": " + greeting)
+		return
 	var state: String = GameState.get_quest_state(quest_id)
 	if state == "not_started":
 		GameState.start_quest(quest_id)
-		_show_message("Laika: " + greeting + "\nDerrote 3 gambás na Floresta Sombria e volte aqui.")
+		_show_message(npc_name + ": " + greeting + "\nDerrote 3 gambás na Floresta Sombria e volte aqui.")
 	elif state == "active":
 		var progress: int = GameState.get_quest_progress(quest_id)
-		_show_message("Laika: Você já derrotou %d de 3 gambás. Continue protegendo a trilha." % progress)
+		_show_message(npc_name + ": Você já derrotou %d de 3 gambás. Continue protegendo a trilha." % progress)
 	elif state == "ready":
 		GameState.complete_quest(quest_id)
-		_show_message("Laika: Excelente trabalho, Tobi! A vila está em dívida com você.")
+		_show_message(npc_name + ": Excelente trabalho, Tobi! A vila está em dívida com você.")
 	else:
-		_show_message("Laika: Obrigada por ajudar a proteger nossa vila.")
+		_show_message(npc_name + ": Obrigada por ajudar a proteger nossa vila.")
 
 func _show_message(message: String) -> void:
 	dialogue_label.text = message
@@ -54,4 +58,4 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _on_quest_changed(_quest_id: String) -> void:
 	if _quest_id == quest_id and player_nearby:
-		_show_message("Laika: " + GameState.get_quest_status_text(quest_id))
+		_show_message(npc_name + ": " + GameState.get_quest_status_text(quest_id))
