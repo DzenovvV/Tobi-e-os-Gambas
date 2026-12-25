@@ -497,6 +497,7 @@ func _validated_region_flags(raw_flags: Variant) -> Dictionary:
 	return result
 
 func load_game() -> bool:
+	save_blocked = false
 	var config := ConfigFile.new()
 	var load_error := config.load("user://tobi_save.cfg")
 	if load_error != OK:
