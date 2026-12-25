@@ -61,6 +61,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	queue_redraw()
 
+func get_boss_health_data() -> Dictionary:
+	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
+
 func take_damage(amount: int) -> void:
 	if defeated:
 		return
