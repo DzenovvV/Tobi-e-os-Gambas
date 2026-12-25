@@ -122,6 +122,35 @@ func _initialize() -> void:
 			failures.append("floor art theme assignment: " + floor_scene_path)
 		floor_root.free()
 
+	var landmark_file := FileAccess.open("res://scripts/region_landmarks.gd", FileAccess.READ)
+	if landmark_file == null:
+		failures.append("regional landmark renderer resource")
+	else:
+		var landmark_source := landmark_file.get_as_text()
+		for landmark_feature in ["func _draw_village()", "func _draw_forest()", "func _draw_mountains()", "func _draw_manor()", "func _draw_swamp()", "func _draw_fortress()", "func _draw_sanctum()"]:
+			if not landmark_source.contains(landmark_feature):
+				failures.append("regional landmark feature: " + landmark_feature)
+		landmark_file.close()
+	var landmark_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for landmark_scene_path in landmark_expectations:
+		var landmark_scene := load(landmark_scene_path) as PackedScene
+		if landmark_scene == null:
+			failures.append("landmark scene load: " + landmark_scene_path)
+			continue
+		var landmark_root := landmark_scene.instantiate()
+		var landmark_node := landmark_root.get_node_or_null("RegionalLandmarks")
+		if landmark_node == null or landmark_node.region_kind != landmark_expectations[landmark_scene_path]:
+			failures.append("landmark theme assignment: " + landmark_scene_path)
+		landmark_root.free()
+
 	var region_scripts: Array[String] = [
 		"res://scripts/world.gd",
 		"res://scripts/forest.gd",
