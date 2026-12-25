@@ -552,10 +552,8 @@ func receive_enemy_attack(amount: int, attack_tier: int, source_position: Vector
 			velocity.x = -facing * 38.0
 			_trigger_camera_shake(3.2 if attack_tier == 1 else 4.2, 0.12)
 			_spawn_parry_impact(source_position + Vector2(0.0, -18.0), attack_tier)
-			if is_instance_valid(get_tree().get_first_node_in_group("enemies")):
-				var attacker := get_tree().get_first_node_in_group("enemies")
-				if attacker is Node2D and attacker.global_position.distance_to(source_position) < 42.0 and attacker.has_method("apply_parry_stagger"):
-					attacker.apply_parry_stagger(0.62 if attack_tier == 1 else 0.42)
+			if is_instance_valid(attacker) and attacker.has_method("apply_parry_stagger"):
+				attacker.apply_parry_stagger(0.62 if attack_tier == 1 else 0.42)
 			return
 	if bool(classification.blockable) and facing_source and shield_stamina > 0.0:
 		var cost := float(shield.get("stamina_cost", 24.0)) * float(classification.stamina_multiplier)
@@ -635,6 +633,12 @@ func _draw() -> void:
 	if landing_squash > 0.35:
 		var impact_alpha := minf(0.5, landing_squash * 0.5)
 		draw_arc(Vector2(0, -1), 13.0 + (1.0 - landing_squash) * 12.0, PI, TAU, 14, Color(0.86, 0.80, 0.68, impact_alpha), 1.5, false)
+	if parry_window_left > 0.0 or shield_flash_left > 0.0:
+		var shield_alpha := 0.92 if shield_flash_left > 0.0 else 0.56
+		var shield_center := Vector2(facing * 13.0, -31.0)
+		var shield_points := PackedVector2Array([shield_center + Vector2(-5,-13), shield_center + Vector2(6,-11), shield_center + Vector2(11,-1), shield_center + Vector2(5,13), shield_center + Vector2(-5,10), shield_center + Vector2(-10,0)])
+		draw_colored_polygon(shield_points, Color(1.0, 0.78, 0.32, shield_alpha))
+		draw_arc(shield_center, 16.0, -1.15, 1.15, 12, Color(1.0, 0.94, 0.70, shield_alpha), 2.0, true)
 	if attack_left <= 0.0:
 		return
 	var weapon: Dictionary = GameState.get_equipped_weapon_data()
