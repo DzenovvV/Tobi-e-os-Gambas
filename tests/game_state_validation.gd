@@ -282,6 +282,43 @@ func _initialize() -> void:
 	if not ResourceLoader.exists("res://scenes/manor_commander.tscn"):
 		failures.append("commander boss scene resource")
 
+	var general_art_file := FileAccess.open("res://assets/boss_general.svg", FileAccess.READ)
+	if general_art_file == null:
+		failures.append("general boss art resource")
+	else:
+		var general_art_source := general_art_file.get_as_text()
+		for art_feature in ["width=\"72\"", "height=\"72\"", "#345044", "#a8c5a0"]:
+			if not general_art_source.contains(art_feature):
+				failures.append("general boss art detail: " + art_feature)
+		general_art_file.close()
+	var general_script_file := FileAccess.open("res://scripts/swamp_general.gd", FileAccess.READ)
+	if general_script_file == null:
+		failures.append("general boss visual script")
+	else:
+		var general_source := general_script_file.get_as_text()
+		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"spore_windup\"", "draw_arc(", "visual_clock"]:
+			if not general_source.contains(visual_feature):
+				failures.append("general boss visual feature: " + visual_feature)
+		general_script_file.close()
+	var warlord_art_file := FileAccess.open("res://assets/boss_warlord.svg", FileAccess.READ)
+	if warlord_art_file == null:
+		failures.append("warlord boss art resource")
+	else:
+		var warlord_art_source := warlord_art_file.get_as_text()
+		for art_feature in ["width=\"76\"", "height=\"76\"", "#29213d", "#e0bd69"]:
+			if not warlord_art_source.contains(art_feature):
+				failures.append("warlord boss art detail: " + art_feature)
+		warlord_art_file.close()
+	var warlord_script_file := FileAccess.open("res://scripts/skunk_warlord.gd", FileAccess.READ)
+	if warlord_script_file == null:
+		failures.append("warlord boss visual script")
+	else:
+		var warlord_source := warlord_script_file.get_as_text()
+		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"slam_windup\"", "draw_arc(", "visual_clock"]:
+			if not warlord_source.contains(visual_feature):
+				failures.append("warlord boss visual feature: " + visual_feature)
+		warlord_script_file.close()
+
 	# Each boss must retain a distinct attack vocabulary; this guards against accidental copy/paste homogenization.
 	var boss_pattern_requirements := {
 		"res://scripts/forest_sergeant.gd": ["brace", "bash", "func get_boss_health_data()"],
