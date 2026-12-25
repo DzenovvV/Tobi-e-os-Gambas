@@ -17,5 +17,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Import and parse project resources
         run: godot --headless --editor --path . --quit
+      - name: Run campaign save validation tests
+        run: godot --headless --path . --script res://tests/game_state_validation.gd
       - name: Launch main scene headlessly
         run: godot --headless --path . --quit-after 20
