@@ -470,8 +470,10 @@ func load_game() -> bool:
 		inventory.append("Espada enferrujada")
 	abilities = _validated_flags(data.get("abilities", {}), ["double_jump", "dash", "shadow_step"])
 	quests = _validated_quests(data.get("quests", {}))
-	defeated_bosses.assign(_validated_string_list(data.get("defeated_bosses", []), BOSS_NAMES.size()))
-	defeated_bosses = defeated_bosses.filter(func(boss_id: String) -> bool: return BOSS_NAMES.has(boss_id))
+	defeated_bosses.clear()
+	for boss_id in _validated_string_list(data.get("defeated_bosses", []), BOSS_NAMES.size()):
+		if BOSS_NAMES.has(boss_id):
+			defeated_bosses.append(boss_id)
 	visited_regions = _validated_region_flags(data.get("visited_regions", {}))
 	best_gagongo_wave = clampi(int(data.get("best_gagongo_wave", 0)), 0, 999999)
 	game_completed = bool(data.get("game_completed", false))
