@@ -9,7 +9,8 @@ const RANKS := [
 	{"id": "lieutenant_gamba", "title": "Tenente Gambá", "region": "Montanhas Rochosas", "tier": 3},
 	{"id": "commander_gamba", "title": "Comandante Gambá", "region": "Mansão Abandonada", "tier": 4},
 	{"id": "general_gamba", "title": "General Gambá", "region": "Pântano dos Gambás", "tier": 5},
-	{"id": "warlord_gamba", "title": "Lorde dos Gambás", "region": "Fortaleza Negra", "tier": 6}
+	{"id": "warlord_gamba", "title": "Lorde dos Gambás", "region": "Fortaleza Negra", "tier": 6},
+	{"id": "exiled_rabbit", "title": "Coelho Exilado", "region": "Santuário do Exílio", "tier": 7}
 ]
 
 static func get_rank(boss_id: String) -> Dictionary:
