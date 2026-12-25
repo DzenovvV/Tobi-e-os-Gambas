@@ -1073,6 +1073,17 @@ func _initialize() -> void:
 			failures.append("architectural stair renderer remains collision-free decoration")
 		manor_root.free()
 
+
+	var manor_lighting_file := FileAccess.open("res://scripts/region_lighting.gd", FileAccess.READ)
+	if manor_lighting_file == null:
+		failures.append("manor arch lighting resource")
+	else:
+		var manor_lighting_source := manor_lighting_file.get_as_text()
+		for arch_light_anchor in ["Vector2(826.0, 174.0)", "Vector2(974.0, 174.0)"]:
+			if not manor_lighting_source.contains(arch_light_anchor):
+				failures.append("manor gallery arch light anchor: " + arch_light_anchor)
+		manor_lighting_file.close()
+
 	# Regional gothic arch frames the manor's secret gallery without adding collision.
 	var arch_script_file := FileAccess.open("res://scripts/architectural_arch_art.gd", FileAccess.READ)
 	if arch_script_file == null:
