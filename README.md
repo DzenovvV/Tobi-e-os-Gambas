@@ -115,3 +115,10 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O deslocamento da câmera retorna suavemente ao offset original, preservando o acompanhamento do personagem.
 - Arquivo alterado: `scripts/player.gd`.
 - Esta alteração foi revisada estaticamente no código; ainda precisa de execução no Godot para calibrar intensidade e confirmar o comportamento em diferentes resoluções.
+
+
+## Animação de inimigos — leitura de movimento e combate
+- Gambás comuns agora têm ciclos visuais distintos para patrulha/perseguição, antecipação do golpe, investida, recuperação e dano.
+- A locomoção recebe oscilação de passada e inclinação proporcionais à velocidade; a preparação comprime o corpo e a investida desloca o sprite para reforçar a intenção do ataque.
+- As transições são suavizadas por interpolação para evitar mudanças visuais abruptas entre estados.
+- Revisão estática do script publicada; ainda é necessário executar no Godot para validar o resultado visual, o ritmo e eventuais ajustes por sprite.
