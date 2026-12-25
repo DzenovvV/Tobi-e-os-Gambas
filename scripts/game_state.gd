@@ -150,13 +150,13 @@ func has_ability(ability_id: String) -> bool:
 
 func get_equipped_armor_data() -> Dictionary:
 	for armor_id in owned_armor:
-		if str(armor_data[armor_id]["name"]) == equipped_armor:
+		if armor_data.has(armor_id) and str(armor_data[armor_id]["name"]) == equipped_armor:
 			return armor_data[armor_id]
 	return armor_data["traveler_tunic"]
 
 func get_equipped_relic_data() -> Dictionary:
 	for relic_id in owned_relics:
-		if str(relic_data[relic_id]["name"]) == equipped_relic:
+		if relic_data.has(relic_id) and str(relic_data[relic_id]["name"]) == equipped_relic:
 			return relic_data[relic_id]
 	return relic_data["plain_brooch"]
 
@@ -224,7 +224,7 @@ func get_total_strength() -> int:
 
 func get_equipped_weapon_data() -> Dictionary:
 	for weapon_id in owned_weapons:
-		if str(weapon_data[weapon_id]["name"]) == equipped_weapon:
+		if weapon_data.has(weapon_id) and str(weapon_data[weapon_id]["name"]) == equipped_weapon:
 			return weapon_data[weapon_id]
 	return weapon_data["rusted_sword"]
 
@@ -366,6 +366,17 @@ func save_game() -> void:
 	config.set_value("save", "data", data)
 	config.save("user://tobi_save.cfg")
 
+func _validated_ids(raw_ids: Variant, catalog: Dictionary, starter_id: String) -> Array[String]:
+	var result: Array[String] = []
+	if raw_ids is Array:
+		for raw_id in raw_ids:
+			var item_id := str(raw_id)
+			if catalog.has(item_id) and not result.has(item_id):
+				result.append(item_id)
+	if not result.has(starter_id):
+		result.push_front(starter_id)
+	return result
+
 func load_game() -> bool:
 	var config := ConfigFile.new()
 	if config.load("user://tobi_save.cfg") != OK:
@@ -379,11 +390,11 @@ func load_game() -> bool:
 	current_health = int(data.get("current_health", max_health))
 	max_mp = int(data.get("max_mp", 40))
 	current_mp = int(data.get("current_mp", max_mp))
-	owned_weapons.assign(data.get("owned_weapons", ["rusted_sword"]))
+	owned_weapons.assign(_validated_ids(data.get("owned_weapons", ["rusted_sword"]), weapon_data, "rusted_sword"))
 	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
-	owned_armor.assign(data.get("owned_armor", ["traveler_tunic"]))
+	owned_armor.assign(_validated_ids(data.get("owned_armor", ["traveler_tunic"]), armor_data, "traveler_tunic"))
 	equipped_relic = str(data.get("equipped_relic", "Broche simples"))
-	owned_relics.assign(data.get("owned_relics", ["plain_brooch"]))
+	owned_relics.assign(_validated_ids(data.get("owned_relics", ["plain_brooch"]), relic_data, "plain_brooch"))
 	strength = int(data.get("strength", 10))
 	defense = int(data.get("defense", 0))
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
