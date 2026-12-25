@@ -13,6 +13,7 @@ var facing := -1
 var cooldown := 0.0
 var defeated := false
 var phase := 1
+var feint_has_hit := false
 var visual_clock := 0.0
 var sprite: Sprite2D
 
@@ -75,7 +76,27 @@ func _physics_process(delta: float) -> void:
 		"recover":
 			velocity.x = move_toward(velocity.x, 0.0, 500.0 * delta)
 			if timer <= 0.0:
-				state = "advance"
+				if phase == 2:
+					state = "feint_windup"
+					timer = 0.62
+					feint_has_hit = false
+				else:
+					state = "advance"
+		"feint_windup":
+			velocity.x = 0.0
+			if timer <= 0.0:
+				state = "feint_dash"
+				timer = 0.42
+		"feint_dash":
+			velocity.x = facing * 360.0
+			if not feint_has_hit and absf(dx) <= 38.0 and absf(player.global_position.y - global_position.y) <= 48.0:
+				if player.has_method("take_damage"):
+					player.take_damage(28)
+				feint_has_hit = true
+			if timer <= 0.0:
+				state = "recover"
+				timer = 0.7
+				velocity.x = 0.0
 	move_and_slide()
 	_update_boss_visual(delta)
 	queue_redraw()
@@ -104,6 +125,12 @@ func _update_boss_visual(delta: float) -> void:
 			target_scale = Vector2(1.9, 1.18) * size_factor
 		"recover":
 			target_scale = Vector2(1.4, 1.68) * size_factor
+		"feint_windup":
+			target_scale = Vector2(1.88, 1.18) * size_factor
+			target_position.x = -facing * 5.0
+		"feint_dash":
+			target_scale = Vector2(1.95, 1.12) * size_factor
+			target_position.x = facing * 4.0
 	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 10.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 9.0))
 
@@ -143,6 +170,13 @@ func _draw() -> void:
 		var pulse := 1.0 + sin(visual_clock * 14.0) * 0.12
 		draw_arc(Vector2(0, -35), 34.0 * pulse, PI, TAU, 24, Color("#f4d27a"), 3.0)
 		draw_line(Vector2(facing * 12, -40), Vector2(facing * 86, -40), Color("#d6b76a"), 3.0)
+	elif state == "feint_windup":
+		var feint_pulse := 0.7 + sin(visual_clock * 18.0) * 0.2
+		draw_arc(Vector2(0, -35), 43.0, PI, TAU, 28, Color(1.0, 0.78, 0.42, feint_pulse), 3.0)
+		draw_line(Vector2(facing * 15, -38), Vector2(facing * 105, -38), Color(1.0, 0.62, 0.32, feint_pulse), 3.0)
+	elif state == "feint_dash":
+		draw_line(Vector2(-facing * 35, -18), Vector2(facing * 68, -18), Color("#f4c77b"), 4.0)
+		draw_line(Vector2(-facing * 25, -28), Vector2(facing * 55, -28), Color(0.95, 0.55, 0.35, 0.72), 2.0)
 	elif state == "slam_windup":
 		draw_circle(Vector2(0, -92), 25, Color(0.88, 0.55, 0.28, 0.32))
 		draw_arc(Vector2(0, 10), 92.0, PI, TAU, 28, Color("#d6b76a"), 3.0)
