@@ -40,17 +40,19 @@ func _physics_process(delta: float) -> void:
 
 	var player := get_tree().get_first_node_in_group("player") as CharacterBody2D
 	var distance := INF
+	var vertical_distance := INF
 	if is_instance_valid(player):
 		distance = player.global_position.x - global_position.x
+		vertical_distance = absf(player.global_position.y - global_position.y)
 
 	match state:
 		State.PATROL:
 			_patrol()
-			if is_instance_valid(player) and absf(distance) <= DETECT_RANGE:
+			if is_instance_valid(player) and absf(distance) <= DETECT_RANGE and vertical_distance <= 72.0:
 				direction = 1 if distance > 0.0 else -1
 				state = State.CHASE
 		State.CHASE:
-			if not is_instance_valid(player) or absf(distance) > DETECT_RANGE * 1.45:
+			if not is_instance_valid(player) or absf(distance) > DETECT_RANGE * 1.45 or vertical_distance > 96.0:
 				state = State.PATROL
 			elif absf(distance) <= STRIKE_RANGE and attack_cooldown <= 0.0:
 				direction = 1 if distance > 0.0 else -1
@@ -88,6 +90,7 @@ func _physics_process(delta: float) -> void:
 		knockback = knockback.move_toward(Vector2.ZERO, 600.0 * delta)
 	move_and_slide()
 	_update_visual(delta)
+	queue_redraw()
 
 func _patrol() -> void:
 	if global_position.x < patrol_origin - patrol_limit:
@@ -139,3 +142,10 @@ func take_damage(amount: int) -> void:
 		GameState.add_experience(35)
 		GameState.add_coins(8)
 		queue_free()
+
+func _draw() -> void:
+	if state == State.WINDUP:
+		var pulse := 0.65 + sin(Time.get_ticks_msec() * 0.025) * 0.25
+		var origin := Vector2(direction * 10.0, -19.0)
+		draw_arc(origin, 13.0, -0.85, 0.85, 12, Color(1.0, 0.72, 0.32, pulse), 2.0, true)
+		draw_line(origin, origin + Vector2(direction * 23.0, 0), Color(1.0, 0.42, 0.28, pulse), 2.0)
