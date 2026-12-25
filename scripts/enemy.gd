@@ -29,6 +29,7 @@ var state_timer := 0.0
 var attack_cooldown := 0.0
 var knockback := Vector2.ZERO
 var hurt_flash := 0.0
+var hit_stop_left := 0.0
 var patrol_origin := 0.0
 var patrol_limit := 88.0
 var attack_has_hit := false
@@ -52,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	state_timer = maxf(0.0, state_timer - delta)
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	hurt_flash = maxf(0.0, hurt_flash - delta)
+	hit_stop_left = maxf(0.0, hit_stop_left - delta)
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
@@ -61,6 +63,13 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(player):
 		distance = player.global_position.x - global_position.x
 		vertical_distance = absf(player.global_position.y - global_position.y)
+
+	if hit_stop_left > 0.0:
+		velocity.x = move_toward(velocity.x, 0.0, 420.0 * delta)
+		move_and_slide()
+		_update_visual(delta)
+		queue_redraw()
+		return
 
 	match state:
 		State.PATROL:
@@ -207,7 +216,8 @@ func take_damage(amount: int) -> void:
 	var applied_damage := calculate_received_damage(amount, archetype, direction, attacker_delta_x)
 	health -= applied_damage
 	DAMAGE_NUMBER.spawn(self, applied_damage)
-	hurt_flash = 0.12
+	hurt_flash = 0.14
+	hit_stop_left = 0.055 if archetype == Archetype.GUARD else 0.04
 	state = State.HURT
 	state_timer = 0.16
 	knockback = Vector2(-direction * 92.0, -35.0)
