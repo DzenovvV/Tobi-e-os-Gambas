@@ -56,6 +56,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Estender a base visual do afloramento até a borda da crista inferior, eliminando a fresta aparente entre as formações; cobrir o alcance da rocha com uma verificação geométrica.
 - [x] Criar pistas ambientais de quartzo em três alturas da subida, conduzindo visualmente do primeiro patamar à crista e ao afloramento celeste sem alterar colisões; adicionar regressão para posições, função de desenho e brilho.
 - [x] Corrigir a composição de camadas das Montanhas: remover o retângulo opaco que ocultava o céu regional e posicionar as silhuetas atrás da arquitetura, dos marcos, da iluminação e do piso; adicionar regressão para a ordem visual.
+- [x] Validar matematicamente a cadeia de plataformas das Montanhas contra a largura real de colisão de Tobi e o alcance do salto simples/duplo, verificando lacunas horizontais e altura dos degraus.
 - [x] Acrescentar dois focos frios de luz ambiental nos patamares superiores, reforçando a leitura de profundidade e a descoberta do afloramento sem iluminar excessivamente a rota; verificar os pontos de luz em regressão.
 - [ ] Expandir os tilesets para plataformas elevadas, escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
