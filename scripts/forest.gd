@@ -29,3 +29,7 @@ func _draw() -> void:
 	for x in range(0, 1800, 32):
 		draw_rect(Rect2(x, 310, 28, 5), Color("#40513a"))
 		draw_rect(Rect2(x + 7, 324, 13, 3), Color("#17221d"))
+
+
+func _ready() -> void:
+	GameState.visit_region("DarkForest")
