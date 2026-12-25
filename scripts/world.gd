@@ -8,11 +8,13 @@ var ambience_time := 0.0
 func _ready() -> void:
 	# On a fresh launch, resume at the last shrine instead of always restarting
 	# the campaign from the village.
-	if GameState.checkpoint_scene_path != scene_file_path:
+	var has_arrival_spawn := GameState.pending_transition_spawn.x >= 0.0 and GameState.pending_transition_spawn.y >= 0.0
+	if not has_arrival_spawn and GameState.checkpoint_scene_path != scene_file_path:
 		GameState.set_transition_spawn(GameState.checkpoint_position)
 		get_tree().call_deferred("change_scene_to_file", GameState.checkpoint_scene_path)
 		return
-	GameState.set_transition_spawn(GameState.checkpoint_position)
+	if not has_arrival_spawn:
+		GameState.set_transition_spawn(GameState.checkpoint_position)
 	GameState.visit_region("World")
 	$Player.add_to_group("player")
 	$Player.position = GameState.consume_transition_spawn($Player.position)
