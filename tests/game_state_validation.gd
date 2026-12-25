@@ -979,9 +979,9 @@ func _initialize() -> void:
 		var archive_player := archive_root.get_node_or_null("Player")
 		var archive_return := archive_root.get_node_or_null("ReturnDoor")
 		var archive_cache := archive_root.get_node_or_null("ArchiveCache") as Area2D
-		if archive_player == null or archive_return == null or archive_return.target_scene != "res://scenes/manor.tscn":
+		if archive_player == null or archive_return == null or str(archive_return.get("target_scene")) != "res://scenes/manor.tscn":
 			failures.append("manor archive player and return route")
-		if archive_cache == null or archive_cache.secret_id != "manor_archive_cache" or archive_cache.required_ability != "manor_seal" or archive_cache.coin_reward != 180 or archive_cache.experience_reward != 220:
+		if archive_cache == null or str(archive_cache.get("secret_id")) != "manor_archive_cache" or str(archive_cache.get("required_ability")) != "manor_seal" or int(archive_cache.get("coin_reward")) != 180 or int(archive_cache.get("experience_reward")) != 220:
 			failures.append("manor archive cache progression and reward")
 		archive_root.free()
 	var manor_archive_door_scene := load("res://scenes/manor.tscn") as PackedScene
