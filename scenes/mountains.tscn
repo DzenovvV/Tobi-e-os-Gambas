@@ -46,4 +46,10 @@ locked_message = "A entrada da Mansão está bloqueada. Derrote o Tenente Gambá
 position = Vector2(690, 278)
 pickup_type = "armor"
 item_id = "ranger_vest"
+[node name="SkywardRelic" parent="." instance=ExtResource("7_pickup")]
+position = Vector2(1120, 240)
+pickup_type = "ability"
+item_id = "double_jump"
+item_name = "Salto Duplo"
+
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
