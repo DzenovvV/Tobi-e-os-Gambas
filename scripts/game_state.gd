@@ -60,6 +60,11 @@ const REGION_NAMES := {
 	"RabbitSanctum": "Santuário do Exílio",
 	"GagongoForest": "Floresta Gagongo"
 }
+const ABILITY_IDS: Array[String] = [
+	"double_jump", "dash", "shadow_step",
+	"sergeant_badge", "forest_crest", "mountain_breaker",
+	"manor_seal", "swamp_ward", "warlord_crest"
+]
 const BOSS_NAMES := {
 	"sergeant_gamba": "Sargento Gambá",
 	"captain_gamba": "Capitão Gambá",
@@ -138,7 +143,7 @@ func spend_coins(amount: int) -> bool:
 	return true
 
 func unlock_ability(ability_id: String) -> void:
-	if abilities.get(ability_id, false):
+	if not ABILITY_IDS.has(ability_id) or abilities.get(ability_id, false):
 		return
 	abilities[ability_id] = true
 	ability_unlocked.emit(ability_id)
@@ -468,7 +473,7 @@ func load_game() -> bool:
 	inventory.assign(_validated_string_list(data.get("inventory", ["Espada enferrujada"])))
 	if inventory.is_empty():
 		inventory.append("Espada enferrujada")
-	abilities = _validated_flags(data.get("abilities", {}), ["double_jump", "dash", "shadow_step"])
+	abilities = _validated_flags(data.get("abilities", {}), ABILITY_IDS)
 	quests = _validated_quests(data.get("quests", {}))
 	defeated_bosses.clear()
 	for boss_id in _validated_string_list(data.get("defeated_bosses", []), BOSS_NAMES.size()):
