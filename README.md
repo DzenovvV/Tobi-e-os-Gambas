@@ -219,3 +219,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Recompensas de combate — espólios
 - Gambás comuns agora podem deixar pequenos espólios ao serem derrotados: moedas, recuperação de vida ou magia.
 - A chance é distribuída em uma tabela simples e os valores são moderados, preservando as recompensas fixas de XP/moedas e evitando transformar cada combate em uma chuva de itens.
+
+## Leitura visual dos coletáveis
+- Armas, armaduras, relíquias e habilidades agora têm silhuetas e paletas próprias no chão, em vez de compartilharem o mesmo quadrado genérico.
+- Moedas, vida, experiência e magia mantêm suas identidades visuais; o objetivo é reconhecer o tipo de recompensa antes de recolhê-la.
