@@ -333,7 +333,15 @@ func take_damage(amount: int) -> void:
 	if health == 0:
 		GameState.current_health = GameState.get_effective_max_health()
 		GameState.save_game()
-		get_tree().reload_current_scene()
+		GameState.set_transition_spawn(GameState.checkpoint_position)
+		var current_scene := get_tree().current_scene
+		if current_scene != null and current_scene.scene_file_path == GameState.checkpoint_scene_path:
+			get_tree().reload_current_scene()
+		else:
+			var scene_change := get_tree().change_scene_to_file(GameState.checkpoint_scene_path)
+			if scene_change != OK:
+				GameState.consume_transition_spawn(GameState.checkpoint_position)
+				get_tree().reload_current_scene()
 
 func _draw() -> void:
 	# Small ground particles make acceleration, landing and dodge feel physical.
