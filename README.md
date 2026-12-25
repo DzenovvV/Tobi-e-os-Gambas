@@ -254,3 +254,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O menu oferece continuar a exploração ou retornar ao último santuário ativado.
 - O painel continua processando entradas enquanto a árvore do jogo está pausada, evitando um menu que não possa ser fechado.
 - A suíte de regressão verifica a presença do menu, seu modo de processamento e a ação de retorno ao checkpoint.
+
+
+## Diário de pausa e arena de Gagongo
+- ESC abre o diário de pausa com nível, vida, moedas, arma, armadura, relíquia, habilidades de movimento, chefes derrotados e estado da missão de Laika.
+- A arena de Gagongo exibe o recorde pessoal persistente junto da onda atual e uma contagem regressiva durante o intervalo entre duelos.
+- A cada cinco ondas, o bônus de marco é informado no intervalo; o recorde só é atualizado após a onda ser vencida.
