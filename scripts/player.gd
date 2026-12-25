@@ -8,6 +8,7 @@ const GRAVITY := 900.0
 const DODGE_SPEED := 360.0
 const DODGE_TIME := 0.20
 const ATTACK_TIME := 0.19
+const MAGIC_PROJECTILE := preload("res://scenes/magic_projectile.tscn")
 const JUMP_BUFFER_TIME := 0.13
 const COYOTE_TIME := 0.11
 const ATTACK_BUFFER_TIME := 0.16
@@ -28,6 +29,7 @@ var combo_stage := 0
 var combo_window_left := 0.0
 var attack_hit_targets: Array[RID] = []
 var base_sprite_scale := Vector2.ONE
+var magic_cooldown := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -45,6 +47,7 @@ func _ready() -> void:
 	_register_key_action("dodge", KEY_SHIFT)
 	_register_key_action("attack", KEY_J)
 	_register_key_action("interact", KEY_E)
+	_register_key_action("subweapon", KEY_K)
 
 func _register_key_action(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -87,6 +90,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	magic_cooldown = maxf(0.0, magic_cooldown - delta)
 	invulnerable_left = maxf(0.0, invulnerable_left - delta)
 	attack_left = maxf(0.0, attack_left - delta)
 	combo_window_left = maxf(0.0, combo_window_left - delta)
@@ -120,6 +124,8 @@ func _physics_process(delta: float) -> void:
 		dodge_left = DODGE_TIME
 		invulnerable_left = DODGE_TIME + 0.08
 
+	if Input.is_action_just_pressed("subweapon"):
+		_cast_magic()
 	if Input.is_action_just_pressed("attack"):
 		attack_buffer_left = ATTACK_BUFFER_TIME
 	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0:
@@ -127,7 +133,8 @@ func _physics_process(delta: float) -> void:
 		combo_stage = (combo_stage % 3) + 1 if combo_window_left > 0.0 else 1
 		combo_window_left = 0.62
 		attack_left = ATTACK_TIME
-		attack_cooldown = 0.24 if combo_stage == 3 else 0.19
+		var weapon: Dictionary = GameState.get_equipped_weapon_data()
+		attack_cooldown = float(weapon.get("speed", 0.19)) * (1.35 if combo_stage == 3 else 1.0)
 		attack_hit_targets.clear()
 		_perform_attack()
 
@@ -143,8 +150,10 @@ func _perform_attack() -> void:
 	var space := get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
 	var shape := RectangleShape2D.new()
-	var reach := 27.0 + float(combo_stage) * 4.0
-	shape.size = Vector2(38.0 + float(combo_stage) * 5.0, 27.0 + float(combo_stage) * 2.0)
+	var weapon: Dictionary = GameState.get_equipped_weapon_data()
+	var weapon_reach := float(weapon.get("reach", 30.0))
+	var reach := weapon_reach + float(combo_stage) * 3.0
+	shape.size = Vector2(weapon_reach * 1.45 + float(combo_stage) * 4.0, 27.0 + float(combo_stage) * 2.0)
 	query.shape = shape
 	query.transform = Transform2D(0.0, global_position + Vector2(facing * reach, -14))
 	query.collision_mask = 2
@@ -154,7 +163,19 @@ func _perform_attack() -> void:
 		if target.has_method("take_damage") and not attack_hit_targets.has(target.get_rid()):
 			attack_hit_targets.append(target.get_rid())
 			var combo_bonus := 0 if combo_stage == 1 else (5 if combo_stage == 2 else 12)
-			target.take_damage(GameState.strength + 15 + combo_bonus)
+			var weapon_damage := int(weapon.get("damage", 15))
+			var kind_bonus := 5 if str(weapon.get("kind", "sword")) == "axe" and combo_stage == 3 else 0
+			target.take_damage(GameState.strength + weapon_damage + combo_bonus + kind_bonus)
+
+func _cast_magic() -> void:
+	if magic_cooldown > 0.0 or not GameState.spend_mp(12):
+		return
+	magic_cooldown = 0.48
+	var projectile = MAGIC_PROJECTILE.instantiate()
+	projectile.direction = facing
+	projectile.damage = GameState.strength + 24
+	get_tree().current_scene.add_child(projectile)
+	projectile.global_position = global_position + Vector2(facing * 18.0, -17.0)
 
 func take_damage(amount: int) -> void:
 	if invulnerable_left > 0.0:
