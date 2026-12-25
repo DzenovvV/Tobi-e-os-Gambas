@@ -1103,6 +1103,26 @@ func _initialize() -> void:
 			failures.append("architectural arch renderer remains collision-free decoration")
 		arch_root.free()
 
+
+	# Manor mid-ground wall bays add depth while remaining decorative and collision-free.
+	var depth_script_file := FileAccess.open("res://scripts/architectural_depth_art.gd", FileAccess.READ)
+	if depth_script_file == null:
+		failures.append("architectural depth renderer resource")
+	else:
+		var depth_source := depth_script_file.get_as_text()
+		for depth_feature in ["var bay_count", "func _draw()", "func _palette()", "z_index = -7", "window_width", "window_height", "TEXTURE_FILTER_NEAREST"]:
+			if not depth_source.contains(depth_feature):
+				failures.append("architectural depth renderer feature: " + depth_feature)
+		depth_script_file.close()
+	if manor_scene != null:
+		var depth_root := manor_scene.instantiate()
+		var depth_node := depth_root.get_node_or_null("ArchitecturalDepth")
+		if depth_node == null or depth_node.region_kind != "manor" or depth_node.bay_count != 4 or depth_node.z_index != -7:
+			failures.append("manor architectural depth layer integration")
+		if depth_node != null and depth_node.get_child_count() > 0:
+			failures.append("architectural depth renderer remains collision-free decoration")
+		depth_root.free()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
