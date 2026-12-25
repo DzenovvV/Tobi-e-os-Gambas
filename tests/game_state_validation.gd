@@ -589,6 +589,31 @@ func _initialize() -> void:
 				failures.append("player visual/input feature: " + binding)
 		player_input_file.close()
 
+	# Huskar's blacksmith offer must use existing currency and weapon catalog APIs.
+	var blacksmith_file := FileAccess.open("res://scripts/village_npc.gd", FileAccess.READ)
+	if blacksmith_file == null:
+		failures.append("village blacksmith script")
+	else:
+		var blacksmith_source := blacksmith_file.get_as_text()
+		for shop_feature in [
+			'@export_enum("none", "blacksmith") var service_id',
+			'const VILLAGE_BLADE_PRICE := 85',
+			'GameState.spend_coins(VILLAGE_BLADE_PRICE)',
+			'GameState.add_weapon("village_blade")',
+			'GameState.equip_weapon("village_blade")'
+		]:
+			if not blacksmith_source.contains(shop_feature):
+				failures.append("blacksmith feature: " + shop_feature)
+		blacksmith_file.close()
+	var huskar_scene_file := FileAccess.open("res://scenes/huskar.tscn", FileAccess.READ)
+	if huskar_scene_file == null:
+		failures.append("Huskar blacksmith scene")
+	else:
+		var huskar_source := huskar_scene_file.get_as_text()
+		if not huskar_source.contains('service_id = "blacksmith"'):
+			failures.append("Huskar blacksmith role assignment")
+		huskar_scene_file.close()
+
 	# Village residents must preserve their authored sprite scale during idle animation
 	# and expose the same proximity interaction affordance, including Meg.
 	for resident_path in ["res://scripts/village_npc.gd", "res://scripts/meg_advisor.gd"]:
