@@ -126,5 +126,5 @@ func refresh() -> void:
 	health_bar.value = GameState.current_health
 	xp_bar.max_value = GameState.experience_to_next
 	xp_bar.value = GameState.experience
-	mp_bar.max_value = GameState.max_mp
+	mp_bar.max_value = GameState.get_effective_max_mp()
 	mp_bar.value = GameState.current_mp
