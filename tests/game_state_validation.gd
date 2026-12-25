@@ -148,7 +148,7 @@ func _initialize() -> void:
 		failures.append("enemy archetype source")
 	else:
 		var enemy_source := enemy_source_file.get_as_text()
-		for scout_feature in ["enum Archetype", "SPIT_PROJECTILE", "SCOUT_MIN_RANGE", "SCOUT_RANGE"]:
+		for scout_feature in ["enum Archetype", "SPIT_PROJECTILE", "SCOUT_MIN_RANGE", "SCOUT_RANGE", "Color(\"#e8e0d8\")", "Color(\"#b7d5a1\")"]:
 			if not enemy_source.contains(scout_feature):
 				failures.append("scout archetype feature: " + scout_feature)
 		enemy_source_file.close()
