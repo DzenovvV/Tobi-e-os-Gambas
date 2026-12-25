@@ -3,6 +3,7 @@ extends Area2D
 @export var npc_name := "Laika"
 @export_multiline var greeting := "A trilha da floresta está perigosa. Os gambás estão impedindo a passagem."
 @export var quest_id := "forest_patrol"
+@export_enum("none", "blacksmith") var service_id := "none"
 @export var idle_bob_height := 1.5
 @export var idle_bob_speed := 2.2
 
@@ -12,6 +13,8 @@ var idle_time := 0.0
 var base_sprite_y := 0.0
 var base_sprite_scale := Vector2.ONE
 var interaction_hint: Label
+var service_button: Button
+const VILLAGE_BLADE_PRICE := 85
 
 @onready var dialogue: PanelContainer = $Dialogue
 @onready var dialogue_label: Label = $Dialogue/DialogueLabel
@@ -27,12 +30,14 @@ func _ready() -> void:
 		idle_time = float(get_instance_id() % 100) * 0.13
 	_create_interaction_hint()
 	_apply_dialogue_style()
+	if service_id == "blacksmith":
+		_build_blacksmith_service()
 	if not quest_id.is_empty():
 		GameState.quest_changed.connect(_on_quest_changed)
 
 func _create_interaction_hint() -> void:
 	interaction_hint = Label.new()
-	interaction_hint.text = "E  •  CONVERSAR"
+	interaction_hint.text = "E  •  FORJA" if service_id == "blacksmith" else "E  •  CONVERSAR"
 	interaction_hint.position = Vector2(-47.0, -69.0)
 	interaction_hint.size = Vector2(110.0, 18.0)
 	interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -47,6 +52,8 @@ func _create_interaction_hint() -> void:
 
 func _process(delta: float) -> void:
 	idle_time += delta
+	if service_id == "blacksmith" and service_button != null:
+		_refresh_blacksmith_button()
 	if character_sprite != null:
 		var bob := sin(idle_time * idle_bob_speed) * idle_bob_height
 		character_sprite.position.y = base_sprite_y + bob
@@ -74,6 +81,9 @@ func _apply_dialogue_style() -> void:
 	dialogue_label.add_theme_font_size_override("font_size", 10)
 
 func _interact() -> void:
+	if service_id == "blacksmith":
+		_show_blacksmith()
+		return
 	if quest_id.is_empty():
 		_show_message(npc_name + ": " + greeting)
 		return
@@ -89,6 +99,51 @@ func _interact() -> void:
 		_show_message(npc_name + ": Excelente trabalho, Tobi! A vila está em dívida com você.")
 	else:
 		_show_message(npc_name + ": Obrigada por ajudar a proteger nossa vila.")
+
+func _build_blacksmith_service() -> void:
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 6)
+	var original_parent := dialogue_label.get_parent()
+	original_parent.remove_child(dialogue_label)
+	content.add_child(dialogue_label)
+	original_parent.add_child(content)
+	service_button = Button.new()
+	service_button.text = "Comprar Lâmina da Vila • 85 moedas"
+	service_button.custom_minimum_size = Vector2(250.0, 28.0)
+	service_button.add_theme_font_size_override("font_size", 9)
+	service_button.pressed.connect(_purchase_village_blade)
+	content.add_child(service_button)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialogue.custom_minimum_size = Vector2(286.0, 0.0)
+	_refresh_blacksmith_button()
+
+func _show_blacksmith() -> void:
+	if GameState.owned_weapons.has("village_blade"):
+		_show_message("Huskar: A Lâmina da Vila já está em suas mãos. É leve, confiável e feita para quem protege Valdora.")
+	else:
+		_show_message("Huskar: Forjei uma lâmina equilibrada com aço das Montanhas Rochosas. Posso prepará-la por 85 moedas.")
+	_refresh_blacksmith_button()
+
+func _refresh_blacksmith_button() -> void:
+	if service_button == null:
+		return
+	var owned := GameState.owned_weapons.has("village_blade")
+	service_button.visible = not owned
+	service_button.disabled = GameState.coins < VILLAGE_BLADE_PRICE
+	service_button.text = "Comprar Lâmina da Vila • 85 moedas" if not owned else "Lâmina da Vila adquirida"
+
+func _purchase_village_blade() -> void:
+	if GameState.owned_weapons.has("village_blade"):
+		_refresh_blacksmith_button()
+		return
+	if not GameState.spend_coins(VILLAGE_BLADE_PRICE):
+		_show_message("Huskar: Ainda faltam moedas. Volte quando tiver 85 e deixarei a lâmina pronta.")
+		_refresh_blacksmith_button()
+		return
+	GameState.add_weapon("village_blade")
+	GameState.equip_weapon("village_blade")
+	_show_message("Huskar: Aço firme, fio limpo. Que esta lâmina abra seu caminho, Tobi!")
+	_refresh_blacksmith_button()
 
 func _show_message(message: String) -> void:
 	dialogue_label.text = message
