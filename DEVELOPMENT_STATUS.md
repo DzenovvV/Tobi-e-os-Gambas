@@ -32,6 +32,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Integrar Huskar, Bolota, Amarelinha, Branquinha, Laika e Meg como NPCs na cena principal da Vila.
 - [x] Separar diálogo de moradores comuns da lógica de missão da Laika, evitando que todos compartilhem o mesmo estado de quest.
 - [x] Adicionar segredo de exploração na Vila: esconderijo sob raízes antigas, acessível após desbloquear dash, interação contextual e recompensa única de 45 moedas + 55 XP com salvamento persistente.
+- [x] Integrar progresso de exploração ao mapa: contagem de regiões visitadas e chefes derrotados, com registro de segredos descobertos sem revelar sua localização antes da descoberta.
 - [x] Transformar Huskar em ferreiro funcional: oferta da Lâmina da Vila por 85 moedas, compra validada pelo saldo e equipamento automático.
 - [x] Transformar Bolota em comerciante funcional: Colete do Patrulheiro por 120 moedas, validação de saldo, registro no inventário e equipamento automático.
 - [x] Refinar sprites de Laika e Meg para a mesma escala/densidade dos novos moradores.
