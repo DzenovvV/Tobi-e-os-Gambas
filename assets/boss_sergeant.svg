@@ -1,10 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="44" viewBox="0 0 40 44" shape-rendering="crispEdges">
-<path fill="#17191d" d="M8 15 5 5 15 10 25 10 35 5 32 16 35 31 29 38 11 38 5 31Z"/>
-<path fill="#dedbd0" d="M18 9h5v20h-5zM14 15h13v12H14z"/>
-<path fill="#b3b0a6" d="M8 18h6v8H8zM27 18h6v8h-6z"/>
-<path fill="#9b3038" d="M9 25h22v8H9zM14 33h12v4H14z"/>
-<path fill="#d6b45f" d="M6 13h9v4H6zM25 13h9v4h-9zM17 25h6v5h-6z"/>
-<path fill="#f0c56c" d="M13 18h3v3h-3zM25 18h3v3h-3z"/>
-<path fill="#17191d" d="M10 36h7v6h-7zM24 36h7v6h-7z"/>
-<path fill="#b8b5aa" d="M3 27h7v4H3zM0 24h6v4H0z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+<!-- tail -->
+<path d="M13 48h-6v3H3v3h9v-3h5v-3h4v-3h-5v3z" fill="#a98b83"/>
+<path d="M4 54h7v2H4z" fill="#d1aaa0"/>
+<!-- shadow -->
+<path d="M12 57h43v3H12z" fill="#211b22"/>
+<!-- legs -->
+<path d="M19 46h9v10h-3v4H14v-3h5zM42 46h9v10h4v4H42v-4h-3z" fill="#292329"/>
+<path d="M15 57h13v3H13v-2zM41 57h15v3H41z" fill="#9a706b"/>
+<!-- body armor silhouette -->
+<path d="M14 25h37l5 9-4 16-8 5H20l-8-6-3-14z" fill="#242329"/>
+<path d="M16 29h33l4 8-4 11-7 4H21l-7-5-2-10z" fill="#eee4d2"/>
+<!-- dorsal black mantle -->
+<path d="M16 28h10v23H18l-5-6-1-8zM39 27h10l5 9-3 12-7 5h-5z" fill="#393239"/>
+<!-- broad white facial blaze -->
+<path d="M27 16h8v28h-8zM22 22h18v17H22z" fill="#f2e8d8"/>
+<!-- head -->
+<path d="M18 12 15 4l9 5 8-3 8 4 8-6-2 12 4 10-6 9H19l-6-9z" fill="#29242a"/>
+<path d="M22 13h19v19H22z" fill="#eee3d3"/>
+<path d="M28 11h7v23h-7z" fill="#faf0df"/>
+<!-- cheeks and muzzle -->
+<path d="M17 23h11v10H17zM35 23h13v10H35z" fill="#d9cbb9"/>
+<path d="M26 29h14v7H26z" fill="#f5e9d8"/>
+<path d="M30 33h6v3h-6z" fill="#b77f7c"/>
+<!-- ears -->
+<path d="M18 13 12 2 22 8 25 15zM42 13 51 2 49 16 44 19z" fill="#29242a"/>
+<path d="M16 8 14 5 20 10 21 13zM46 11l4-6-2 9-3 2z" fill="#c77f84"/>
+<!-- eyes -->
+<path d="M21 21h5v4h-5zM39 21h5v4h-5z" fill="#211b20"/>
+<path d="M22 21h2v2h-2zM40 21h2v2h-2z" fill="#e8bd68"/>
+<!-- officer cap -->
+<path d="M20 8h24v5H20zM17 12h30v3H17z" fill="#4b3038"/>
+<path d="M26 5h12v5H26z" fill="#8d3541"/>
+<path d="M29 6h6v4h-6z" fill="#e2bd68"/>
+<path d="M18 14h28v2H18z" fill="#d7b65f"/>
+<!-- shoulder pauldrons -->
+<path d="M10 29h10v9H9l-3-4zM44 28h10l4 7-4 5h-9z" fill="#76523e"/>
+<path d="M9 32h9v3H8zM46 31h9v3h-9z" fill="#d8b15d"/>
+<!-- cuirass -->
+<path d="M19 34h27v15H19z" fill="#644a3d"/>
+<path d="M22 36h21v3H22zM22 44h21v3H22z" fill="#9a7650"/>
+<path d="M29 37h8v9h-8z" fill="#d7b45f"/>
+<path d="M31 39h4v5h-4z" fill="#4c3437"/>
+<!-- belt -->
+<path d="M19 48h28v4H19z" fill="#34282a"/>
+<path d="M29 47h9v7h-9z" fill="#e0b85e"/>
+<path d="M31 49h5v3h-5z" fill="#533c35"/>
+<!-- sword at side -->
+<path d="M8 39 4 48l2 2 8-10z" fill="#c8c9c4"/>
+<path d="M4 48 2 52l4-2z" fill="#eee4d4"/>
+<path d="M9 39 15 43l-2 3-6-4z" fill="#d4ad58"/>
+<!-- boots -->
+<path d="M17 54h11v5H14v-3zM42 54h10l5 5H41z" fill="#76503d"/>
+<path d="M15 58h13v2H14zM42 58h15v2H42z" fill="#b48a61"/>
 </svg>
