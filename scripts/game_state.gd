@@ -383,18 +383,73 @@ func _validated_ids(raw_ids: Variant, catalog: Dictionary, starter_id: String) -
 		result.push_front(starter_id)
 	return result
 
+func _validated_string_list(raw_values: Variant, max_items: int = 256) -> Array[String]:
+	var result: Array[String] = []
+	if raw_values is Array:
+		for raw_value in raw_values:
+			if not (raw_value is String):
+				continue
+			var value := str(raw_value).strip_edges()
+			if value.is_empty() or value.length() > 128 or result.has(value):
+				continue
+			result.append(value)
+			if result.size() >= max_items:
+				break
+	return result
+
+func _validated_flags(raw_flags: Variant, allowed_ids: Array[String]) -> Dictionary:
+	var result: Dictionary = {}
+	if not (raw_flags is Dictionary):
+		return result
+	for ability_id in allowed_ids:
+		if bool(raw_flags.get(ability_id, false)):
+			result[ability_id] = true
+	return result
+
+func _validated_quests(raw_quests: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if not (raw_quests is Dictionary):
+		return result
+	for raw_id in raw_quests:
+		var quest_id := str(raw_id).strip_edges()
+		var raw_quest: Variant = raw_quests[raw_id]
+		if quest_id.is_empty() or quest_id.length() > 80 or not (raw_quest is Dictionary):
+			continue
+		var state := str(raw_quest.get("state", "not_started"))
+		if not ["active", "ready", "completed"].has(state):
+			continue
+		var progress := clampi(int(raw_quest.get("progress", 0)), 0, 3)
+		if state == "ready" or state == "completed":
+			progress = 3
+		elif progress >= 3:
+			state = "ready"
+		result[quest_id] = {"state": state, "progress": progress}
+	return result
+
+func _validated_region_flags(raw_flags: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if not (raw_flags is Dictionary):
+		return result
+	for region_id in REGION_NAMES:
+		if bool(raw_flags.get(region_id, false)):
+			result[region_id] = true
+	return result
+
 func load_game() -> bool:
 	var config := ConfigFile.new()
 	if config.load("user://tobi_save.cfg") != OK:
 		return false
-	var data: Dictionary = config.get_value("save", "data", {})
-	level = maxi(1, int(data.get("level", 1)))
-	experience = maxi(0, int(data.get("experience", 0)))
-	experience_to_next = maxi(1, int(data.get("experience_to_next", 100)))
-	coins = maxi(0, int(data.get("coins", 0)))
-	max_health = maxi(1, int(data.get("max_health", 100)))
+	var raw_data: Variant = config.get_value("save", "data", {})
+	if not (raw_data is Dictionary):
+		return false
+	var data: Dictionary = raw_data
+	level = clampi(int(data.get("level", 1)), 1, 999)
+	experience = clampi(int(data.get("experience", 0)), 0, 999999999)
+	experience_to_next = clampi(int(data.get("experience_to_next", 100)), 1, 999999999)
+	coins = clampi(int(data.get("coins", 0)), 0, 999999999)
+	max_health = clampi(int(data.get("max_health", 100)), 1, 999999)
 	current_health = clampi(int(data.get("current_health", max_health)), 0, max_health + 24)
-	max_mp = maxi(0, int(data.get("max_mp", 40)))
+	max_mp = clampi(int(data.get("max_mp", 40)), 0, 999999)
 	current_mp = clampi(int(data.get("current_mp", max_mp)), 0, max_mp + 18)
 	owned_weapons.assign(_validated_ids(data.get("owned_weapons", ["rusted_sword"]), weapon_data, "rusted_sword"))
 	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
@@ -408,15 +463,19 @@ func load_game() -> bool:
 		equipped_armor = str(armor_data["traveler_tunic"]["name"])
 	if not _has_equipped_name(owned_relics, relic_data, equipped_relic):
 		equipped_relic = str(relic_data["plain_brooch"]["name"])
-	strength = maxi(0, int(data.get("strength", 10)))
-	defense = maxi(0, int(data.get("defense", 0)))
-	inventory.assign(data.get("inventory", ["Espada enferrujada"]))
-	abilities = data.get("abilities", {})
-	quests = data.get("quests", {})
-	defeated_bosses.assign(data.get("defeated_bosses", []))
-	visited_regions = data.get("visited_regions", {})
-	best_gagongo_wave = int(data.get("best_gagongo_wave", 0))
+	strength = clampi(int(data.get("strength", 10)), 0, 999999)
+	defense = clampi(int(data.get("defense", 0)), 0, 999999)
+	inventory.assign(_validated_string_list(data.get("inventory", ["Espada enferrujada"])))
+	if inventory.is_empty():
+		inventory.append("Espada enferrujada")
+	abilities = _validated_flags(data.get("abilities", {}), ["double_jump", "dash", "shadow_step"])
+	quests = _validated_quests(data.get("quests", {}))
+	defeated_bosses.assign(_validated_string_list(data.get("defeated_bosses", []), BOSS_NAMES.size()))
+	defeated_bosses = defeated_bosses.filter(func(boss_id: String) -> bool: return BOSS_NAMES.has(boss_id))
+	visited_regions = _validated_region_flags(data.get("visited_regions", {}))
+	best_gagongo_wave = clampi(int(data.get("best_gagongo_wave", 0)), 0, 999999)
 	game_completed = bool(data.get("game_completed", false))
+
 	stats_changed.emit()
 	inventory_changed.emit()
 	return true
