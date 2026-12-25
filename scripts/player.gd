@@ -50,9 +50,6 @@ var camera_shake_duration := 0.0
 var camera_base_offset := Vector2.ZERO
 var visual_state := "idle"
 var visual_state_time := 0.0
-var visual_pose_blend := 0.0
-var visual_last_facing := 1
-var run_dust_clock := 0.0
 
 const ATTACK_ACTIVE_START := 0.22
 const ATTACK_ACTIVE_END := 0.78
@@ -154,27 +151,6 @@ func _process(delta: float) -> void:
 	var target_x := 0.0
 	# Action-specific silhouette poses preserve the approved Lionhead design.
 	var target_y := -32.0 + bob
-	var cape_sway := sin(visual_time * (14.0 if running else 8.0)) * (0.035 if moving else 0.012)
-	match visual_state:
-		"run":
-			target_rotation = -0.035 * facing + cape_sway * facing
-			target_x = -sin(visual_time * (17.0 if running else 12.0)) * 1.1
-		"jump":
-			target_rotation = -0.055 * facing
-			target_x = -2.0 * facing
-		"fall":
-			target_rotation = 0.045 * facing
-			target_x = 1.0 * facing
-		"dodge":
-			target_rotation = 0.16 * facing
-			target_x = -3.0 * facing
-		"attack":
-			var attack_pose := clampf(1.0 - attack_left / ATTACK_TIME, 0.0, 1.0)
-			target_rotation = lerpf(-0.10, 0.12, attack_pose) * facing
-			target_x = sin(attack_pose * PI) * 2.5 * facing
-		"hurt":
-			target_rotation = -0.09 * facing
-			target_x = -2.0 * facing
 	landing_squash = maxf(0.0, landing_squash - delta * 3.8)
 	if not grounded:
 		if velocity.y < -35.0:
@@ -203,6 +179,28 @@ func _process(delta: float) -> void:
 		target_rotation = sin(visual_time * 17.0) * 0.025
 	elif moving:
 		target_scale = base_sprite_scale * Vector2(0.98 + absf(sin(visual_time * 12.0)) * 0.04, 1.015)
+	# Add a small directional pose on top of squash/stretch, so airborne and
+	# combat states remain visually distinct without changing the collision body.
+	match visual_state:
+		"run":
+			target_rotation += sin(visual_time * (17.0 if running else 12.0)) * 0.025
+			target_x = -sin(visual_time * (17.0 if running else 12.0)) * 1.1
+		"jump":
+			target_rotation += -0.055 * facing
+			target_x = -2.0 * facing
+		"fall":
+			target_rotation += 0.045 * facing
+			target_x = 1.0 * facing
+		"dodge":
+			target_rotation += 0.16 * facing
+			target_x = -3.0 * facing
+		"attack":
+			var attack_pose := clampf(1.0 - attack_left / ATTACK_TIME, 0.0, 1.0)
+			target_rotation += lerpf(-0.10, 0.12, attack_pose) * facing
+			target_x = sin(attack_pose * PI) * 2.5 * facing
+		"hurt":
+			target_rotation += -0.09 * facing
+			target_x = -2.0 * facing
 	if hurt_flash_left > 0.0:
 		target_rotation += deg_to_rad(-5.0 * facing)
 	sprite.position = sprite.position.lerp(Vector2(target_x, target_y), minf(1.0, delta * 16.0))
