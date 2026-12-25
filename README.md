@@ -227,3 +227,4 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Mapa de Valdora — acompanhamento da missão
 - O mapa agora mostra também o estado da patrulha da Laika e o contador de gambás derrotados, permitindo acompanhar o objetivo sem voltar ao NPC.
 - O teste de regressão confere a presença do progresso da missão no texto do mapa.
+- O painel do mapa foi ajustado para acomodar o novo bloco de missão no viewport 640×360, com tipografia compacta e margens preservadas.
