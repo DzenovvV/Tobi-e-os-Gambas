@@ -159,7 +159,9 @@ func _update_visual(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	if health <= 0:
 		return
-	health -= maxi(1, amount)
+	var applied_damage := maxi(1, amount)
+	health -= applied_damage
+	_spawn_damage_number(applied_damage)
 	hurt_flash = 0.12
 	state = State.HURT
 	state_timer = 0.16
@@ -170,6 +172,31 @@ func take_damage(amount: int) -> void:
 		GameState.add_experience(35)
 		GameState.add_coins(8)
 		queue_free()
+
+func _spawn_damage_number(amount: int) -> void:
+	# A compact floating number makes every confirmed hit readable without
+	# covering the enemy or turning combat into a wall of UI.
+	var number := Label.new()
+	number.text = str(amount)
+	number.size = Vector2(56.0, 22.0)
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	number.add_theme_font_size_override("font_size", 12 if amount < 40 else 14)
+	number.add_theme_color_override("font_color", Color("#fff0c4") if amount < 40 else Color("#9fe7ff"))
+	number.add_theme_color_override("font_shadow_color", Color("#17121b"))
+	number.add_theme_constant_override("shadow_offset_x", 1)
+	number.add_theme_constant_override("shadow_offset_y", 1)
+	number.add_theme_constant_override("outline_size", 3)
+	number.add_theme_color_override("font_outline_color", Color("#241b22"))
+	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_tree().current_scene.add_child(number)
+	number.global_position = global_position + Vector2(-28.0, -42.0)
+	var drift := -18.0 - minf(float(amount), 60.0) * 0.08
+	var tween := number.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(number, "position:y", number.position.y + drift, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(number, "modulate:a", 0.0, 0.42).set_delay(0.12)
+	tween.finished.connect(number.queue_free)
 
 func _draw() -> void:
 	if state == State.WINDUP:
