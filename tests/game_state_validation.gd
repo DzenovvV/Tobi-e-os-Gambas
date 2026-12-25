@@ -64,6 +64,12 @@ func _initialize() -> void:
 		failures.append("one-time Lorde defeat guard")
 	warlord.free()
 
+	var protected_state = GameStateScript.new()
+	protected_state.save_blocked = true
+	if protected_state.save_game():
+		failures.append("unsupported save overwrite protection")
+	protected_state.free()
+
 	var backup_test = GameStateScript.new()
 	backup_test.level = 7
 	if not backup_test.save_game():
