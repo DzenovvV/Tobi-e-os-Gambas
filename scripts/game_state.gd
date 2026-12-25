@@ -240,6 +240,9 @@ func equip_weapon(weapon_id: String) -> bool:
 	save_game()
 	return true
 
+func get_effective_max_mp() -> int:
+	return max_mp + int(get_equipped_relic_data().get("mp", 0))
+
 func spend_mp(amount: int) -> bool:
 	if amount < 0 or current_mp < amount:
 		return false
@@ -248,7 +251,7 @@ func spend_mp(amount: int) -> bool:
 	return true
 
 func restore_mp(amount: int) -> void:
-	current_mp = mini(max_mp, current_mp + maxi(0, amount))
+	current_mp = mini(get_effective_max_mp(), current_mp + maxi(0, amount))
 	stats_changed.emit()
 
 func add_item(item_name: String) -> void:
