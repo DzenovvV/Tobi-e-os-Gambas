@@ -10,6 +10,7 @@ var player_nearby := false
 var message_time := 0.0
 var idle_time := 0.0
 var base_sprite_y := 0.0
+var interaction_hint: Label
 
 @onready var dialogue: PanelContainer = $Dialogue
 @onready var dialogue_label: Label = $Dialogue/DialogueLabel
@@ -22,9 +23,25 @@ func _ready() -> void:
 	if character_sprite != null:
 		base_sprite_y = character_sprite.position.y
 		idle_time = float(get_instance_id() % 100) * 0.13
+	_create_interaction_hint()
 	_apply_dialogue_style()
 	if not quest_id.is_empty():
 		GameState.quest_changed.connect(_on_quest_changed)
+
+func _create_interaction_hint() -> void:
+	interaction_hint = Label.new()
+	interaction_hint.text = "E  •  CONVERSAR"
+	interaction_hint.position = Vector2(-47.0, -69.0)
+	interaction_hint.size = Vector2(110.0, 18.0)
+	interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	interaction_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	interaction_hint.add_theme_color_override("font_color", Color("#ffe2a6"))
+	interaction_hint.add_theme_color_override("font_shadow_color", Color("#171923"))
+	interaction_hint.add_theme_constant_override("shadow_offset_x", 1)
+	interaction_hint.add_theme_constant_override("shadow_offset_y", 1)
+	interaction_hint.add_theme_font_size_override("font_size", 9)
+	interaction_hint.visible = false
+	add_child(interaction_hint)
 
 func _process(delta: float) -> void:
 	idle_time += delta
@@ -79,11 +96,12 @@ func _show_message(message: String) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_nearby = true
-		_show_message("Pressione E para conversar com " + npc_name + ".")
+		interaction_hint.visible = true
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_nearby = false
+		interaction_hint.visible = false
 		dialogue.visible = false
 
 func _on_quest_changed(_quest_id: String) -> void:
