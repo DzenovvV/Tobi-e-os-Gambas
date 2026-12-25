@@ -120,10 +120,13 @@ func _process(delta: float) -> void:
 	camera_base_offset = camera_base_offset.lerp(camera_target, minf(1.0, delta * 3.2))
 	var next_visual_state := _resolve_visual_state()
 	if next_visual_state != visual_state:
+			visual_transition_from = visual_state
 		visual_state = next_visual_state
 		visual_state_time = 0.0
+		visual_transition_pulse = 1.0
 	else:
 		visual_state_time += delta
+	visual_transition_pulse = maxf(0.0, visual_transition_pulse - delta * 5.5)
 	if camera_shake_left > 0.0:
 		camera_shake_left = maxf(0.0, camera_shake_left - delta)
 		var envelope := camera_shake_left / maxf(camera_shake_duration, 0.001)
