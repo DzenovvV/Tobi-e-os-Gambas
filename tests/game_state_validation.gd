@@ -750,6 +750,15 @@ func _initialize() -> void:
 		failures.append("village secret reward")
 	if state.discover_secret("village_root_cache", 45, 55) or state.coins != 45:
 		failures.append("village secret cannot be farmed")
+	var blocked_secret_state = GameStateScript.new()
+	blocked_secret_state.save_blocked = true
+	blocked_secret_state.coins = 12
+	blocked_secret_state.experience = 8
+	if blocked_secret_state.discover_secret("village_root_cache", 45, 55):
+		failures.append("secret reward must fail when persistence is blocked")
+	if blocked_secret_state.coins != 12 or blocked_secret_state.experience != 8 or blocked_secret_state.has_discovered_secret("village_root_cache"):
+		failures.append("failed secret save must roll back rewards and discovery")
+	blocked_secret_state.free()
 
 	var weapons := state._validated_ids(["fake_weapon", "rusted_sword", "rusted_sword"], state.weapon_data, "rusted_sword")
 	if weapons.size() != 1 or weapons[0] != "rusted_sword":
@@ -814,7 +823,7 @@ func _initialize() -> void:
 		failures.append("village secret cache script")
 	else:
 		var secret_cache_source := secret_cache_file.get_as_text()
-		for secret_feature in ["village_root_cache", "GameState.has_ability", "GameState.discover_secret", "INVESTIGAR"]:
+		for secret_feature in ["village_root_cache", "GameState.has_ability", "GameState.discover_secret", "GameState.ability_unlocked.connect", "_refresh_hint()", "INVESTIGAR"]:
 			if not secret_cache_source.contains(secret_feature):
 				failures.append("village secret cache feature: " + secret_feature)
 		secret_cache_file.close()
