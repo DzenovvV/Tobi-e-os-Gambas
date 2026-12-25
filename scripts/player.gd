@@ -77,6 +77,29 @@ func _ready() -> void:
 	_register_key_action("cycle_weapon", KEY_Q)
 	_register_key_action("cycle_armor", KEY_R)
 	_register_key_action("cycle_relic", KEY_F)
+	_register_gamepad_actions()
+
+func _register_gamepad_actions() -> void:
+	var axis_left := InputEventJoypadMotion.new()
+	axis_left.axis = JOY_AXIS_LEFT_X
+	axis_left.axis_value = -1.0
+	InputMap.action_add_event("move_left", axis_left)
+	var axis_right := InputEventJoypadMotion.new()
+	axis_right.axis = JOY_AXIS_LEFT_X
+	axis_right.axis_value = 1.0
+	InputMap.action_add_event("move_right", axis_right)
+	var bindings := {
+		"jump": JOY_BUTTON_A,
+		"dodge": JOY_BUTTON_B,
+		"attack": JOY_BUTTON_X,
+		"interact": JOY_BUTTON_Y,
+		"subweapon": JOY_BUTTON_RIGHT_SHOULDER,
+		"cycle_weapon": JOY_BUTTON_LEFT_SHOULDER
+	}
+	for action_name in bindings:
+		var event := InputEventJoypadButton.new()
+		event.button_index = bindings[action_name]
+		InputMap.action_add_event(action_name, event)
 
 func _register_key_action(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
