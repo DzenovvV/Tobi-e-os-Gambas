@@ -182,6 +182,22 @@ one_way_collision = true
 one_way_collision_margin = 6.0
 shape = SubResource("MountainSkyShelfShape")
 
+[node name="SkyShelfSupportRock" type="Polygon2D" parent="MountainSkyShelf"]
+z_index = -1
+polygon = PackedVector2Array(-39, 3, -25, 8, -18, 24, -23, 39, -12, 55, -16, 73, -7, 88, 15, 88, 21, 72, 14, 56, 25, 40, 18, 23, 31, 8, 39, 3, 20, 5, 7, 10, -7, 7, -22, 5)
+color = Color(0.2, 0.25, 0.29, 1)
+
+[node name="SkyShelfSupportFacet" type="Polygon2D" parent="MountainSkyShelf"]
+z_index = -1
+polygon = PackedVector2Array(-24, 17, -13, 28, -17, 43, -7, 58, -11, 76, -3, 83, 3, 70, -2, 54, 7, 39, 1, 25, 8, 15)
+color = Color(0.36, 0.42, 0.43, 1)
+
+[node name="SkyShelfSupportSeam" type="Polygon2D" parent="MountainSkyShelf"]
+z_index = -1
+position = Vector2(13, 28)
+polygon = PackedVector2Array(-3, 0, 4, 5, 0, 15, 7, 24, 3, 35, 8, 44, 2, 37, 5, 25, -2, 15, 2, 5)
+color = Color(0.13, 0.19, 0.23, 1)
+
 [node name="SkyShelfStone" type="Polygon2D" parent="MountainSkyShelf"]
 polygon = PackedVector2Array(-52, -6, -34, -7, -19, -3, 0, -6, 19, -3, 36, -7, 52, -6, 52, 6, 31, 9, 12, 6, -8, 10, -28, 7, -52, 6)
 color = Color(0.31, 0.37, 0.4, 1)
