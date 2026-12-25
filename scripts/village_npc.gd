@@ -14,8 +14,12 @@ var base_sprite_y := 0.0
 var base_sprite_scale := Vector2.ONE
 var interaction_hint: Label
 var service_button: Button
+var gloves_button: Button
+var boots_button: Button
 const VILLAGE_BLADE_PRICE := 85
 const RANGER_VEST_PRICE := 120
+const RANGER_GLOVES_PRICE := 90
+const RANGER_BOOTS_PRICE := 95
 
 @onready var dialogue: PanelContainer = $Dialogue
 @onready var dialogue_label: Label = $Dialogue/DialogueLabel
@@ -116,6 +120,17 @@ func _build_service() -> void:
 	service_button.add_theme_font_size_override("font_size", 9)
 	service_button.pressed.connect(_purchase_service_item)
 	content.add_child(service_button)
+	if service_id == "merchant":
+		gloves_button = Button.new()
+		gloves_button.custom_minimum_size = Vector2(250.0, 28.0)
+		gloves_button.add_theme_font_size_override("font_size", 9)
+		gloves_button.pressed.connect(_purchase_ranger_gloves)
+		content.add_child(gloves_button)
+		boots_button = Button.new()
+		boots_button.custom_minimum_size = Vector2(250.0, 28.0)
+		boots_button.add_theme_font_size_override("font_size", 9)
+		boots_button.pressed.connect(_purchase_ranger_boots)
+		content.add_child(boots_button)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dialogue.custom_minimum_size = Vector2(286.0, 0.0)
 	_refresh_blacksmith_button()
@@ -137,12 +152,46 @@ func _refresh_blacksmith_button() -> void:
 	service_button.visible = not owned
 	service_button.disabled = GameState.coins < price
 	service_button.text = "Comprar %s • %d moedas" % [item_name, price] if not owned else "%s adquirido" % item_name
+	if gloves_button != null:
+		var has_gloves := GameState.owned_gloves.has("ranger_gloves")
+		gloves_button.visible = not has_gloves
+		gloves_button.disabled = GameState.coins < RANGER_GLOVES_PRICE
+		gloves_button.text = "Comprar Luvas do Patrulheiro • %d moedas" % RANGER_GLOVES_PRICE if not has_gloves else "Luvas do Patrulheiro adquiridas"
+	if boots_button != null:
+		var has_boots := GameState.owned_boots.has("ranger_boots")
+		boots_button.visible = not has_boots
+		boots_button.disabled = GameState.coins < RANGER_BOOTS_PRICE
+		boots_button.text = "Comprar Botas do Patrulheiro • %d moedas" % RANGER_BOOTS_PRICE if not has_boots else "Botas do Patrulheiro adquiridas"
 
 func _show_merchant() -> void:
-	if GameState.owned_armor.has("ranger_vest"):
-		_show_message("Bolota: O Colete do Patrulheiro já é seu. Cuide bem dele nas trilhas!")
+	if GameState.owned_armor.has("ranger_vest") and GameState.owned_gloves.has("ranger_gloves") and GameState.owned_boots.has("ranger_boots"):
+		_show_message("Bolota: Seu conjunto do Patrulheiro está completo! As peças foram feitas para proteger quem percorre Valdora.")
 	else:
-		_show_message("Bolota: Tenho um Colete do Patrulheiro reforçado. Ele oferece mais defesa e resistência por 120 moedas.")
+		_show_message("Bolota: Tenho peças do Patrulheiro para reforçar sua jornada: colete, luvas e botas. Cada peça oferece vantagens diferentes.")
+	_refresh_blacksmith_button()
+
+func _purchase_ranger_gloves() -> void:
+	if GameState.owned_gloves.has("ranger_gloves"):
+		_refresh_blacksmith_button()
+		return
+	if not GameState.spend_coins(RANGER_GLOVES_PRICE):
+		_show_message("Bolota: Você ainda não tem moedas suficientes para as luvas.")
+		return
+	GameState.add_gloves("ranger_gloves")
+	GameState.equip_gloves("ranger_gloves")
+	_show_message("Bolota: Estas luvas dão firmeza ao golpe e ajudam a manejar a arma com mais agilidade!")
+	_refresh_blacksmith_button()
+
+func _purchase_ranger_boots() -> void:
+	if GameState.owned_boots.has("ranger_boots"):
+		_refresh_blacksmith_button()
+		return
+	if not GameState.spend_coins(RANGER_BOOTS_PRICE):
+		_show_message("Bolota: Você ainda não tem moedas suficientes para as botas.")
+		return
+	GameState.add_boots("ranger_boots")
+	GameState.equip_boots("ranger_boots")
+	_show_message("Bolota: Estas botas oferecem proteção e melhor mobilidade nas trilhas!")
 	_refresh_blacksmith_button()
 
 func _purchase_service_item() -> void:
