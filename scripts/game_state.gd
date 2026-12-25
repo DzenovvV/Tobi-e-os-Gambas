@@ -463,7 +463,7 @@ func _validated_flags(raw_flags: Variant, allowed_ids: Array[String]) -> Diction
 	if not (raw_flags is Dictionary):
 		return result
 	for ability_id in allowed_ids:
-		if bool(raw_flags.get(ability_id, false)):
+		if _safe_bool(raw_flags.get(ability_id, false)):
 			result[ability_id] = true
 	return result
 
@@ -492,7 +492,7 @@ func _validated_region_flags(raw_flags: Variant) -> Dictionary:
 	if not (raw_flags is Dictionary):
 		return result
 	for region_id in REGION_NAMES:
-		if bool(raw_flags.get(region_id, false)):
+		if _safe_bool(raw_flags.get(region_id, false)):
 			result[region_id] = true
 	return result
 
