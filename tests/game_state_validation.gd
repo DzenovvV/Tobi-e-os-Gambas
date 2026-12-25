@@ -480,6 +480,9 @@ func _initialize() -> void:
 		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"windup\"", "state == \"charge\"", "target_rotation", "draw_arc("]:
 			if not captain_source.contains(visual_feature):
 				failures.append("captain boss visual feature: " + visual_feature)
+		for charge_feature in ["var charge_lane_length := 115.0", "charge_lane_length = clampf(absf(distance) + 42.0, 78.0, 190.0)", "var charge_travelled := absf(global_position.x - charge_start_x)", "charge_travelled >= charge_lane_length", "draw_line(Vector2(facing * 10.0, -22.0), Vector2(facing * (10.0 + charge_lane_length), -22.0)"]:
+			if not captain_source.contains(charge_feature):
+				failures.append("captain committed charge lane: " + charge_feature)
 		captain_script_file.close()
 	if not ResourceLoader.exists("res://scenes/forest_captain.tscn"):
 		failures.append("captain boss scene resource")
@@ -522,6 +525,9 @@ func _initialize() -> void:
 		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"signal\"", "state == \"sweep\"", "draw_arc(", "visual_clock"]:
 			if not commander_source.contains(visual_feature):
 				failures.append("commander boss visual feature: " + visual_feature)
+		for guard_feature in ["func calculate_guarded_damage(amount: int, attacker_is_front: bool)", "roundi(float(amount) * 0.42)", "attacker_is_front = (player.global_position.x - global_position.x) * float(facing) >= 0.0", "if state == \"guard\":", "Color(0.72, 0.79, 0.88, 0.62)"]:
+			if not commander_source.contains(guard_feature):
+				failures.append("commander directional guard: " + guard_feature)
 		commander_script_file.close()
 	if not ResourceLoader.exists("res://scenes/manor_commander.tscn"):
 		failures.append("commander boss scene resource")
