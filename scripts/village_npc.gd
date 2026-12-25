@@ -33,6 +33,7 @@ func _ready() -> void:
 	_apply_dialogue_style()
 	if service_id != "none":
 		_build_service()
+		GameState.stats_changed.connect(_refresh_blacksmith_button)
 	if not quest_id.is_empty():
 		GameState.quest_changed.connect(_on_quest_changed)
 
@@ -53,8 +54,6 @@ func _create_interaction_hint() -> void:
 
 func _process(delta: float) -> void:
 	idle_time += delta
-	if service_id != "none" and service_button != null:
-		_refresh_blacksmith_button()
 	if character_sprite != null:
 		var bob := sin(idle_time * idle_bob_speed) * idle_bob_height
 		character_sprite.position.y = base_sprite_y + bob
