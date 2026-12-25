@@ -158,3 +158,9 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - A validação do equipamento equipado acontece depois de ler o nome salvo, evitando que um nome inválido seja reintroduzido após a checagem.
 - Nível, experiência, moedas, vida, magia, força e defesa carregados são limitados a faixas seguras para impedir valores negativos ou estados impossíveis em arquivos de save danificados.
 - Os limites de vida e magia preservam os bônus máximos previstos para armaduras e relíquias existentes.
+
+## Proteção de dados da campanha
+- O carregamento agora valida também coleções inteiras do save: inventário, habilidades, missões, chefes derrotados e regiões visitadas.
+- Itens duplicados ou malformados são descartados; habilidades e regiões desconhecidas não são aceitas; missões recebem estado e progresso coerentes; chefes são filtrados pela lista oficial.
+- O carregamento rejeita a estrutura principal do save quando ela não é um dicionário válido e limita valores extremos do recorde de Gagongo e dos atributos.
+- Esta proteção reduz falhas causadas por arquivos de progresso danificados ou modificados, sem substituir testes de compatibilidade com saves reais no Godot.
