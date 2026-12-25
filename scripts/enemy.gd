@@ -228,5 +228,12 @@ func _draw() -> void:
 	if state == State.WINDUP:
 		var pulse := 0.65 + sin(Time.get_ticks_msec() * 0.025) * 0.25
 		var origin := Vector2(direction * 10.0, -19.0)
-		draw_arc(origin, 13.0, -0.85, 0.85, 12, Color(1.0, 0.72, 0.32, pulse), 2.0, true)
-		draw_line(origin, origin + Vector2(direction * 23.0, 0), Color(1.0, 0.42, 0.28, pulse), 2.0)
+		if archetype == Archetype.SCOUT:
+			# Poison shooters announce the projectile lane in green before firing.
+			var aim_end := origin + Vector2(direction * 112.0, 0.0)
+			draw_line(origin, aim_end, Color(0.58, 0.82, 0.35, pulse * 0.72), 1.5)
+			draw_circle(aim_end, 3.0 + pulse * 1.5, Color(0.68, 0.9, 0.38, pulse))
+			draw_arc(origin, 8.0, -0.8, 0.8, 10, Color(0.72, 0.92, 0.42, pulse), 2.0, true)
+		else:
+			draw_arc(origin, 13.0, -0.85, 0.85, 12, Color(1.0, 0.72, 0.32, pulse), 2.0, true)
+			draw_line(origin, origin + Vector2(direction * 23.0, 0), Color(1.0, 0.42, 0.28, pulse), 2.0)
