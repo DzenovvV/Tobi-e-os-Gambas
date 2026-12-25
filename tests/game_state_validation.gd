@@ -25,6 +25,14 @@ func _initialize() -> void:
 	var boss_flags := state._validated_flags({"forest_crest": true, "warlord_crest": true}, GameStateScript.ABILITY_IDS)
 	if not boss_flags.has("forest_crest") or not boss_flags.has("warlord_crest"):
 		failures.append("boss unlock persistence")
+	var boss_reward_abilities: Array[String] = ["sergeant_badge", "forest_crest", "mountain_breaker", "manor_seal", "swamp_ward", "warlord_crest"]
+	for ability_id in boss_reward_abilities:
+		if not GameStateScript.ABILITY_IDS.has(ability_id):
+			failures.append("missing boss ability: " + ability_id)
+	var official_boss_ids: Array[String] = ["sergeant_gamba", "captain_gamba", "lieutenant_gamba", "commander_gamba", "general_gamba", "warlord_gamba", "exiled_rabbit"]
+	for boss_id in official_boss_ids:
+		if not state.BOSS_NAMES.has(boss_id):
+			failures.append("missing boss registry entry: " + boss_id)
 
 	var forest_scene := load("res://scenes/forest.tscn") as PackedScene
 	if forest_scene == null:
