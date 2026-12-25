@@ -72,6 +72,8 @@ func _initialize() -> void:
 
 	var backup_test = GameStateScript.new()
 	backup_test.level = 7
+	backup_test.current_health = 124
+	backup_test.current_mp = 58
 	if not backup_test.save_game():
 		failures.append("initial save write")
 	backup_test.level = 9
@@ -86,6 +88,8 @@ func _initialize() -> void:
 	var recovered_state = GameStateScript.new()
 	if not recovered_state.load_game() or recovered_state.level != 7:
 		failures.append("backup recovery")
+	if recovered_state.current_health != 100 or recovered_state.current_mp != 40:
+		failures.append("equipment resource maximum normalization")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://tobi_save.cfg"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://tobi_save.bak"))
 	backup_test.free()
