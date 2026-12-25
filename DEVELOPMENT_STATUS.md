@@ -23,6 +23,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 ### 1. Protagonista e animação
 - [x] Integrar a arte oficial aprovada do Tobi no diário de pausa, com recorte transparente otimizado e proporção preservada.
 - [ ] Criar spritesheets consistentes a partir do Tobi aprovado (coelho Lionhead, pelagem clara volumosa, marcas castanho-acinzentadas e capa vinho).
+- [x] Refinar poses procedurais direcionais de corrida, salto, queda, esquiva, ataque e dano sem alterar a colisão do personagem.
 - [ ] Implementar ciclos reais quadro a quadro: idle, caminhada, corrida, salto, queda, esquiva, dano, ataques e derrota.
 - [ ] Validar pivô, escala, colisão e leitura da silhueta em movimento.
 
