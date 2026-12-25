@@ -12,6 +12,9 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Combate com combo, esquiva, magia, telegráficos e feedback de impacto.
 - [x] Mapa ilustrado com regiões, exploração e marcadores de chefes.
 - [x] Teste headless de integridade e carregamento das oito cenas de campanha.
+- [x] Checkpoint persistente: região e posição do último santuário, retomada de sessão e retorno após derrota.
+- [x] Diário de pausa com controles, equipamento, habilidades, missão e progresso dos chefes.
+- [x] Arena de Gagongo com recorde pessoal visível, intervalo de ondas e bônus de marco.
 
 ## Trabalho necessário para chegar a 80%
 
