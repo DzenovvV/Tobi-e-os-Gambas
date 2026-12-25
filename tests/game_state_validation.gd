@@ -596,15 +596,26 @@ func _initialize() -> void:
 	else:
 		var blacksmith_source := blacksmith_file.get_as_text()
 		for shop_feature in [
-			'@export_enum("none", "blacksmith") var service_id',
+			'@export_enum("none", "blacksmith", "merchant") var service_id',
 			'const VILLAGE_BLADE_PRICE := 85',
 			'GameState.spend_coins(VILLAGE_BLADE_PRICE)',
 			'GameState.add_weapon("village_blade")',
-			'GameState.equip_weapon("village_blade")'
+			'GameState.equip_weapon("village_blade")',
+			'const RANGER_VEST_PRICE := 120',
+			'GameState.add_armor("ranger_vest")',
+			'GameState.equip_armor("ranger_vest")'
 		]:
 			if not blacksmith_source.contains(shop_feature):
 				failures.append("blacksmith feature: " + shop_feature)
 		blacksmith_file.close()
+	var bolota_scene_file := FileAccess.open("res://scenes/bolota.tscn", FileAccess.READ)
+	if bolota_scene_file == null:
+		failures.append("Bolota merchant scene")
+	else:
+		var bolota_source := bolota_scene_file.get_as_text()
+		if not bolota_source.contains('service_id = "merchant"'):
+			failures.append("Bolota merchant role assignment")
+		bolota_scene_file.close()
 	var huskar_scene_file := FileAccess.open("res://scenes/huskar.tscn", FileAccess.READ)
 	if huskar_scene_file == null:
 		failures.append("Huskar blacksmith scene")
