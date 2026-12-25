@@ -12,8 +12,11 @@ var timer := 0.0
 var facing := -1
 var cooldown := 0.0
 var defeated := false
+var visual_clock := 0.0
+var sprite: Sprite2D
 
 func _ready() -> void:
+	sprite = get_node_or_null("Sprite2D") as Sprite2D
 	add_to_group("boss")
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	queue_redraw()
@@ -73,7 +76,35 @@ func _physics_process(delta: float) -> void:
 			if timer <= 0.0:
 				state = "advance"
 	move_and_slide()
+	_update_boss_visual(delta)
 	queue_redraw()
+
+func _update_boss_visual(delta: float) -> void:
+	if sprite == null:
+		return
+	visual_clock += delta
+	sprite.flip_h = facing > 0
+	var size_factor := 1.0 if phase == 1 else 1.07
+	var target_scale := Vector2(1.58, 1.58) * size_factor
+	var target_position := Vector2(0.0, -12.0)
+	match state:
+		"advance":
+			var gait := absf(sin(visual_clock * 8.0))
+			target_position.y -= gait * 2.0
+		"combo_windup":
+			target_scale = Vector2(1.72, 1.38) * size_factor
+			target_position.x = -facing * 3.0
+		"combo":
+			target_scale = Vector2(1.78, 1.42) * size_factor
+		"slam_windup":
+			target_scale = Vector2(1.82, 1.25) * size_factor
+			target_position.y += 4.0
+		"slam":
+			target_scale = Vector2(1.9, 1.18) * size_factor
+		"recover":
+			target_scale = Vector2(1.4, 1.68) * size_factor
+	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 10.0))
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 9.0))
 
 func get_boss_health_data() -> Dictionary:
 	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
@@ -100,7 +131,13 @@ func take_damage(amount: int) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(-62, -78, 124, 9), Color("#17131c"))
 	draw_rect(Rect2(-62, -78, 124.0 * float(health) / MAX_HEALTH, 9), Color("#b13c4b"))
-	if state == "combo_windup" or state == "slam_windup":
+	if state == "combo_windup":
+		var pulse := 1.0 + sin(visual_clock * 14.0) * 0.12
+		draw_arc(Vector2(0, -35), 34.0 * pulse, PI, TAU, 24, Color("#f4d27a"), 3.0)
+		draw_line(Vector2(facing * 12, -40), Vector2(facing * 86, -40), Color("#d6b76a"), 3.0)
+	elif state == "slam_windup":
 		draw_circle(Vector2(0, -92), 25, Color(0.88, 0.55, 0.28, 0.32))
+		draw_arc(Vector2(0, 10), 92.0, PI, TAU, 28, Color("#d6b76a"), 3.0)
 	elif state == "slam":
 		draw_circle(Vector2(0, 10), 105, Color(0.77, 0.35, 0.35, 0.22))
+		draw_arc(Vector2(0, 10), 104.0, 0.0, TAU, 36, Color(0.92, 0.55, 0.45, 0.65), 4.0)
