@@ -223,3 +223,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Leitura visual dos coletáveis
 - Armas, armaduras, relíquias e habilidades agora têm silhuetas e paletas próprias no chão, em vez de compartilharem o mesmo quadrado genérico.
 - Moedas, vida, experiência e magia mantêm suas identidades visuais; o objetivo é reconhecer o tipo de recompensa antes de recolhê-la.
+
+## Mapa de Valdora — acompanhamento da missão
+- O mapa agora mostra também o estado da patrulha da Laika e o contador de gambás derrotados, permitindo acompanhar o objetivo sem voltar ao NPC.
+- O teste de regressão confere a presença do progresso da missão no texto do mapa.
