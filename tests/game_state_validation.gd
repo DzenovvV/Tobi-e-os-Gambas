@@ -93,6 +93,35 @@ func _initialize() -> void:
 			failures.append("backdrop theme assignment: " + backdrop_scene_path)
 		backdrop_root.free()
 
+	var floor_art_file := FileAccess.open("res://scripts/region_floor_art.gd", FileAccess.READ)
+	if floor_art_file == null:
+		failures.append("regional floor art renderer resource")
+	else:
+		var floor_art_source := floor_art_file.get_as_text()
+		for floor_feature in ["func _draw()", "func _palette()", "draw_colored_polygon", '"forest"', '"mountains"', '"manor"', '"swamp"', '"fortress"', '"sanctum"']:
+			if not floor_art_source.contains(floor_feature):
+				failures.append("regional floor art feature: " + floor_feature)
+		floor_art_file.close()
+	var floor_art_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for floor_scene_path in floor_art_expectations:
+		var floor_scene := load(floor_scene_path) as PackedScene
+		if floor_scene == null:
+			failures.append("floor art scene load: " + floor_scene_path)
+			continue
+		var floor_root := floor_scene.instantiate()
+		var floor_art_node := floor_root.get_node_or_null("Floor/SurfaceArt")
+		if floor_art_node == null or floor_art_node.region_kind != floor_art_expectations[floor_scene_path]:
+			failures.append("floor art theme assignment: " + floor_scene_path)
+		floor_root.free()
+
 	var region_scripts: Array[String] = [
 		"res://scripts/world.gd",
 		"res://scripts/forest.gd",
