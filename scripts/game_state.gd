@@ -100,6 +100,9 @@ func visit_region(scene_name: String) -> void:
 func get_map_status_text() -> String:
 	var lines: Array[String] = ["REGIÕES DE VALDORA"]
 	for scene_name in REGION_NAMES:
+		# Keep the Gagongo branch secret until the player discovers it.
+		if scene_name == "GagongoForest" and not visited_regions.get(scene_name, false):
+			continue
 		var marker := "●" if visited_regions.get(scene_name, false) else "○"
 		lines.append("%s %s" % [marker, REGION_NAMES[scene_name]])
 	lines.append("")
@@ -111,7 +114,8 @@ func get_map_status_text() -> String:
 	lines.append("MISSÃO DA LAIKA")
 	lines.append(get_quest_status_text("forest_patrol"))
 	lines.append("")
-	lines.append("GAGONGO • recorde: onda %d" % best_gagongo_wave)
+	if visited_regions.get("GagongoForest", false):
+		lines.append("GAGONGO • recorde: onda %d" % best_gagongo_wave)
 	if game_completed:
 		lines.append("")
 		lines.append("CAMPANHA CONCLUÍDA")
