@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.42
 		"sigil_burst":
 			velocity.x = 0.0
-			if absf(dx) < (185.0 if phase == 1 else 230.0) and cooldown <= 0.0:
+			if absf(dx) < (185.0 if phase == 1 else 230.0) and absf(player.global_position.y - global_position.y) <= 78.0 and cooldown <= 0.0:
 				_damage_player(22 if phase == 1 else 30)
 				cooldown = 0.8
 			if timer <= 0.0:
