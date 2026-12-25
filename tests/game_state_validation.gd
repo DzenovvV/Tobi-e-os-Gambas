@@ -589,6 +589,26 @@ func _initialize() -> void:
 				failures.append("player visual/input feature: " + binding)
 		player_input_file.close()
 
+	# Village residents must preserve their authored sprite scale during idle animation
+	# and expose the same proximity interaction affordance, including Meg.
+	for resident_path in ["res://scripts/village_npc.gd", "res://scripts/meg_advisor.gd"]:
+		var resident_file := FileAccess.open(resident_path, FileAccess.READ)
+		if resident_file == null:
+			failures.append("village resident interaction script: " + resident_path)
+			continue
+		var resident_source := resident_file.get_as_text()
+		for resident_feature in [
+			"base_sprite_scale = character_sprite.scale",
+			"character_sprite.scale = base_sprite_scale * Vector2(1.0 / breath, breath)",
+			"func _create_interaction_hint()",
+			"E  •  CONVERSAR",
+			"interaction_hint.visible = true",
+			"interaction_hint.visible = false"
+		]:
+			if not resident_source.contains(resident_feature):
+				failures.append("resident interaction feature " + resident_feature + " in " + resident_path)
+		resident_file.close()
+
 	var gagongo_source_file := FileAccess.open("res://scripts/gagongo_arena.gd", FileAccess.READ)
 	if gagongo_source_file == null:
 		failures.append("Gagongo survival arena script")
