@@ -58,6 +58,26 @@ func _initialize() -> void:
 			failures.append("campaign scene missing HUD: " + scene_path)
 		campaign_root.free()
 
+	var region_scripts: Array[String] = [
+		"res://scripts/world.gd",
+		"res://scripts/forest.gd",
+		"res://scripts/mountains.gd",
+		"res://scripts/manor.gd",
+		"res://scripts/swamp.gd",
+		"res://scripts/fortress.gd",
+		"res://scripts/final_arena.gd",
+		"res://scripts/gagongo_arena.gd"
+	]
+	for script_path in region_scripts:
+		var script_file := FileAccess.open(script_path, FileAccess.READ)
+		if script_file == null:
+			failures.append("region script resource: " + script_path)
+			continue
+		var script_source := script_file.get_as_text()
+		if not script_source.contains("consume_transition_spawn"):
+			failures.append("region does not consume transition spawn: " + script_path)
+		script_file.close()
+
 	var forest_scene := load("res://scenes/forest.tscn") as PackedScene
 	if forest_scene == null:
 		failures.append("forest scene resource")
