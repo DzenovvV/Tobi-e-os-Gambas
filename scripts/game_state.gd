@@ -366,6 +366,12 @@ func save_game() -> void:
 	config.set_value("save", "data", data)
 	config.save("user://tobi_save.cfg")
 
+func _has_equipped_name(owned_ids: Array[String], catalog: Dictionary, equipped_name: String) -> bool:
+	for item_id in owned_ids:
+		if catalog.has(item_id) and str(catalog[item_id]["name"]) == equipped_name:
+			return true
+	return false
+
 func _validated_ids(raw_ids: Variant, catalog: Dictionary, starter_id: String) -> Array[String]:
 	var result: Array[String] = []
 	if raw_ids is Array:
@@ -395,6 +401,12 @@ func load_game() -> bool:
 	owned_armor.assign(_validated_ids(data.get("owned_armor", ["traveler_tunic"]), armor_data, "traveler_tunic"))
 	equipped_relic = str(data.get("equipped_relic", "Broche simples"))
 	owned_relics.assign(_validated_ids(data.get("owned_relics", ["plain_brooch"]), relic_data, "plain_brooch"))
+	if not _has_equipped_name(owned_weapons, weapon_data, equipped_weapon):
+		equipped_weapon = str(weapon_data["rusted_sword"]["name"])
+	if not _has_equipped_name(owned_armor, armor_data, equipped_armor):
+		equipped_armor = str(armor_data["traveler_tunic"]["name"])
+	if not _has_equipped_name(owned_relics, relic_data, equipped_relic):
+		equipped_relic = str(relic_data["plain_brooch"]["name"])
 	strength = int(data.get("strength", 10))
 	defense = int(data.get("defense", 0))
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
