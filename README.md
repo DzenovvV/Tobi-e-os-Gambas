@@ -90,3 +90,12 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Salto Duplo foi adicionado como habilidade desbloqueável. Depois de obtê-lo nas Montanhas Rochosas, Tobi pode executar um segundo salto no ar.
 - O salto extra reinicia ao tocar o chão e respeita o buffer de salto já existente.
 - O novo desbloqueio é persistido no sistema de habilidades do save.
+
+
+## Revisão de sensação de jogo e consistência de atributos
+- Movimento refinado com aceleração separada no solo e no ar, frenagem mais responsiva e squash visual no pouso.
+- Esquiva agora tem janela curta de invulnerabilidade, interrompe o golpe em andamento e possui intervalo de recuperação para evitar repetição ilimitada.
+- Ataques respeitam a categoria da arma: chicote cobre uma área vertical maior e adagas têm uma área mais concentrada; o sistema mantém combo e prevenção de acertos repetidos no mesmo golpe.
+- Inimigos comuns só entram em perseguição quando Tobi está em uma faixa vertical próxima, evitando perseguições horizontais sem sentido entre plataformas; a preparação do golpe recebeu um indicador visual pulsante.
+- Vida máxima efetiva considera bônus de armadura, MP máximo considera relíquias, cura e evolução respeitam esses limites, e a HUD exibe a vida máxima efetiva.
+- Estas alterações foram publicadas por revisão de código. Ainda não foram executadas no Godot nesta sessão; validação de runtime e ajuste de valores continuam pendentes.
