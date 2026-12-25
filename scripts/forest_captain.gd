@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const DAMAGE_NUMBER := preload("res://scripts/damage_number.gd")
+
 signal defeated
 
 const GRAVITY := 950.0
@@ -71,7 +73,9 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	if defeated_once:
 		return
-	health = maxi(0, health - amount)
+	var applied_damage := maxi(0, amount)
+	health = maxi(0, health - applied_damage)
+	DAMAGE_NUMBER.spawn(self, applied_damage)
 	if health <= 0:
 		defeated_once = true
 		GameState.register_boss_defeat(BOSS_ID)
