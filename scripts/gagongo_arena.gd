@@ -37,7 +37,7 @@ func _start_next_wave() -> void:
 	wave += 1
 	wave_in_progress = true
 	var count := mini(3 + wave, 18)
-	wave_label.text = "GAGONGO  •  ONDA %d  |  RECORDE %d" % [wave, maxi(GameState.best_gagongo_wave, wave)]
+	wave_label.text = "GAGONGO  •  ONDA %d  |  RECORDE %d" % [wave, GameState.best_gagongo_wave]
 	status_label.text = "Prepare-se! %d duelistas chegando." % count
 	alive = count
 	for i in range(count):
@@ -64,6 +64,7 @@ func _on_monkey_defeated(_enemy: Node) -> void:
 	if alive == 0 and wave_in_progress:
 		wave_in_progress = false
 		GameState.record_gagongo_wave(wave)
+		wave_label.text = "GAGONGO  •  ONDA %d  |  RECORDE %d" % [wave, GameState.best_gagongo_wave]
 		if wave % 5 == 0:
 			GameState.add_coins(wave * 12)
 			GameState.add_experience(wave * 18)
