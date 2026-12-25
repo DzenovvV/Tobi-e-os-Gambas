@@ -13,6 +13,7 @@ func _draw() -> void:
 		return
 	var p := _palette()
 	var spacing := 1800.0 / float(bay_count)
+	_draw_pier_joints(spacing, p)
 	for index in range(bay_count):
 		var center_x := spacing * (float(index) + 0.5)
 		var width := spacing * 0.56
@@ -33,6 +34,28 @@ func _draw() -> void:
 		draw_rect(Rect2(window_x + 3.0, window_y + 12.0, window_width - 6.0, 2.0), p["mullion"])
 		draw_rect(Rect2(center_x - 20.0, top + 104.0, 40.0, 3.0), p["trim"])
 		draw_rect(Rect2(center_x - 15.0, top + 109.0, 30.0, 2.0), p["shadow"])
+
+func _draw_pier_joints(spacing: float, p: Dictionary) -> void:
+	# Projecting piers visually join separate wall bays into one believable facade.
+	for index in range(bay_count + 1):
+		var x := spacing * float(index)
+		var height := 190.0 if index % 2 == 0 else 178.0
+		var top := 108.0 if index % 2 == 0 else 120.0
+		var pier_width := 18.0
+		draw_rect(Rect2(x - pier_width * 0.5 - 3.0, top, pier_width + 6.0, height), p["shadow"])
+		draw_rect(Rect2(x - pier_width * 0.5, top + 2.0, pier_width, height - 4.0), p["wall"])
+		draw_rect(Rect2(x - pier_width * 0.5 + 3.0, top + 3.0, 2.0, height - 8.0), p["light"])
+		draw_rect(Rect2(x - 13.0, top - 3.0, 26.0, 7.0), p["shadow"])
+		draw_rect(Rect2(x - 11.0, top - 2.0, 22.0, 3.0), p["trim"])
+		draw_rect(Rect2(x - 14.0, top + height - 5.0, 28.0, 8.0), p["shadow"])
+		draw_rect(Rect2(x - 12.0, top + height - 4.0, 24.0, 3.0), p["trim"])
+	# A broken cornice gives the wall a readable horizontal construction line.
+	for index in range(bay_count):
+		var center_x := spacing * (float(index) + 0.5)
+		var width := spacing * 0.56
+		var top := 118.0 + float(index % 2) * 12.0
+		draw_rect(Rect2(center_x - width * 0.5 - 2.0, top - 5.0, width + 4.0, 4.0), p["shadow"])
+		draw_rect(Rect2(center_x - width * 0.5, top - 4.0, width, 2.0), p["trim"])
 
 func _palette() -> Dictionary:
 	match region_kind:
