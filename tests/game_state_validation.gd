@@ -2,8 +2,20 @@ extends SceneTree
 
 const GameStateScript = preload("res://scripts/game_state.gd")
 const BossCodexScript = preload("res://scripts/boss_codex.gd")
+const PlayerScript = preload("res://scripts/player.gd")
 
 func _initialize() -> void:
+	# Camera anticipation follows momentum as well as facing, with bounded travel.
+	var camera_right: Vector2 = PlayerScript.get_camera_lookahead(150.0, -180.0, 1)
+	var camera_left: Vector2 = PlayerScript.get_camera_lookahead(-150.0, 180.0, -1)
+	var camera_clamped: Vector2 = PlayerScript.get_camera_lookahead(1200.0, -1200.0, 1)
+	if camera_right.x <= 0.0 or camera_left.x >= 0.0:
+		failures.append("camera lookahead follows movement direction")
+	if camera_right.y <= 0.0 or camera_left.y >= 0.0:
+		failures.append("camera lookahead previews vertical movement")
+	if absf(camera_clamped.x) > 28.001 or absf(camera_clamped.y) > 9.001:
+		failures.append("camera lookahead remains bounded during high-speed movement")
+
 	var state = GameStateScript.new()
 	var failures: Array[String] = []
 
