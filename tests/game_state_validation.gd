@@ -48,6 +48,9 @@ func _initialize() -> void:
 		failures.append("quest progress normalization")
 	if quests.has("broken") or quests.has("invalid_shape"):
 		failures.append("invalid quest filtering")
+	state.quests = {"forest_patrol": {"state": "active", "progress": 2}}
+	if not state.get_map_status_text().contains("2/3"):
+		failures.append("map mission progress display")
 
 	var regions := state._validated_region_flags({"World": true, "GagongoForest": "false", "UnknownRegion": true})
 	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
