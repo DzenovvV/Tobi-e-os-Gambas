@@ -93,10 +93,18 @@ func _update_boss_visual(delta: float) -> void:
 func get_boss_health_data() -> Dictionary:
 	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
 
+func calculate_guarded_damage(amount: int, attacker_is_front: bool) -> int:
+	if attacker_is_front:
+		return maxi(1, roundi(float(amount) * 0.42))
+	return maxi(1, amount - 2)
+
 func take_damage(amount: int) -> void:
 	if defeated:
 		return
-	var reduced := maxi(1, amount - 2)
+	var attacker_is_front := false
+	if player != null and is_instance_valid(player):
+		attacker_is_front = (player.global_position.x - global_position.x) * float(facing) >= 0.0
+	var reduced := calculate_guarded_damage(amount, attacker_is_front)
 	health = maxi(0, health - reduced)
 	DAMAGE_NUMBER.spawn(self, reduced)
 	if health <= 0:
@@ -113,6 +121,9 @@ func take_damage(amount: int) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(-48, -66, 96, 7), Color("#201923"))
 	draw_rect(Rect2(-48, -66, 96.0 * float(health) / MAX_HEALTH, 7), Color("#c45b61"))
+	if state == "guard":
+		draw_arc(Vector2(facing * 15.0, -27.0), 34.0, -0.9 if facing > 0 else PI - 0.9, 0.9 if facing > 0 else PI + 0.9, 18, Color(0.72, 0.79, 0.88, 0.62), 3.0)
+		draw_line(Vector2(facing * 13.0, -25.0), Vector2(facing * 39.0, -25.0), Color("#d5c18c"), 2.0)
 	if state == "signal":
 		var pulse := 1.0 + sin(visual_clock * 16.0) * 0.12
 		draw_arc(Vector2(0, -43), 31.0 * pulse, PI, TAU, 24, Color("#e9bd73"), 2.5)
