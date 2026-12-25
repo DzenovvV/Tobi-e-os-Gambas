@@ -889,6 +889,12 @@ func _initialize() -> void:
 			failures.append("mountain ridge step placement/collision")
 		if secret_ledge != null and secret_ledge.get_node_or_null("CollisionShape2D") == null:
 			failures.append("mountain secret ledge collision")
+		for platform in [ascent_shelf, ridge_step, secret_ledge]:
+			if platform == null:
+				continue
+			var platform_shape := platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
+			if platform_shape == null or not platform_shape.one_way_collision or platform_shape.one_way_collision_margin < 5.0:
+				failures.append("mountain platform one-way collision: " + platform.name)
 		var double_jump_seal := mountain_route_root.get_node_or_null("DoubleJumpSeal")
 		if double_jump_seal == null or double_jump_seal.required_ability != "double_jump":
 			failures.append("mountain upper route double-jump lock")
