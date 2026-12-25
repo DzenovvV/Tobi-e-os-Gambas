@@ -19,6 +19,8 @@ var attack_cooldown := 1.4
 var facing := -1
 var defeated_once := false
 var attack_has_hit := false
+var visual_time := 0.0
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
 
 func _ready() -> void:
 	add_to_group("boss")
@@ -76,7 +78,37 @@ func _physics_process(delta: float) -> void:
 			if player.has_method("take_damage"):
 				player.take_damage(18)
 			attack_has_hit = true
+	_update_boss_visual(delta)
 	queue_redraw()
+
+func _update_boss_visual(delta: float) -> void:
+	if not is_instance_valid(sprite):
+		return
+	visual_time += delta
+	sprite.flip_h = facing > 0
+	var target_scale := Vector2.ONE
+	var target_position := Vector2(0.0, -5.0)
+	var target_rotation := 0.0
+	match state:
+		"approach":
+			var gait := sin(visual_time * 11.0) * clampf(absf(velocity.x) / WALK_SPEED, 0.0, 1.0)
+			target_position.y -= absf(gait) * 2.0
+			target_scale = Vector2(1.0 - absf(gait) * 0.025, 1.0 + absf(gait) * 0.025)
+		"windup":
+			var brace := 0.5 + sin(visual_time * 20.0) * 0.05
+			target_scale = Vector2(1.14 + brace * 0.05, 0.86 - brace * 0.04)
+			target_position.x = -facing * 3.0
+			target_rotation = deg_to_rad(-5.0 * facing)
+		"charge":
+			target_scale = Vector2(1.25, 0.78)
+			target_position = Vector2(facing * 5.0, -7.0)
+			target_rotation = deg_to_rad(4.0 * facing)
+		"recover":
+			target_scale = Vector2(0.9, 1.1)
+			target_position.y = -3.0
+	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 16.0))
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 16.0))
+	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 16.0))
 
 func get_boss_health_data() -> Dictionary:
 	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
@@ -105,7 +137,9 @@ func _draw() -> void:
 	draw_rect(Rect2(-bar_width / 2.0, -57, bar_width * float(health) / float(MAX_HEALTH), 7), Color("#c65355"))
 	if state == "windup":
 		var pulse := 0.72 + sin(Time.get_ticks_msec() * 0.018) * 0.18
+		draw_arc(Vector2(facing * 14.0, -25.0), 26.0, -0.78, 0.78, 16, Color(0.95, 0.72, 0.34, pulse), 2.5, true)
 		draw_circle(Vector2(facing * 15.0, -24.0), 11.0, Color(0.95, 0.66, 0.30, pulse * 0.24))
-		draw_line(Vector2(facing * 10.0, -22.0), Vector2(facing * 48.0, -22.0), Color(1.0, 0.70, 0.34, pulse), 2.0)
+		draw_line(Vector2(facing * 10.0, -22.0), Vector2(facing * 52.0, -22.0), Color(1.0, 0.70, 0.34, pulse), 2.0)
 	elif state == "charge":
-		draw_line(Vector2(-facing * 12.0, -18.0), Vector2(facing * 40.0, -18.0), Color(0.95, 0.55, 0.32, 0.65), 2.0)
+		draw_line(Vector2(-facing * 18.0, -18.0), Vector2(facing * 48.0, -18.0), Color(0.95, 0.55, 0.32, 0.78), 3.0)
+		draw_line(Vector2(-facing * 14.0, -25.0), Vector2(facing * 36.0, -25.0), Color(0.95, 0.82, 0.56, 0.48), 1.5)
