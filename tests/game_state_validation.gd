@@ -84,6 +84,20 @@ func _initialize() -> void:
 			failures.append("region does not consume transition spawn: " + script_path)
 		script_file.close()
 
+	var checkpoint_sources := {
+		"res://scripts/world.gd": "set_transition_spawn(GameState.checkpoint_position)",
+		"res://scripts/save_shrine.gd": "set_checkpoint(current_scene.scene_file_path, player.global_position)",
+		"res://scripts/player.gd": "GameState.checkpoint_scene_path"
+	}
+	for script_path in checkpoint_sources:
+		var checkpoint_file := FileAccess.open(script_path, FileAccess.READ)
+		if checkpoint_file == null:
+			failures.append("checkpoint integration script: " + script_path)
+			continue
+		if not checkpoint_file.get_as_text().contains(checkpoint_sources[script_path]):
+			failures.append("missing checkpoint integration: " + script_path)
+		checkpoint_file.close()
+
 	var forest_scene := load("res://scenes/forest.tscn") as PackedScene
 	if forest_scene == null:
 		failures.append("forest scene resource")
