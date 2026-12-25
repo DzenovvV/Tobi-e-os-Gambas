@@ -926,6 +926,8 @@ func _initialize() -> void:
 			var support_rock := sky_shelf.get_node_or_null("SkyShelfSupportRock") as Polygon2D
 			if support_rock == null or support_rock.z_index >= 0 or support_rock.polygon.size() < 8:
 				failures.append("mountain sky shelf integrated rock support")
+			elif support_rock.polygon[0].x > -54.0 or support_rock.polygon[6].y < 80.0:
+				failures.append("mountain sky shelf support reaches lower cliff edge")
 		if sky_cache == null or sky_cache.secret_id != "mountain_sky_cache" or sky_cache.required_ability != "double_jump" or sky_cache.coin_reward != 95 or sky_cache.experience_reward != 110 or sky_cache.get_node_or_null("CollisionShape2D") == null:
 			failures.append("mountain sky cache gated persistent reward")
 		var gate_scene := load("res://scenes/ability_gate.tscn") as PackedScene
