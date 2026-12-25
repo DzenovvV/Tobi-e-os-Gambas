@@ -67,6 +67,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Integrar dois focos de luz âmbar nas laterais do arco da Galeria Secreta, com pulsação ambiental regional e regressão dos pontos de ancoragem.
 - [x] Adicionar camada arquitetônica intermediária à Mansão com quatro vãos murais, janelas profundas, pilastras e frisos; manter o renderer atrás dos atores e sem colisões, com testes de integração.
 - [x] Refinar a fachada intermediária da Mansão com contrafortes salientes, capitéis, bases e cornijas segmentadas; manter a composição decorativa sem colisões e cobrir os novos elementos por regressão.
+- [x] Unificar os vãos da fachada com alvenaria de fundo e juntas discretas de pedra, evitando a leitura de painéis soltos; adicionar cobertura de regressão do renderer.
 - [ ] Expandir o conjunto modular para encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
