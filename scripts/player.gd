@@ -22,7 +22,6 @@ var health := 100
 var facing := 1
 var dodge_left := 0.0
 var dodge_cooldown := 0.0
-var attack_elapsed := 0.0
 var landing_squash := 0.0
 var was_on_floor := false
 var attack_left := 0.0
@@ -79,7 +78,7 @@ func _process(delta: float) -> void:
 	var target_scale := base_sprite_scale
 	var target_rotation := 0.0
 	var target_y := -2.0 + bob
-	landing_squash = maxf(0.0, landing_squash - get_process_delta_time() * 3.8)
+	landing_squash = maxf(0.0, landing_squash - delta * 3.8)
 	if not is_on_floor():
 		target_y -= 1.0
 	if attack_left > 0.0:
@@ -108,7 +107,6 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	dodge_cooldown = maxf(0.0, dodge_cooldown - delta)
-	attack_elapsed += delta
 	magic_cooldown = maxf(0.0, magic_cooldown - delta)
 	mp_regen_timer += delta
 	if mp_regen_timer >= 1.5 and GameState.current_mp < GameState.get_effective_max_mp():
@@ -119,7 +117,6 @@ func _physics_process(delta: float) -> void:
 	combo_window_left = maxf(0.0, combo_window_left - delta)
 	jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
 	attack_buffer_left = maxf(0.0, attack_buffer_left - delta)
-	# Keep the hitbox active during the swing, not only on the input frame.
 	if attack_left > 0.0:
 		_perform_attack()
 
@@ -169,12 +166,11 @@ func _physics_process(delta: float) -> void:
 		GameState.cycle_relic()
 	if Input.is_action_just_pressed("attack"):
 		attack_buffer_left = ATTACK_BUFFER_TIME
-	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0:
+	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0 and dodge_left <= 0.0:
 		attack_buffer_left = 0.0
 		combo_stage = (combo_stage % 3) + 1 if combo_window_left > 0.0 else 1
 		combo_window_left = 0.62
 		attack_left = ATTACK_TIME
-		attack_elapsed = 0.0
 		var weapon: Dictionary = GameState.get_equipped_weapon_data()
 		attack_cooldown = float(weapon.get("speed", 0.19)) * (1.35 if combo_stage == 3 else 1.0)
 		attack_hit_targets.clear()
@@ -190,7 +186,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			var friction := GROUND_FRICTION if is_on_floor() else AIR_ACCEL * 0.22
 			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
-
 	move_and_slide()
 
 func _perform_attack() -> void:
@@ -216,7 +211,7 @@ func _perform_attack() -> void:
 			attack_hit_targets.append(target.get_rid())
 			var combo_bonus := 0 if combo_stage == 1 else (5 if combo_stage == 2 else 12)
 			var weapon_damage := int(weapon.get("damage", 15))
-			var kind_bonus := 5 if str(weapon.get("kind", "sword")) == "axe" and combo_stage == 3 else 0
+			var kind_bonus := 5 if weapon_kind == "axe" and combo_stage == 3 else 0
 			target.take_damage(GameState.get_total_strength() + weapon_damage + combo_bonus + kind_bonus)
 
 func _cast_magic() -> void:
@@ -258,7 +253,7 @@ func _draw() -> void:
 
 func _sync_equipment_stats() -> void:
 	max_health = GameState.get_effective_max_health()
-	health = mini(health, max_health)
 	GameState.current_health = mini(GameState.current_health, max_health)
 	GameState.current_mp = mini(GameState.current_mp, GameState.get_effective_max_mp())
+	health = GameState.current_health
 	health_changed.emit(health, max_health)
