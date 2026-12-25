@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const VALDORA_MAP_SCRIPT = preload("res://scripts/valdora_map.gd")
+
 @onready var level_label: Label = $Frame/Margin/VBox/TopRow/Level
 @onready var coins_label: Label = $Frame/Margin/VBox/TopRow/Coins
 @onready var weapon_label: Label = $Frame/Margin/VBox/Weapon
@@ -11,6 +13,7 @@ extends CanvasLayer
 
 var map_panel: PanelContainer
 var map_text: Label
+var map_canvas: Control
 var health_value_label: Label
 var xp_value_label: Label
 var mp_value_label: Label
@@ -105,16 +108,28 @@ func _build_map_panel() -> void:
 	margin.add_theme_constant_override("margin_bottom", 10)
 	map_panel.add_child(margin)
 	var column := VBoxContainer.new()
+	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	margin.add_child(column)
 	var heading := Label.new()
 	heading.text = "MAPA DE VALDORA"
 	heading.add_theme_color_override("font_color", Color("#e8c98b"))
 	heading.add_theme_font_size_override("font_size", 15)
 	column.add_child(heading)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size = Vector2(0, 270)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	var map_content := VBoxContainer.new()
+	map_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(map_content)
+	map_canvas = VALDORA_MAP_SCRIPT.new()
+	map_canvas.custom_minimum_size = Vector2(210, 122)
+	map_content.add_child(map_canvas)
 	map_text = Label.new()
 	map_text.add_theme_color_override("font_color", Color("#e6e0d6"))
 	map_text.add_theme_font_size_override("font_size", 10)
-	column.add_child(map_text)
+	map_content.add_child(map_text)
 	var footer := Label.new()
 	footer.text = "M  •  fechar mapa"
 	footer.add_theme_color_override("font_color", Color("#a9a39a"))
@@ -130,6 +145,8 @@ func _process(_delta: float) -> void:
 func refresh_map() -> void:
 	if is_instance_valid(map_text):
 		map_text.text = GameState.get_map_status_text()
+	if is_instance_valid(map_canvas):
+		map_canvas.queue_redraw()
 
 func _on_quest_changed(_quest_id: String) -> void:
 	refresh_quest()
