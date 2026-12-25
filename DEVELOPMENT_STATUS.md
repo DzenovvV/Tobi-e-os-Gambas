@@ -91,7 +91,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Isolar e cobrir com testes automatizados o cálculo de dano, progressão do combo, janela de encadeamento e buffer de entrada, perfis de hitbox por arma e janela direcional/vertical dos ataques inimigos.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
 - [x] Aplicar o dano temperado da arma equipada diretamente no cálculo de ataque, sem alterar alcance, velocidade ou hitboxes.
-- [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes e suas fases.
+- [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes e suas fases. Completar o códice em ordem de campanha, incluindo o Coelho Exilado como sétimo e último alvo, exibir o próximo chefe/região no diário de pausa e reforçar a segunda fase do Lorde dos Gambás com investida/impacto mais perigosos após metade da vida.
 - [x] Adicionar barra de chefe na HUD, com identificação nominal e vida dinâmica para os sete confrontos.
 - [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
 - [x] Expandir os inimigos comuns com gambá batedor à distância e guarda blindado com defesa frontal/vulnerabilidade traseira; adicionar testes automatizados de comportamento e recursos.
