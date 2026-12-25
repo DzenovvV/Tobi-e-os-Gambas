@@ -14,8 +14,8 @@ script = ExtResource("1_player")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tobi")
 texture_filter = 1
-position = Vector2(0, -35)
-scale = Vector2(0.72, 0.72)
+position = Vector2(0, -32)
+scale = Vector2(0.45, 0.45)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -22)
