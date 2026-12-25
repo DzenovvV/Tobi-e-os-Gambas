@@ -4,7 +4,7 @@ const DAMAGE_NUMBER := preload("res://scripts/damage_number.gd")
 const PICKUP_SCENE := preload("res://scenes/pickup.tscn")
 
 enum State { PATROL, CHASE, WINDUP, STRIKE, RECOVER, HURT }
-enum Archetype { BRUISER, SCOUT }
+enum Archetype { BRUISER, SCOUT, GUARD }
 
 const SPIT_PROJECTILE := preload("res://scenes/skunk_spit.tscn")
 
@@ -42,6 +42,10 @@ func _ready() -> void:
 	patrol_origin = global_position.x
 	if is_instance_valid(sprite):
 		base_sprite_position = sprite.position
+		if archetype == Archetype.GUARD:
+			sprite.texture = load("res://assets/skunk_guard.svg")
+	if archetype == Archetype.GUARD:
+		health = roundi(float(max_health) * 1.55)
 	add_to_group("enemies")
 
 func _physics_process(delta: float) -> void:
@@ -70,12 +74,12 @@ func _physics_process(delta: float) -> void:
 			elif _is_attack_range(absf(distance)) and attack_cooldown <= 0.0:
 				direction = 1 if distance > 0.0 else -1
 				state = State.WINDUP
-				state_timer = WINDUP_TIME
+				state_timer = 0.62 if archetype == Archetype.GUARD else WINDUP_TIME
 				attack_has_hit = false
 				velocity.x = 0.0
 			else:
 				direction = 1 if distance > 0.0 else -1
-				var desired_speed := CHASE_SPEED
+				var desired_speed := CHASE_SPEED * 0.62 if archetype == Archetype.GUARD else CHASE_SPEED
 				if archetype == Archetype.SCOUT and absf(distance) < SCOUT_MIN_RANGE:
 					desired_speed = -CHASE_SPEED * 0.72
 				elif archetype == Archetype.SCOUT and absf(distance) <= SCOUT_RANGE:
@@ -85,14 +89,14 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, CHASE_SPEED * 5.0 * delta)
 			if state_timer <= 0.0:
 				state = State.STRIKE
-				state_timer = STRIKE_TIME
+				state_timer = 0.22 if archetype == Archetype.GUARD else STRIKE_TIME
 				_apply_strike(player)
 		State.STRIKE:
 			velocity.x = move_toward(velocity.x, direction * 16.0, 180.0 * delta)
 			if state_timer <= 0.0:
 				state = State.RECOVER
 				state_timer = RECOVER_TIME
-				attack_cooldown = 0.55
+				attack_cooldown = 0.82 if archetype == Archetype.GUARD else 0.55
 		State.RECOVER:
 			velocity.x = move_toward(velocity.x, 0.0, CHASE_SPEED * 2.5 * delta)
 			if state_timer <= 0.0:
@@ -113,7 +117,15 @@ func _physics_process(delta: float) -> void:
 static func _is_attack_range(distance: float, enemy_archetype: int = Archetype.BRUISER) -> bool:
 	if enemy_archetype == Archetype.SCOUT:
 		return distance >= SCOUT_MIN_RANGE and distance <= SCOUT_RANGE
+	if enemy_archetype == Archetype.GUARD:
+		return distance <= STRIKE_RANGE + 5.0
 	return distance <= STRIKE_RANGE
+
+static func calculate_received_damage(amount: int, enemy_archetype: int, enemy_facing: int, attacker_delta_x: float) -> int:
+	var safe_amount := maxi(1, amount)
+	if enemy_archetype == Archetype.GUARD and attacker_delta_x * float(enemy_facing) > 0.0:
+		return maxi(1, int(ceil(float(safe_amount) * 0.55)))
+	return safe_amount
 
 func _patrol() -> void:
 	if global_position.x < patrol_origin - patrol_limit:
@@ -178,7 +190,8 @@ func _update_visual(delta: float) -> void:
 			target_scale = Vector2(1.12, 0.90)
 			target_rotation = deg_to_rad(sin(visual_time * 65.0) * 3.0 - 5.0 * direction)
 	sprite.flip_h = direction > 0
-	sprite.modulate = (Color("#b7d5a1") if archetype == Archetype.SCOUT else Color("#e8e0d8")) if hurt_flash <= 0.0 else Color(1.5, 1.2, 1.2)
+	var base_tint := Color("#b7d5a1") if archetype == Archetype.SCOUT else (Color("#d6c6a4") if archetype == Archetype.GUARD else Color("#e8e0d8"))
+	sprite.modulate = base_tint if hurt_flash <= 0.0 else Color(1.5, 1.2, 1.2)
 	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 18.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
 	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 18.0))
@@ -187,7 +200,11 @@ func _update_visual(delta: float) -> void:
 func take_damage(amount: int) -> void:
 	if health <= 0:
 		return
-	var applied_damage := maxi(1, amount)
+	var attacker_delta_x := 0.0
+	var player := get_tree().get_first_node_in_group("player")
+	if is_instance_valid(player):
+		attacker_delta_x = player.global_position.x - global_position.x
+	var applied_damage := calculate_received_damage(amount, archetype, direction, attacker_delta_x)
 	health -= applied_damage
 	DAMAGE_NUMBER.spawn(self, applied_damage)
 	hurt_flash = 0.12
@@ -234,6 +251,9 @@ func _draw() -> void:
 			draw_line(origin, aim_end, Color(0.58, 0.82, 0.35, pulse * 0.72), 1.5)
 			draw_circle(aim_end, 3.0 + pulse * 1.5, Color(0.68, 0.9, 0.38, pulse))
 			draw_arc(origin, 8.0, -0.8, 0.8, 10, Color(0.72, 0.92, 0.42, pulse), 2.0, true)
+		elif archetype == Archetype.GUARD:
+			draw_arc(origin, 16.0, -1.0, 1.0, 14, Color(0.78, 0.72, 0.52, pulse), 3.0, true)
+			draw_line(origin, origin + Vector2(direction * 28.0, 0), Color(0.9, 0.72, 0.36, pulse), 2.5)
 		else:
 			draw_arc(origin, 13.0, -0.85, 0.85, 12, Color(1.0, 0.72, 0.32, pulse), 2.0, true)
 			draw_line(origin, origin + Vector2(direction * 23.0, 0), Color(1.0, 0.42, 0.28, pulse), 2.0)
