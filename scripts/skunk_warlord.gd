@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.6
 		"slam":
 			velocity.x = 0.0
-			if absf(dx) < 205.0 and cooldown <= 0.0:
+			if absf(dx) < 205.0 and absf(player.global_position.y - global_position.y) <= 78.0 and cooldown <= 0.0:
 				if player.has_method("take_damage"):
 					player.take_damage(34)
 				cooldown = 1.2
