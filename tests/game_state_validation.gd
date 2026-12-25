@@ -1005,7 +1005,7 @@ func _initialize() -> void:
 			failures.append("regional elevated platform renderer resource")
 		else:
 			var platform_renderer_source := platform_renderer_file.get_as_text()
-			for renderer_feature in ["const ATLAS := preload(\"res://assets/tiles/region_platform_atlas.svg\")", "TEXTURE_FILTER_NEAREST", "draw_texture_rect_region", "surface_width"]:
+			for renderer_feature in ["const ATLAS := preload(\"res://assets/tiles/region_platform_atlas.svg\")", "TEXTURE_FILTER_NEAREST", "draw_texture_rect_region", "surface_width", "_draw_edge_caps", "_draw_underside_shadow", "_edge_palette"]:
 				if not platform_renderer_source.contains(renderer_feature):
 					failures.append("regional elevated platform renderer feature: " + renderer_feature)
 			platform_renderer_file.close()
