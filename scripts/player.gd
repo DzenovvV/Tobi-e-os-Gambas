@@ -84,6 +84,8 @@ func _ready() -> void:
 	_register_key_action("subweapon", KEY_K)
 	_register_key_action("cycle_weapon", KEY_Q)
 	_register_key_action("cycle_armor", KEY_R)
+	_register_key_action("cycle_gloves", KEY_T)
+	_register_key_action("cycle_boots", KEY_Y)
 	_register_key_action("cycle_relic", KEY_F)
 	_register_gamepad_actions()
 
@@ -310,6 +312,10 @@ func _physics_process(delta: float) -> void:
 		GameState.cycle_weapon()
 	if Input.is_action_just_pressed("cycle_armor"):
 		GameState.cycle_armor()
+	if Input.is_action_just_pressed("cycle_gloves"):
+		GameState.cycle_gloves()
+	if Input.is_action_just_pressed("cycle_boots"):
+		GameState.cycle_boots()
 	if Input.is_action_just_pressed("cycle_relic"):
 		GameState.cycle_relic()
 	if Input.is_action_just_pressed("attack"):
@@ -320,7 +326,9 @@ func _physics_process(delta: float) -> void:
 		combo_window_left = 0.62
 		attack_left = ATTACK_TIME
 		var weapon: Dictionary = GameState.get_equipped_weapon_data()
-		attack_cooldown = float(weapon.get("speed", 0.19)) * (1.35 if combo_stage == 3 else 1.0)
+		var gloves: Dictionary = GameState.get_equipped_gloves_data()
+		var attack_speed_bonus := clampf(float(gloves.get("attack_speed", 0.0)), -0.15, 0.12)
+		attack_cooldown = float(weapon.get("speed", 0.19)) * (1.0 - attack_speed_bonus) * (1.35 if combo_stage == 3 else 1.0)
 		attack_hit_targets.clear()
 		_perform_attack()
 
@@ -340,7 +348,9 @@ func _physics_process(delta: float) -> void:
 		dodge_trail_left = 0.0
 		var acceleration := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
 		if absf(direction) > 0.01:
-			velocity.x = move_toward(velocity.x, direction * SPEED, acceleration * delta)
+			var boots: Dictionary = GameState.get_equipped_boots_data()
+			var movement_speed := SPEED * clampf(float(boots.get("speed", 1.0)), 0.85, 1.2)
+			velocity.x = move_toward(velocity.x, direction * movement_speed, acceleration * delta)
 		else:
 			var friction := GROUND_FRICTION if is_on_floor() else AIR_ACCEL * 0.22
 			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
