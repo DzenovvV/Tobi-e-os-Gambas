@@ -12,8 +12,11 @@ var timer := 1.0
 var facing := -1
 var attack_cooldown := 0.0
 var defeated := false
+var visual_clock := 0.0
+var sprite: Sprite2D
 
 func _ready() -> void:
+	sprite = get_node_or_null("Sprite2D") as Sprite2D
 	add_to_group("boss")
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	queue_redraw()
@@ -59,7 +62,33 @@ func _physics_process(delta: float) -> void:
 				state = "guard"
 				timer = 0.65
 	move_and_slide()
+	_update_boss_visual(delta)
 	queue_redraw()
+
+func _update_boss_visual(delta: float) -> void:
+	if sprite == null:
+		return
+	visual_clock += delta
+	sprite.flip_h = facing > 0
+	var target_scale := Vector2(1.45, 1.45)
+	var target_position := Vector2(0.0, -9.0)
+	var target_rotation := 0.0
+	match state:
+		"guard":
+			target_position.y += sin(visual_clock * 3.0) * 1.2
+		"signal":
+			target_scale = Vector2(1.58, 1.28)
+			target_position.y += 3.0
+			target_rotation = -facing * 0.035
+		"sweep":
+			target_scale = Vector2(1.62, 1.32)
+			target_rotation = facing * 0.10
+		"retreat":
+			target_scale = Vector2(1.28, 1.52)
+			target_position.x = -facing * 3.0
+	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 11.0))
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 9.0))
+	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 10.0))
 
 func get_boss_health_data() -> Dictionary:
 	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
@@ -85,6 +114,8 @@ func _draw() -> void:
 	draw_rect(Rect2(-48, -66, 96, 7), Color("#201923"))
 	draw_rect(Rect2(-48, -66, 96.0 * float(health) / MAX_HEALTH, 7), Color("#c45b61"))
 	if state == "signal":
+		var pulse := 1.0 + sin(visual_clock * 16.0) * 0.12
+		draw_arc(Vector2(0, -43), 31.0 * pulse, PI, TAU, 24, Color("#e9bd73"), 2.5)
 		draw_circle(Vector2(0, -82), 17, Color(0.83, 0.57, 0.38, 0.3))
 	if state == "sweep":
 		var telegraph_color := Color("#f2c477", 0.92)
