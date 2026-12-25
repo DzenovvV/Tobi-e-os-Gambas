@@ -23,19 +23,21 @@ var wave := 0
 var alive := 0
 var total_defeated := 0
 var wave_in_progress := false
+var intermission_message := ""
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	GameState.visit_region("GagongoForest")
 	$Player.position = GameState.consume_transition_spawn($Player.position)
 	rng.randomize()
+	status_label.text = "RECORDE PESSOAL: ONDA %d" % GameState.best_gagongo_wave
 	_start_next_wave()
 
 func _start_next_wave() -> void:
 	wave += 1
 	wave_in_progress = true
 	var count := mini(3 + wave, 18)
-	wave_label.text = "GAGONGO  •  ONDA %d" % wave
+	wave_label.text = "GAGONGO  •  ONDA %d  |  RECORDE %d" % [wave, maxi(GameState.best_gagongo_wave, wave)]
 	status_label.text = "Prepare-se! %d duelistas chegando." % count
 	alive = count
 	for i in range(count):
@@ -65,10 +67,15 @@ func _on_monkey_defeated(_enemy: Node) -> void:
 		if wave % 5 == 0:
 			GameState.add_coins(wave * 12)
 			GameState.add_experience(wave * 18)
-			status_label.text = "MARCO %d! Bônus recebido. Próxima onda em 4s." % wave
+			intermission_message = "MARCO %d! Bônus recebido." % wave
 		else:
-			status_label.text = "Onda vencida! Próxima em 4 segundos."
+			intermission_message = "ONDA %d CONCLUÍDA." % wave
+		status_label.text = "%s Próxima em 4.0s." % intermission_message
 		timer.start(4.0)
+
+func _process(_delta: float) -> void:
+	if not wave_in_progress and timer.time_left > 0.0:
+		status_label.text = "%s Próxima onda em %.1fs." % [intermission_message, timer.time_left]
 
 func _on_wave_timer_timeout() -> void:
 	_start_next_wave()
