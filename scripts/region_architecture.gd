@@ -37,8 +37,26 @@ func _draw_village() -> void:
 	var trim := Color("#b99a68", 0.72)
 	_draw_house(185.0, 150.0, 92.0, wall, roof, trim)
 	_draw_house(690.0, 174.0, 78.0, Color("#575747", 0.72), Color("#343a38", 0.82), trim)
+	# The workshop facade is deliberately centered on the entrance trigger at x=900.
+	_draw_house(850.0, 148.0, 100.0, Color("#66513f", 0.94), Color("#493744", 0.96), Color("#d0a56c", 0.92))
+	_draw_workshop_entry()
 	_draw_house(1260.0, 142.0, 108.0, wall, Color("#453742", 0.82), trim)
 	_draw_house(1570.0, 180.0, 72.0, Color("#575747", 0.72), roof, trim)
+
+func _draw_workshop_entry() -> void:
+	# Stone surround, recessed timber door, lintel and warm forge-lit window.
+	draw_rect(Rect2(878.0, 222.0, 44.0, 80.0), Color("#302b31"))
+	draw_rect(Rect2(883.0, 229.0, 34.0, 73.0), Color("#9a704b"))
+	draw_rect(Rect2(888.0, 235.0, 24.0, 67.0), Color("#29232b"))
+	draw_rect(Rect2(892.0, 242.0, 16.0, 60.0), Color("#51382f"))
+	draw_rect(Rect2(895.0, 246.0, 10.0, 52.0), Color("#76503a"))
+	draw_circle(Vector2(904.0, 274.0), 2.0, Color("#e8c47d"))
+	draw_rect(Rect2(873.0, 216.0, 54.0, 7.0), Color("#d0a56c"))
+	draw_rect(Rect2(868.0, 224.0, 7.0, 78.0), Color("#8a674b"))
+	draw_rect(Rect2(925.0, 224.0, 7.0, 78.0), Color("#8a674b"))
+	draw_rect(Rect2(856.0, 183.0, 88.0, 18.0), Color("#211f29"))
+	draw_rect(Rect2(860.0, 186.0, 80.0, 12.0), Color("#a77a4f"))
+	draw_string(ThemeDB.fallback_font, Vector2(866.0, 195.0), "HUSKAR", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#fff0c9"))
 
 func _draw_forest() -> void:
 	for x in [150.0, 470.0, 850.0, 1210.0, 1580.0]:
