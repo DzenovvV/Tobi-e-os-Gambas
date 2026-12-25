@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/swamp.gd" id="1_swamp"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="7_pickup"]
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="8_backdrop"]
+[ext_resource type="Script" path="res://scripts/region_landmarks.gd" id="10_landmarks"]
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="9_floor"]
 
 [sub_resource type="RectangleShape2D" id="SwampFloor"]
@@ -16,6 +17,10 @@ size = Vector2(1800, 48)
 
 [node name="RegionalBackdrop" type="Node2D" parent="."]
 script = ExtResource("8_backdrop")
+region_kind = "swamp"
+
+[node name="RegionalLandmarks" type="Node2D" parent="."]
+script = ExtResource("10_landmarks")
 region_kind = "swamp"
 
 [node name="SkunkSwamp" type="Node2D"]
