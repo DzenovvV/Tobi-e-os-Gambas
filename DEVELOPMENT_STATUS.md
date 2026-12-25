@@ -15,6 +15,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Checkpoint persistente: região e posição do último santuário, retomada de sessão e retorno após derrota.
 - [x] Diário de pausa com controles, equipamento, habilidades, missão e progresso dos chefes.
 - [x] Suporte inicial a gamepad: analógico esquerdo, botões de salto/esquiva/ataque/interação, magia, troca de arma e pausa.
+- [x] Câmera com antecipação suave na direção de movimento e leitura vertical de saltos/descidas.
 - [x] Arena de Gagongo com recorde pessoal visível, intervalo de ondas e bônus de marco.
 
 ## Trabalho necessário para chegar a 80%
