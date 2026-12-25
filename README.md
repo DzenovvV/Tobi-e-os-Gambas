@@ -239,3 +239,11 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - A checagem ampliada encontrou e corrigiu a ordem inválida da declaração de recurso em `scenes/hud.tscn`. A correção ainda depende da execução final da CI para ser considerada validada.
 
 - O mapa e a lista textual preservam o segredo de Gagongo: a região e seu recorde só aparecem depois que a área é descoberta; há teste de regressão para os dois estados.
+
+
+## Santuários — ponto de retorno da campanha
+- Ao salvar em um santuário, o jogo registra a região e a posição de Tobi como ponto de retorno, além de restaurar vida e magia.
+- Ao iniciar novamente a campanha, o jogo retorna à última região salva, em vez de sempre começar na Vila dos Animais.
+- Ao ser derrotado, Tobi retorna ao último santuário ativado; o progresso já salvo da campanha permanece preservado.
+- O formato de save foi atualizado para a versão 3, mantendo compatibilidade de leitura com saves anteriores e validando a cena de checkpoint contra a lista oficial de regiões.
+- A validação automatizada cobre as versões antigas, a lista permitida de cenas e os valores padrão do ponto de retorno. O comportamento completo ainda precisa de teste manual no Godot.
