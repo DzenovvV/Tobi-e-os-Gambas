@@ -762,7 +762,7 @@ func _initialize() -> void:
 	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
 		failures.append("region allowlist")
 	state.discovered_secrets = {}
-	if not state._validated_secrets({"village_root_cache": "true", "mountain_sky_cache": true, "manor_mirror_cache": true, "unknown_cache": true}).has("village_root_cache") or not state._validated_secrets({"mountain_sky_cache": true}).has("mountain_sky_cache") or not state._validated_secrets({"manor_mirror_cache": true}).has("manor_mirror_cache"):
+	if not state._validated_secrets({"village_root_cache": "true", "mountain_sky_cache": true, "manor_mirror_cache": true, "manor_archive_cache": true, "unknown_cache": true}).has("village_root_cache") or not state._validated_secrets({"mountain_sky_cache": true}).has("mountain_sky_cache") or not state._validated_secrets({"manor_mirror_cache": true}).has("manor_mirror_cache") or not state._validated_secrets({"manor_archive_cache": true}).has("manor_archive_cache"):
 		failures.append("secret discovery save validation")
 	if state._validated_secrets({"unknown_cache": true}).has("unknown_cache"):
 		failures.append("unknown secret rejection")
@@ -799,6 +799,12 @@ func _initialize() -> void:
 		failures.append("manor mirror cache reward and persistence")
 	if state.discover_secret("manor_mirror_cache", 130, 150) or state.coins != 270:
 		failures.append("manor mirror cache cannot be farmed")
+	if not state.discover_secret("manor_archive_cache", 180, 220):
+		failures.append("manor archive cache first discovery")
+	if state.coins != 450 or state.experience != 535 or not state.has_discovered_secret("manor_archive_cache"):
+		failures.append("manor archive cache reward and persistence")
+	if state.discover_secret("manor_archive_cache", 180, 220) or state.coins != 450:
+		failures.append("manor archive cache cannot be farmed")
 	var blocked_secret_state = GameStateScript.new()
 	blocked_secret_state.save_blocked = true
 	blocked_secret_state.coins = 12
@@ -945,6 +951,39 @@ func _initialize() -> void:
 		if manor_stone == null or manor_stone.visible or manor_trim == null or manor_trim.z_index <= 0:
 			failures.append("manor gallery legacy art layering")
 		manor_platform_root.free()
+
+	# The sealed archive is a post-commander optional room with a persistent one-time reward.
+	var archive_door_file := FileAccess.open("res://scripts/manor_archive_door.gd", FileAccess.READ)
+	if archive_door_file == null:
+		failures.append("manor archive door script resource")
+	else:
+		var archive_door_source := archive_door_file.get_as_text()
+		for archive_door_feature in ["has_defeated_boss(\"commander_gamba\")", "has_ability(\"manor_seal\")", "Input.is_action_just_pressed(\"interact\")", "manor_archive.tscn"]:
+			if not archive_door_source.contains(archive_door_feature):
+				failures.append("manor archive door progression: " + archive_door_feature)
+		archive_door_file.close()
+	var archive_scene := load("res://scenes/manor_archive.tscn") as PackedScene
+	if archive_scene == null:
+		failures.append("manor archive scene resource")
+	else:
+		var archive_root := archive_scene.instantiate()
+		var archive_player := archive_root.get_node_or_null("Player")
+		var archive_return := archive_root.get_node_or_null("ReturnDoor")
+		var archive_cache := archive_root.get_node_or_null("ArchiveCache") as Area2D
+		if archive_player == null or archive_return == null or archive_return.target_scene != "res://scenes/manor.tscn":
+			failures.append("manor archive player and return route")
+		if archive_cache == null or archive_cache.secret_id != "manor_archive_cache" or archive_cache.required_ability != "manor_seal" or archive_cache.coin_reward != 180 or archive_cache.experience_reward != 220:
+			failures.append("manor archive cache progression and reward")
+		archive_root.free()
+	var manor_archive_door_scene := load("res://scenes/manor.tscn") as PackedScene
+	if manor_archive_door_scene == null:
+		failures.append("manor archive entrance scene")
+	else:
+		var manor_archive_root := manor_archive_door_scene.instantiate()
+		var sealed_archive_door := manor_archive_root.get_node_or_null("SealedArchiveDoor")
+		if sealed_archive_door == null:
+			failures.append("manor sealed archive entrance integration")
+		manor_archive_root.free()
 
 	# The mountain secret route now has a readable two-step ascent before the double-jump seal.
 	var mountain_route_scene := load("res://scenes/mountains.tscn") as PackedScene
