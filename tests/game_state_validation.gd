@@ -128,6 +128,30 @@ func _initialize() -> void:
 			failures.append("combo finisher hitbox scaling")
 
 	var enemy_combat_script = load("res://scripts/enemy.gd")
+	if enemy_combat_script != null:
+		if not enemy_combat_script._is_attack_range(110.0, 1):
+			failures.append("scout engages inside ranged band")
+		if enemy_combat_script._is_attack_range(40.0, 1) or enemy_combat_script._is_attack_range(170.0, 1):
+			failures.append("scout maintains safe attack distance")
+		if not enemy_combat_script._is_attack_range(30.0, 0) or enemy_combat_script._is_attack_range(110.0, 0):
+			failures.append("bruiser retains melee engagement range")
+	var scout_projectile_scene := load("res://scenes/skunk_spit.tscn") as PackedScene
+	if scout_projectile_scene == null:
+		failures.append("skunk scout projectile scene")
+	else:
+		var scout_projectile = scout_projectile_scene.instantiate()
+		if not scout_projectile is Area2D:
+			failures.append("skunk scout projectile collision area")
+		scout_projectile.free()
+	var enemy_source_file := FileAccess.open("res://scripts/enemy.gd", FileAccess.READ)
+	if enemy_source_file == null:
+		failures.append("enemy archetype source")
+	else:
+		var enemy_source := enemy_source_file.get_as_text()
+		for scout_feature in ["enum Archetype", "SPIT_PROJECTILE", "SCOUT_MIN_RANGE", "SCOUT_RANGE"]:
+			if not enemy_source.contains(scout_feature):
+				failures.append("scout archetype feature: " + scout_feature)
+		enemy_source_file.close()
 	if enemy_combat_script == null:
 		failures.append("enemy combat script")
 	else:
