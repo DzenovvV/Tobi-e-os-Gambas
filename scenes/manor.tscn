@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/manor.gd" id="1_manor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -18,6 +18,7 @@
 
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="15_foreground"]
 [ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
+[ext_resource type="Script" path="res://scripts/platform_surface_art.gd" id="16_platform_surface"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
@@ -82,6 +83,11 @@ position = Vector2(1240, 278)
 pickup_type = "relic"
 item_id = "moon_charm"
 [node name="SecretGalleryLedge" type="StaticBody2D" parent="."]
+[node name="PlatformSurfaceArt" type="Node2D" parent="SecretGalleryLedge"]
+script = ExtResource("16_platform_surface")
+region_kind = "manor"
+surface_width = 360.0
+
 position = Vector2(900, 226)
 collision_layer = 1
 collision_mask = 0
@@ -90,10 +96,12 @@ collision_mask = 0
 shape = SubResource("ManorSecretLedge")
 
 [node name="LedgeStone" type="Polygon2D" parent="SecretGalleryLedge"]
+visible = false
 polygon = PackedVector2Array(-180, -8, 180, -8, 180, 8, -180, 8)
 color = Color(0.22, 0.18, 0.24, 1)
 
 [node name="LedgeTrim" type="Polygon2D" parent="SecretGalleryLedge"]
+z_index = 1
 position = Vector2(0, -8)
 polygon = PackedVector2Array(-180, 0, 180, 0, 172, 4, -172, 4)
 color = Color(0.67, 0.52, 0.39, 1)
