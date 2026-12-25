@@ -26,3 +26,7 @@ func _draw() -> void:
 	for x in range(0, 1800, 36):
 		draw_rect(Rect2(x, 310, 31, 18), Color("#596268"))
 		draw_rect(Rect2(x + 3, 312, 24, 2), Color("#879197"))
+
+
+func _ready() -> void:
+	GameState.visit_region("RockyMountains")
