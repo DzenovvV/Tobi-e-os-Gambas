@@ -111,7 +111,8 @@ func add_experience(amount: int) -> void:
 		level += 1
 		experience_to_next = int(round(experience_to_next * 1.22))
 		max_health += 8
-		current_health = max_health
+		current_health = get_effective_max_health()
+		current_mp = mini(get_effective_max_mp(), current_mp + 4)
 		stats_changed.emit()
 
 func add_coins(amount: int) -> void:
@@ -177,6 +178,8 @@ func equip_armor(armor_id: String) -> bool:
 	if not owned_armor.has(armor_id) or not armor_data.has(armor_id):
 		return false
 	equipped_armor = str(armor_data[armor_id]["name"])
+	current_health = mini(current_health, get_effective_max_health())
+	current_mp = mini(current_mp, get_effective_max_mp())
 	stats_changed.emit()
 	inventory_changed.emit()
 	save_game()
@@ -193,10 +196,14 @@ func equip_relic(relic_id: String) -> bool:
 	if not owned_relics.has(relic_id) or not relic_data.has(relic_id):
 		return false
 	equipped_relic = str(relic_data[relic_id]["name"])
+	current_mp = mini(current_mp, get_effective_max_mp())
 	stats_changed.emit()
 	inventory_changed.emit()
 	save_game()
 	return true
+
+func get_effective_max_health() -> int:
+	return max_health + int(get_equipped_armor_data().get("health", 0))
 
 func get_total_defense() -> int:
 	return defense + int(get_equipped_armor_data().get("defense", 0))
@@ -260,7 +267,7 @@ func add_item(item_name: String) -> void:
 		inventory_changed.emit()
 
 func heal(amount: int) -> void:
-	current_health = mini(max_health, current_health + amount)
+	current_health = mini(get_effective_max_health(), current_health + amount)
 	stats_changed.emit()
 
 func damage(amount: int) -> void:
