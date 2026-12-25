@@ -1,60 +1,79 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.055, 0.065, 0.085, 0.94)
+border_color = Color(0.66, 0.52, 0.34, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Frame" type="PanelContainer" parent="."]
 offset_left = 12.0
 offset_top = 10.0
-offset_right = 360.0
-offset_bottom = 118.0
+offset_right = 438.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("PanelStyle")
 
-[node name="VBox" type="VBoxContainer" parent="Margin"]
+[node name="Margin" type="MarginContainer" parent="Frame"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Frame/Margin"]
 theme_override_constants/separation = 4
 
-[node name="TopRow" type="HBoxContainer" parent="Margin/VBox"]
+[node name="TopRow" type="HBoxContainer" parent="Frame/Margin/VBox"]
 theme_override_constants/separation = 18
 
-[node name="Level" type="Label" parent="Margin/VBox/TopRow"]
+[node name="Level" type="Label" parent="Frame/Margin/VBox/TopRow"]
 theme_override_colors/font_color = Color(0.95, 0.85, 0.63, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 14
 text = "NÍVEL 01"
 
-[node name="Coins" type="Label" parent="Margin/VBox/TopRow"]
+[node name="Coins" type="Label" parent="Frame/Margin/VBox/TopRow"]
 theme_override_colors/font_color = Color(0.96, 0.77, 0.35, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 14
 text = "◆ 0"
 
-[node name="Weapon" type="Label" parent="Margin/VBox"]
-theme_override_colors/font_color = Color(0.82, 0.86, 0.82, 1)
+[node name="Weapon" type="Label" parent="Frame/Margin/VBox"]
+theme_override_colors/font_color = Color(0.88, 0.86, 0.79, 1)
 theme_override_font_sizes/font_size = 11
 text = "ARMA  Espada enferrujada"
 
-[node name="Health" type="ProgressBar" parent="Margin/VBox"]
-custom_minimum_size = Vector2(220, 12)
+[node name="Health" type="ProgressBar" parent="Frame/Margin/VBox"]
+custom_minimum_size = Vector2(280, 13)
 show_percentage = false
 max_value = 100.0
 value = 100.0
 
-[node name="Experience" type="ProgressBar" parent="Margin/VBox"]
-custom_minimum_size = Vector2(220, 7)
+[node name="Experience" type="ProgressBar" parent="Frame/Margin/VBox"]
+custom_minimum_size = Vector2(280, 7)
 show_percentage = false
 max_value = 100.0
 
-[node name="Quest" type="Label" parent="Margin/VBox"]
+[node name="Magic" type="ProgressBar" parent="Frame/Margin/VBox"]
+custom_minimum_size = Vector2(280, 7)
+show_percentage = false
+max_value = 40.0
+value = 40.0
+
+[node name="Quest" type="Label" parent="Frame/Margin/VBox"]
 theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
 theme_override_font_sizes/font_size = 10
 text = ""
 
-[node name="Hint" type="Label" parent="Margin/VBox"]
-theme_override_colors/font_color = Color(0.67, 0.72, 0.69, 1)
+[node name="Hint" type="Label" parent="Frame/Margin/VBox"]
+theme_override_colors/font_color = Color(0.73, 0.76, 0.72, 1)
 theme_override_font_sizes/font_size = 9
-text = "A/D mover  •  Espaço saltar  •  Shift esquivar  •  J atacar"
-
-[node name="Magic" type="ProgressBar" parent="Margin/VBox"]
-custom_minimum_size = Vector2(220, 7)
-show_percentage = false
-max_value = 40.0
-value = 40.0
+text = "A/D mover • Espaço pular • Shift esquivar • J atacar"
