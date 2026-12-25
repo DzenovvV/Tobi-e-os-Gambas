@@ -40,6 +40,9 @@ func _draw() -> void:
 	_draw_bookshelves(430, 26, 210, 268, 0)
 	_draw_bookshelves(1120, 18, 250, 276, 1)
 	_draw_gallery()
+	_draw_abandoned_portraits()
+	_draw_scattered_tomes()
+	_draw_cracked_mirror()
 	_draw_chandelier(820, 12)
 	_draw_wall_sconces()
 	_draw_furniture()
@@ -182,6 +185,71 @@ func _draw_gallery() -> void:
 		draw_rect(Rect2(x + 18, 87, 30, 40), Color("#252b35"))
 		draw_rect(Rect2(x + 30, 82, 5, 7), GOLD)
 		draw_rect(Rect2(x - 8, 150, 82, 4), GOLD.darkened(0.25))
+
+
+func _draw_abandoned_portraits() -> void:
+	# A family portrait preserves a subtle clue: the long-eared silhouette.
+	for portrait in [
+		{"x": 560.0, "y": 62.0, "w": 76.0, "h": 92.0, "covered": false},
+		{"x": 1360.0, "y": 70.0, "w": 70.0, "h": 84.0, "covered": true}
+	]:
+		var x: float = portrait["x"]
+		var y: float = portrait["y"]
+		var w: float = portrait["w"]
+		var h: float = portrait["h"]
+		draw_rect(Rect2(x - 5, y - 5, w + 10, h + 10), SHADOW)
+		draw_rect(Rect2(x - 2, y - 2, w + 4, h + 4), GOLD.darkened(0.28))
+		draw_rect(Rect2(x + 3, y + 3, w - 6, h - 6), Color("#302631"))
+		draw_rect(Rect2(x + 8, y + 8, w - 16, h - 16), Color("#51414a"))
+		draw_circle(Vector2(x + w * 0.5, y + 35), 15.0, Color("#29232e"))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x + w * 0.5 - 10, y + 26), Vector2(x + w * 0.5 - 13, y + 8),
+			Vector2(x + w * 0.5 - 3, y + 22), Vector2(x + w * 0.5 + 3, y + 22),
+			Vector2(x + w * 0.5 + 13, y + 7), Vector2(x + w * 0.5 + 10, y + 28)
+		]), Color("#887b83", 0.62))
+		draw_rect(Rect2(x + 15, y + 61, w - 30, 17), Color("#302631"))
+		if portrait["covered"]:
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(x - 1, y + 2), Vector2(x + w + 2, y + 4),
+				Vector2(x + w - 5, y + h * 0.48), Vector2(x + w - 17, y + h * 0.42),
+				Vector2(x + 9, y + h - 2)
+			]), Color("#211a25", 0.86))
+			draw_line(Vector2(x + 8, y + 12), Vector2(x + w - 8, y + h - 10), GOLD.darkened(0.5), 1)
+
+func _draw_scattered_tomes() -> void:
+	# Fallen books and loose pages break the otherwise orderly library rhythm.
+	for tome in [
+		{"x": 352.0, "y": 286.0, "w": 31.0, "h": 8.0, "color": Color("#704044")},
+		{"x": 392.0, "y": 291.0, "w": 24.0, "h": 7.0, "color": Color("#43515c")},
+		{"x": 1260.0, "y": 286.0, "w": 36.0, "h": 9.0, "color": Color("#8b6946")}
+	]:
+		var x: float = tome["x"]
+		var y: float = tome["y"]
+		var w: float = tome["w"]
+		var h: float = tome["h"]
+		var cover: Color = tome["color"]
+		draw_rect(Rect2(x, y, w, h), SHADOW)
+		draw_rect(Rect2(x + 1, y - 2, w - 2, h - 2), cover)
+		draw_rect(Rect2(x + 4, y - 1, 2, h - 3), GOLD.darkened(0.3))
+		draw_rect(Rect2(x + 7, y, w - 10, 1), Color("#d5c4a5", 0.72))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(438, 289), Vector2(451, 284), Vector2(458, 291), Vector2(446, 297)
+	]), Color("#d2c2a4", 0.68))
+	draw_line(Vector2(444, 290), Vector2(451, 289), Color("#756b63", 0.7), 1)
+
+func _draw_cracked_mirror() -> void:
+	# A damaged mirror catches a thin cold glint, not a full-screen light wash.
+	draw_rect(Rect2(1018, 58, 62, 104), SHADOW)
+	draw_rect(Rect2(1022, 62, 54, 96), GOLD.darkened(0.32))
+	draw_rect(Rect2(1027, 67, 44, 86), Color("#27313d"))
+	draw_rect(Rect2(1031, 71, 36, 78), Color("#596b79", 0.42))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(1032, 74), Vector2(1044, 71), Vector2(1058, 91),
+		Vector2(1048, 104), Vector2(1054, 119), Vector2(1040, 145),
+		Vector2(1037, 111), Vector2(1043, 98)
+	]), Color("#c2d1d5", 0.66))
+	draw_line(Vector2(1032, 74), Vector2(1065, 145), Color("#dce5e4", 0.72), 1)
+	draw_rect(Rect2(1012, 160, 74, 4), GOLD.darkened(0.25))
 
 func _draw_chandelier(x: int, y: int) -> void:
 	draw_rect(Rect2(x - 2, y, 4, 30), Color("#16121a"))
