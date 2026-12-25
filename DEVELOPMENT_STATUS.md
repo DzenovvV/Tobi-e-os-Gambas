@@ -30,7 +30,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 ### 2. Cenários e identidade das regiões
 - [ ] Substituir gradualmente desenhos provisórios por tilesets modulares de pixel art.
 - [x] Integrar silhuetas de fundo específicas para Vila, Floresta, Montanhas, Mansão, Pântano, Fortaleza e Santuário, com paletas e camadas próprias; adicionar testes de associação por região.
-- [x] Criar uma primeira camada de acabamento do piso com materiais, bordas e microdetalhes cromáticos próprios para as sete regiões; integração coberta por verificações de cena.
+- [x] Refinar o piso das sete regiões com módulos de 32 px alinhados à grade, bordas em camadas e marcas de material por bioma; integração coberta por verificações automatizadas. Ainda é desenho procedural, não tileset final em spritesheet.
 - [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.
 - [x] Adicionar partículas ambientais animadas e discretas, com cor, direção e velocidade próprias para cada região; integração coberta por verificações de cena.
 - [x] Integrar acentos de luz ambiental pulsante e paleta específica nas sete regiões, atrás dos personagens; associação coberta por verificações de cena.
