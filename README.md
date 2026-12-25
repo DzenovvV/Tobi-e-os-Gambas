@@ -164,3 +164,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Itens duplicados ou malformados são descartados; habilidades e regiões desconhecidas não são aceitas; missões recebem estado e progresso coerentes; chefes são filtrados pela lista oficial.
 - O carregamento rejeita a estrutura principal do save quando ela não é um dicionário válido e limita valores extremos do recorde de Gagongo e dos atributos.
 - Esta proteção reduz falhas causadas por arquivos de progresso danificados ou modificados, sem substituir testes de compatibilidade com saves reais no Godot.
+
+## Ajustes de progressão e recompensa
+- Ganhos de experiência agora atualizam a HUD mesmo quando não provocam subida de nível, evitando barras e números defasados durante a campanha.
+- A recompensa da missão de Laika agora concede o Broche de Laika como relíquia equipável do catálogo, em vez de apenas registrar o nome no inventário.
