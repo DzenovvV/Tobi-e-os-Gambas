@@ -180,3 +180,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Tolerância a valores malformados no save
 - Conversões numéricas e booleanas do arquivo de progresso agora passam por leitores seguros, com valores padrão quando o tipo ou o conteúdo não é válido.
 - Isso complementa a validação de estrutura e de coleções, reduzindo o risco de falha ao carregar arquivos com tipos inesperados em atributos, progresso de missão ou estado de conclusão.
+
+## Guardas adicionais de estado
+- A rotina de cura ignora valores nulos ou negativos, evitando que uma chamada de cura malformada reduza a vida.
+- O registro de chefes derrotados agora aceita somente IDs oficiais do catálogo, mantendo o mapa e o progresso de patentes consistentes.
