@@ -4,16 +4,22 @@ const DAMAGE_NUMBER := preload("res://scripts/damage_number.gd")
 const PICKUP_SCENE := preload("res://scenes/pickup.tscn")
 
 enum State { PATROL, CHASE, WINDUP, STRIKE, RECOVER, HURT }
+enum Archetype { BRUISER, SCOUT }
+
+const SPIT_PROJECTILE := preload("res://scenes/skunk_spit.tscn")
 
 const PATROL_SPEED := 27.0
 const CHASE_SPEED := 53.0
 const GRAVITY := 900.0
 const DETECT_RANGE := 205.0
 const STRIKE_RANGE := 34.0
+const SCOUT_RANGE := 142.0
+const SCOUT_MIN_RANGE := 82.0
 const WINDUP_TIME := 0.42
 const STRIKE_TIME := 0.16
 const RECOVER_TIME := 0.72
 
+@export var archetype: Archetype = Archetype.BRUISER
 @export var max_health := 58
 @export var contact_damage := 10
 var health := 58
@@ -61,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		State.CHASE:
 			if not is_instance_valid(player) or absf(distance) > DETECT_RANGE * 1.45 or vertical_distance > 96.0:
 				state = State.PATROL
-			elif absf(distance) <= STRIKE_RANGE and attack_cooldown <= 0.0:
+			elif _is_attack_range(absf(distance)) and attack_cooldown <= 0.0:
 				direction = 1 if distance > 0.0 else -1
 				state = State.WINDUP
 				state_timer = WINDUP_TIME
@@ -69,7 +75,12 @@ func _physics_process(delta: float) -> void:
 				velocity.x = 0.0
 			else:
 				direction = 1 if distance > 0.0 else -1
-				velocity.x = move_toward(velocity.x, direction * CHASE_SPEED, CHASE_SPEED * 3.2 * delta)
+				var desired_speed := CHASE_SPEED
+				if archetype == Archetype.SCOUT and absf(distance) < SCOUT_MIN_RANGE:
+					desired_speed = -CHASE_SPEED * 0.72
+				elif archetype == Archetype.SCOUT and absf(distance) <= SCOUT_RANGE:
+					desired_speed = 0.0
+				velocity.x = move_toward(velocity.x, direction * desired_speed, CHASE_SPEED * 3.2 * delta)
 		State.WINDUP:
 			velocity.x = move_toward(velocity.x, 0.0, CHASE_SPEED * 5.0 * delta)
 			if state_timer <= 0.0:
@@ -99,6 +110,11 @@ func _physics_process(delta: float) -> void:
 	_update_visual(delta)
 	queue_redraw()
 
+static func _is_attack_range(distance: float, enemy_archetype: int = Archetype.BRUISER) -> bool:
+	if enemy_archetype == Archetype.SCOUT:
+		return distance >= SCOUT_MIN_RANGE and distance <= SCOUT_RANGE
+	return distance <= STRIKE_RANGE
+
 func _patrol() -> void:
 	if global_position.x < patrol_origin - patrol_limit:
 		direction = 1
@@ -114,6 +130,13 @@ static func is_strike_connected(delta_to_player: Vector2, attack_direction: int)
 
 func _apply_strike(player: CharacterBody2D) -> void:
 	if not is_instance_valid(player) or attack_has_hit:
+		return
+	if archetype == Archetype.SCOUT:
+		var spit = SPIT_PROJECTILE.instantiate()
+		spit.direction = direction
+		spit.global_position = global_position + Vector2(direction * 15.0, -14.0)
+		get_tree().current_scene.add_child(spit)
+		attack_has_hit = true
 		return
 	var delta_to_player := player.global_position - global_position
 	# The attack only connects inside the announced forward arc.
@@ -155,10 +178,11 @@ func _update_visual(delta: float) -> void:
 			target_scale = Vector2(1.12, 0.90)
 			target_rotation = deg_to_rad(sin(visual_time * 65.0) * 3.0 - 5.0 * direction)
 	sprite.flip_h = direction > 0
+	sprite.modulate = Color("#b7d5a1") if archetype == Archetype.SCOUT and hurt_flash <= 0.0 else (Color("#1a1a1d") if hurt_flash <= 0.0 else Color(1.5, 1.2, 1.2))
 	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 18.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
 	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 18.0))
-	sprite.modulate = Color(1.5, 1.2, 1.2) if hurt_flash > 0.0 else Color.WHITE
+	
 
 func take_damage(amount: int) -> void:
 	if health <= 0:
