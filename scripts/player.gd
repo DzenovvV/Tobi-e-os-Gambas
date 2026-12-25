@@ -50,6 +50,8 @@ func _ready() -> void:
 	_register_key_action("interact", KEY_E)
 	_register_key_action("subweapon", KEY_K)
 	_register_key_action("cycle_weapon", KEY_Q)
+	_register_key_action("cycle_armor", KEY_R)
+	_register_key_action("cycle_relic", KEY_F)
 
 func _register_key_action(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -134,6 +136,10 @@ func _physics_process(delta: float) -> void:
 		_cast_magic()
 	if Input.is_action_just_pressed("cycle_weapon"):
 		GameState.cycle_weapon()
+	if Input.is_action_just_pressed("cycle_armor"):
+		GameState.cycle_armor()
+	if Input.is_action_just_pressed("cycle_relic"):
+		GameState.cycle_relic()
 	if Input.is_action_just_pressed("attack"):
 		attack_buffer_left = ATTACK_BUFFER_TIME
 	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0:
@@ -173,7 +179,7 @@ func _perform_attack() -> void:
 			var combo_bonus := 0 if combo_stage == 1 else (5 if combo_stage == 2 else 12)
 			var weapon_damage := int(weapon.get("damage", 15))
 			var kind_bonus := 5 if str(weapon.get("kind", "sword")) == "axe" and combo_stage == 3 else 0
-			target.take_damage(GameState.strength + weapon_damage + combo_bonus + kind_bonus)
+			target.take_damage(GameState.get_total_strength() + weapon_damage + combo_bonus + kind_bonus)
 
 func _cast_magic() -> void:
 	if magic_cooldown > 0.0 or not GameState.spend_mp(12):
@@ -181,14 +187,14 @@ func _cast_magic() -> void:
 	magic_cooldown = 0.48
 	var projectile = MAGIC_PROJECTILE.instantiate()
 	projectile.direction = facing
-	projectile.damage = GameState.strength + 24
+	projectile.damage = GameState.get_total_strength() + 24
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = global_position + Vector2(facing * 18.0, -17.0)
 
 func take_damage(amount: int) -> void:
 	if invulnerable_left > 0.0:
 		return
-	GameState.damage(maxi(1, amount - GameState.defense))
+	GameState.damage(maxi(1, amount - GameState.get_total_defense()))
 	health = GameState.current_health
 	max_health = GameState.max_health
 	invulnerable_left = 0.65
