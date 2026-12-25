@@ -48,6 +48,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [ ] Expandir os tilesets para plataformas elevadas, escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
+- [x] Integrar a fachada da oficina à arquitetura da Vila, com letreiro e porta alinhada ao portal; exigir interação consciente (E) para entrar e sair, com indicação contextual e testes de regressão.
 - [x] Integrar silhuetas de fundo específicas para Vila, Floresta, Montanhas, Mansão, Pântano, Fortaleza e Santuário, com paletas e camadas próprias; adicionar testes de associação por região.
 - [x] Refinar o piso das sete regiões com módulos de 32 px alinhados à grade, bordas em camadas e marcas de material por bioma; integração coberta por verificações automatizadas. Ainda é desenho procedural, não tileset final em spritesheet.
 - [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.
