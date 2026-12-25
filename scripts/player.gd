@@ -155,6 +155,7 @@ func _process(delta: float) -> void:
 			bob = sin(visual_state_time * 28.0) * 1.2
 	var target_scale := base_sprite_scale
 	var target_rotation := 0.0
+	var target_skew := get_visual_skew(visual_state, visual_time, facing)
 	var target_x := 0.0
 	# Action-specific silhouette poses preserve the approved Lionhead design.
 	var target_y := -32.0 + bob
@@ -218,6 +219,7 @@ func _process(delta: float) -> void:
 	sprite.position = sprite.position.lerp(Vector2(target_x, target_y), minf(1.0, delta * 16.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
 	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 16.0))
+	sprite.skew = lerpf(sprite.skew, target_skew, minf(1.0, delta * 12.0))
 	if hurt_flash_left > 0.0:
 		sprite.modulate = Color(1.5, 1.15, 1.15, 1.0)
 	elif dodge_left > 0.0 and int(visual_time * 34.0) % 2 == 0:
@@ -362,6 +364,29 @@ static func get_transition_scale(from_state: String, to_state: String, weight: f
 		"dodge":
 			return Vector2(1.0 + 0.06 * pulse, 1.0 - 0.05 * pulse)
 	return Vector2.ONE
+
+static func get_visual_skew(state: String, phase: float, direction: int) -> float:
+	# A restrained shear gives the mane and burgundy cape a sense of drag
+	# without changing the Sprite2D texture, pivot, or physics silhouette.
+	var facing_sign := -1.0 if direction < 0 else 1.0
+	match state:
+		"idle":
+			return sin(phase * 2.8) * 0.008
+		"walk":
+			return sin(phase * 11.0) * 0.018 * facing_sign
+		"run":
+			return -0.035 * facing_sign + sin(phase * 17.0) * 0.025
+		"jump":
+			return -0.025 * facing_sign
+		"fall":
+			return 0.018 * facing_sign
+		"dodge":
+			return -0.055 * facing_sign
+		"attack":
+			return 0.032 * facing_sign
+		"hurt":
+			return -0.02 * facing_sign
+	return 0.0
 
 static func get_next_combo_stage(current_stage: int, combo_window_remaining: float) -> int:
 	return (clampi(current_stage, 0, 3) % 3) + 1 if combo_window_remaining > 0.0 else 1
