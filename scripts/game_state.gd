@@ -8,6 +8,7 @@ signal quest_changed(quest_id: String)
 var quests: Dictionary = {}
 var defeated_bosses: Array[String] = []
 var visited_regions: Dictionary = {}
+var discovered_secrets: Dictionary = {}
 var game_completed := false
 var save_blocked := false
 var best_gagongo_wave := 0
@@ -64,7 +65,7 @@ const REGION_NAMES := {
 	"RabbitSanctum": "Santuário do Exílio",
 	"GagongoForest": "Floresta Gagongo"
 }
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 const DEFAULT_CHECKPOINT_SCENE := "res://scenes/world.tscn"
 const CHECKPOINT_SCENES: Array[String] = [
 	"res://scenes/world.tscn", "res://scenes/forest.tscn",
@@ -109,6 +110,28 @@ func consume_transition_spawn(default_position: Vector2) -> Vector2:
 	var spawn_position := pending_transition_spawn
 	pending_transition_spawn = Vector2(-1.0, -1.0)
 	return spawn_position
+
+func has_discovered_secret(secret_id: String) -> bool:
+	return discovered_secrets.get(secret_id, false)
+
+func discover_secret(secret_id: String, coin_reward: int, experience_reward: int) -> bool:
+	if save_blocked or secret_id != "village_root_cache" or has_discovered_secret(secret_id):
+		return false
+	discovered_secrets[secret_id] = true
+	add_coins(maxi(0, coin_reward))
+	add_experience(maxi(0, experience_reward))
+	save_game()
+	inventory_changed.emit()
+	return true
+
+func _validated_secrets(raw_secrets: Variant) -> Dictionary:
+	var result: Dictionary = {}
+	if not (raw_secrets is Dictionary):
+		return result
+	for secret_id in ["village_root_cache"]:
+		if _safe_bool(raw_secrets.get(secret_id, false)):
+			result[secret_id] = true
+	return result
 
 func visit_region(scene_name: String) -> void:
 	if not REGION_NAMES.has(scene_name) or visited_regions.get(scene_name, false):
@@ -435,6 +458,7 @@ func save_game() -> bool:
 		"weapon_upgrade_levels": weapon_upgrade_levels,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
+		"discovered_secrets": discovered_secrets,
 		"best_gagongo_wave": best_gagongo_wave, "game_completed": game_completed,
 		"checkpoint_scene_path": checkpoint_scene_path,
 		"checkpoint_x": checkpoint_position.x, "checkpoint_y": checkpoint_position.y
@@ -636,6 +660,7 @@ func load_game() -> bool:
 		if BOSS_NAMES.has(boss_id):
 			defeated_bosses.append(boss_id)
 	visited_regions = _validated_region_flags(data.get("visited_regions", {}))
+	discovered_secrets = _validated_secrets(data.get("discovered_secrets", {}))
 	var saved_checkpoint_scene := str(data.get("checkpoint_scene_path", DEFAULT_CHECKPOINT_SCENE))
 	checkpoint_scene_path = saved_checkpoint_scene if is_valid_checkpoint_scene(saved_checkpoint_scene) else DEFAULT_CHECKPOINT_SCENE
 	checkpoint_position = Vector2(
