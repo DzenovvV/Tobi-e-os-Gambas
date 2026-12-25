@@ -1,6 +1,6 @@
 extends Area2D
 
-@export_enum("coin", "heart", "experience", "ability", "weapon") var pickup_type := "coin"
+@export_enum("coin", "heart", "experience", "ability", "weapon", "mana") var pickup_type := "coin"
 @export var amount := 10
 @export var item_id := ""
 @export var item_name := ""
@@ -30,6 +30,9 @@ func _draw() -> void:
 		"experience":
 			draw_rect(Rect2(-4, -6, 8, 12), Color("#66c6d4"))
 			draw_rect(Rect2(-2, -3, 4, 6), Color("#d9ffff"))
+		"mana":
+			draw_circle(Vector2.ZERO, 7.0, Color("#347da8"))
+			draw_circle(Vector2.ZERO, 3.0, Color("#b7f3ff"))
 		_:
 			draw_rect(Rect2(-5, -5, 10, 10), Color("#a98ae6"))
 			draw_rect(Rect2(-2, -2, 4, 4), Color("#f1e8ff"))
@@ -48,5 +51,10 @@ func _on_body_entered(body: Node2D) -> void:
 			GameState.unlock_ability(item_id)
 			GameState.add_item(item_name if item_name != "" else item_id)
 		"weapon":
-			GameState.add_item(item_name)
+			if item_id != "":
+				GameState.add_weapon(item_id)
+			else:
+				GameState.add_item(item_name)
+		"mana":
+			GameState.restore_mp(amount)
 	queue_free()
