@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.28
 		"bash":
 			velocity.x = facing * 145.0
-			if absf(dx) < 34.0 and hit_cooldown <= 0.0:
+			if absf(dx) < 34.0 and absf(player.global_position.y - global_position.y) <= 36.0 and hit_cooldown <= 0.0:
 				if player.has_method("take_damage"):
 					player.take_damage(13)
 				hit_cooldown = 0.85
