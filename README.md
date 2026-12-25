@@ -12,6 +12,8 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 - Espaço: pular
 - Shift: esquivar
 - J: atacar
+- K: disparar magia (consome MP)
+- Q: trocar arma
 - E: interagir
 - M: abrir/fechar o mapa de Valdora
 
