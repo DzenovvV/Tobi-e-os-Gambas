@@ -93,9 +93,9 @@ func _register_map_action() -> void:
 
 func _build_map_panel() -> void:
 	map_panel = PanelContainer.new()
-	map_panel.position = Vector2(390, 12)
-	map_panel.custom_minimum_size = Vector2(235, 320)
-	map_panel.size = Vector2(235, 320)
+	map_panel.position = Vector2(390, 8)
+	map_panel.custom_minimum_size = Vector2(235, 344)
+	map_panel.size = Vector2(235, 344)
 	map_panel.visible = false
 	add_child(map_panel)
 	var margin := MarginContainer.new()
@@ -113,7 +113,7 @@ func _build_map_panel() -> void:
 	column.add_child(heading)
 	map_text = Label.new()
 	map_text.add_theme_color_override("font_color", Color("#e6e0d6"))
-	map_text.add_theme_font_size_override("font_size", 11)
+	map_text.add_theme_font_size_override("font_size", 10)
 	column.add_child(map_text)
 	var footer := Label.new()
 	footer.text = "M  •  fechar mapa"
