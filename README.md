@@ -247,3 +247,10 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Ao ser derrotado, Tobi retorna ao último santuário ativado; o progresso já salvo da campanha permanece preservado.
 - O formato de save foi atualizado para a versão 3, mantendo compatibilidade de leitura com saves anteriores e validando a cena de checkpoint contra a lista oficial de regiões.
 - A validação automatizada cobre as versões antigas, a lista permitida de cenas e os valores padrão do ponto de retorno. O comportamento completo ainda precisa de teste manual no Godot.
+
+
+## Menu de pausa e retorno seguro
+- A tecla ESC abre um painel de pausa com resumo de nível, moedas e vida, além dos controles essenciais.
+- O menu oferece continuar a exploração ou retornar ao último santuário ativado.
+- O painel continua processando entradas enquanto a árvore do jogo está pausada, evitando um menu que não possa ser fechado.
+- A suíte de regressão verifica a presença do menu, seu modo de processamento e a ação de retorno ao checkpoint.
