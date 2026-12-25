@@ -87,6 +87,8 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainAscentShelf"]
+one_way_collision = true
+one_way_collision_margin = 6.0
 shape = SubResource("MountainAscentShelfShape")
 
 [node name="ShelfStone" type="Polygon2D" parent="MountainAscentShelf"]
@@ -104,6 +106,8 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainRidgeStep"]
+one_way_collision = true
+one_way_collision_margin = 6.0
 shape = SubResource("MountainRidgeStepShape")
 
 [node name="StepStone" type="Polygon2D" parent="MountainRidgeStep"]
@@ -121,6 +125,8 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainSecretLedge"]
+one_way_collision = true
+one_way_collision_margin = 6.0
 shape = SubResource("MountainSecretLedge")
 
 [node name="LedgeArt" type="Polygon2D" parent="MountainSecretLedge"]
