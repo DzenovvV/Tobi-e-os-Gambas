@@ -35,7 +35,8 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Isolar e cobrir com testes automatizados o cálculo de dano, progressão do combo, janela de encadeamento e buffer de entrada, perfis de hitbox por arma e janela direcional/vertical dos ataques inimigos.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
 - [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes (investida, salto/impacto, varredura, esporos, combo/abalo e duas fases do antagonista final).
-- [x] Adicionar barra de chefe na HUD, com identificação nominal e vida dinâmica para os sete confrontos.\n- [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
+- [x] Adicionar barra de chefe na HUD, com identificação nominal e vida dinâmica para os sete confrontos.
+- [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
 - [ ] Diferenciar visual e mecanicamente mais arquétipos de inimigos comuns.
 
 ### 4. Som e apresentação
