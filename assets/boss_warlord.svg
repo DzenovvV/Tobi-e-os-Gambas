@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="60" height="62" viewBox="0 0 60 62" shape-rendering="crispEdges">
-<path fill="#111217" d="M9 18 3 4 19 11 40 11 57 4 51 21 56 47 43 57 15 57 4 46Z"/>
-<path fill="#e9e1d2" d="M27 8h7v31h-7zM18 18h25v17H18z"/>
-<path fill="#29213d" d="M5 27h50v20H5zM14 44h32v11H14z"/>
-<path fill="#a72e43" d="M7 25h11v18H7zM42 25h11v18H42zM20 36h20v7H20z"/>
-<path fill="#e0bd69" d="M17 12 30 0 43 12 30 20Z"/>
-<path fill="#f4d27a" d="M16 22h6v5h-6zM38 22h6v5h-6z"/>
-<path fill="#d6b76a" d="M2 32h12v8H2zM46 32h12v8H46zM24 43h12v5H24z"/>
-<path fill="#15161d" d="M13 55h12v7H13zM35 55h12v7H35z"/>
-<path fill="#eee5d2" d="M25 29h10v4H25z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 76 76" shape-rendering="crispEdges">
+<path fill="#9e716a" d="M15 56h-8v4H3v4h11v-3h7v-3h5v-4h-6z"/><path fill="#17151d" d="M17 64h43v5H17zM17 51h14v14H13v-5h4zM47 51h13v14h-5v-5h-8z"/>
+<path fill="#17131b" d="M12 29 6 7 22 14 54 13 69 6 63 32 67 51 54 60H18L7 50z"/><path fill="#c18d82" d="M9 13 5 3l10 6 7 9-9 2zM60 17l9-13 5 5-8 19z"/>
+<path fill="#eee4d5" d="M31 14h13v38H31zM21 24h34v22H21z"/><path fill="#cfc2b4" d="M13 29h15v16H13zM49 28h15v17H49z"/>
+<path fill="#29213d" d="M7 35h62v19H7zM16 51h45v9H16z"/><path fill="#49365c" d="M11 36h54v6H11zM19 46h40v5H19z"/>
+<path fill="#a72e43" d="M8 30h13v19H8zM55 29h13v20H55zM25 44h26v8H25z"/><path fill="#d65a62" d="M11 32h7v12h-7zM58 31h7v13h-7z"/>
+<path fill="#241d32" d="M12 22 18 8 30 4 46 4 59 10 64 24 53 20 45 14 29 14 20 22z"/><path fill="#8c7894" d="M18 12 30 3 46 4 58 12 49 14 38 9 27 10z"/>
+<path fill="#e0bd69" d="M29 7h17v6H29zM22 19h9v5h-9zM46 19h9v5h-9zM29 48h19v5H29z"/><path fill="#f4d27a" d="M21 29h6v5h-6zM49 29h6v5h-6z"/><path fill="#15161d" d="M22 30h3v3h-3zM50 30h3v3h-3z"/>
+<path fill="#b9c0c4" d="M32 34h12v6H32z"/><path fill="#eee5d2" d="M32 41h12v5H32z"/>
+<path fill="#d6b76a" d="M2 34h15v10H2zM59 34h15v10H59zM32 52h13v6H32z"/><path fill="#f1d38a" d="M5 36h8v5H5zM63 36h8v5h-8z"/><path fill="#654c3b" d="M20 59h13v5H20zM46 59h13v5H46z"/>
 </svg>
