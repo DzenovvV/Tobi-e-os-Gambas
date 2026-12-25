@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, 180.0 * delta)
 		move_and_slide()
 		return
-	if absf(dx) > 1.0:
+	if absf(dx) > 1.0 and state in ["patrol", "recover"]:
 		facing = 1 if dx > 0.0 else -1
 	match state:
 		"patrol":
