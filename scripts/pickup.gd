@@ -33,6 +33,21 @@ func _draw() -> void:
 		"mana":
 			draw_circle(Vector2.ZERO, 7.0, Color("#347da8"))
 			draw_circle(Vector2.ZERO, 3.0, Color("#b7f3ff"))
+		"ability":
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -9), Vector2(8, 0), Vector2(0, 9), Vector2(-8, 0)]), Color("#7956ad"))
+			draw_rect(Rect2(-2, -5, 4, 10), Color("#e5c47b"))
+			draw_rect(Rect2(-5, -2, 10, 4), Color("#e5c47b"))
+		"weapon":
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -10), Vector2(4, -3), Vector2(2, 5), Vector2(-2, 5), Vector2(-4, -3)]), Color("#b8d2df"))
+			draw_rect(Rect2(-2, 4, 4, 7), Color("#805638"))
+			draw_rect(Rect2(-5, 5, 10, 2), Color("#d8b36d"))
+		"armor":
+			draw_colored_polygon(PackedVector2Array([Vector2(-7, -6), Vector2(-3, -9), Vector2(0, -6), Vector2(3, -9), Vector2(7, -6), Vector2(6, 5), Vector2(0, 9), Vector2(-6, 5)]), Color("#658c9b"))
+			draw_rect(Rect2(-2, -5, 4, 11), Color("#d0b57d"))
+		"relic":
+			draw_circle(Vector2.ZERO, 8.0, Color("#b98b45"))
+			draw_circle(Vector2.ZERO, 5.0, Color("#2c2635"))
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -5), Vector2(4, 0), Vector2(0, 5), Vector2(-4, 0)]), Color("#f0d68b"))
 		_:
 			draw_rect(Rect2(-5, -5, 10, 10), Color("#a98ae6"))
 			draw_rect(Rect2(-2, -2, 4, 4), Color("#f1e8ff"))
