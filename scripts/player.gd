@@ -114,6 +114,10 @@ func _register_key_action(action: String, key: Key) -> void:
 
 func _process(delta: float) -> void:
 	visual_time += delta
+	# Gentle look-ahead gives the player more readable space in the direction
+	# of travel, while vertical velocity previews jumps and drops.
+	var camera_target := Vector2(float(facing) * 24.0, clampf(-velocity.y * 0.045, -12.0, 12.0))
+	camera_base_offset = camera_base_offset.lerp(camera_target, minf(1.0, delta * 3.2))
 	var next_visual_state := _resolve_visual_state()
 	if next_visual_state != visual_state:
 		visual_state = next_visual_state
