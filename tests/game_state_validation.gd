@@ -374,6 +374,16 @@ func _initialize() -> void:
 			failures.append("dagger impact remains the lightest profile")
 		if player_combat_script.get_weapon_impact_scale("sword", 3) <= player_combat_script.get_weapon_impact_scale("sword", 1):
 			failures.append("combo finisher impact escalates")
+		var sword_visual: Dictionary = player_combat_script.get_attack_visual_profile("sword")
+		var whip_visual: Dictionary = player_combat_script.get_attack_visual_profile("whip")
+		var axe_visual: Dictionary = player_combat_script.get_attack_visual_profile("axe")
+		var dagger_visual: Dictionary = player_combat_script.get_attack_visual_profile("dagger")
+		if float(whip_visual.reach) <= float(sword_visual.reach) or int(whip_visual.trails) != 2:
+			failures.append("whip swing has an extended double-trail profile")
+		if float(axe_visual.width) <= float(sword_visual.width):
+			failures.append("axe swing carries a heavier visual profile")
+		if float(dagger_visual.reach) >= float(sword_visual.reach) or int(dagger_visual.trails) != 2:
+			failures.append("dagger swing stays compact with paired trails")
 		var sword_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "sword")
 		var whip_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "whip")
 		var dagger_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "dagger")
