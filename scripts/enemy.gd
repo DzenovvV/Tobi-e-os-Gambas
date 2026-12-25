@@ -134,8 +134,8 @@ func _apply_strike(player: CharacterBody2D) -> void:
 	if archetype == Archetype.SCOUT:
 		var spit = SPIT_PROJECTILE.instantiate()
 		spit.direction = direction
-		spit.global_position = global_position + Vector2(direction * 15.0, -14.0)
 		get_tree().current_scene.add_child(spit)
+		spit.global_position = global_position + Vector2(direction * 15.0, -14.0)
 		attack_has_hit = true
 		return
 	var delta_to_player := player.global_position - global_position
