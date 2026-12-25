@@ -412,9 +412,9 @@ static func get_weapon_impact_scale(weapon_kind: String, combo: int) -> float:
 func _spawn_weapon_impact(world_position: Vector2, weapon_kind: String, combo: int) -> void:
 	var impact := Node2D.new()
 	impact.name = "WeaponImpact"
-	impact.global_position = world_position
 	impact.z_index = 12
 	get_tree().current_scene.add_child(impact)
+	impact.global_position = world_position
 	var color := get_weapon_impact_color(weapon_kind)
 	var points := PackedVector2Array([
 		Vector2(0, -13), Vector2(3, -4), Vector2(12, -8), Vector2(6, 0),
