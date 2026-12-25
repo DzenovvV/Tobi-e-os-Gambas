@@ -1,4 +1,7 @@
-[gd_scene load_steps=3 format=3]\n\n[sub_resource type="CircleShape2D" id="CircleShape2D_projectile"]\nradius = 9.0
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_projectile"]
+radius = 9.0
 
 [ext_resource type="Script" path="res://scripts/magic_projectile.gd" id="1"]
 
