@@ -947,7 +947,10 @@ func _initialize() -> void:
 			if player_collision != null and player_collision.shape is RectangleShape2D:
 				player_half_width = (player_collision.shape as RectangleShape2D).size.x * 0.5
 			player_route_root.free()
-		var platform_chain: Array[StaticBody2D] = [ascent_shelf, ridge_step, secret_ledge, sky_shelf]
+		var platform_chain: Array[StaticBody2D] = []
+		for platform_candidate in [ascent_shelf, ridge_step, secret_ledge, sky_shelf]:
+			if platform_candidate != null:
+				platform_chain.append(platform_candidate)
 		var platform_shapes: Array[CollisionShape2D] = []
 		for platform in platform_chain:
 			var platform_shape := platform.get_node_or_null("CollisionShape2D") as CollisionShape2D
