@@ -187,22 +187,28 @@ func _draw_chandelier(x: int, y: int) -> void:
 	draw_rect(Rect2(x - 2, y, 4, 30), Color("#16121a"))
 	draw_rect(Rect2(x - 58, y + 27, 116, 5), GOLD.darkened(0.25))
 	draw_rect(Rect2(x - 45, y + 32, 90, 4), WOOD_DARK)
-	for dx in [-48, -24, 0, 24, 48]:
+	for index in range(5):
+		var dx := -48 + index * 24
+		var flicker := 0.72 + 0.28 * sin(ambience_time * 7.0 + float(index) * 1.7)
+		var flame_height := 5.0 + flicker * 3.0
+		draw_circle(Vector2(x + dx, y + 47), 10.0 + flicker * 3.0, Color(1.0, 0.58, 0.22, 0.025 * flicker))
 		draw_line(Vector2(x + dx, y + 31), Vector2(x + dx, y + 48), GOLD, 2)
-		draw_rect(Rect2(x + dx - 4, y + 43, 8, 12), Color("#e2a85c"))
-		draw_rect(Rect2(x + dx - 2, y + 40, 4, 5), Color("#fff0b2"))
+		draw_rect(Rect2(x + dx - 4, y + 45, 8, flame_height), Color("#e2a85c", 0.85))
+		draw_rect(Rect2(x + dx - 2, y + 43, 4, flame_height * 0.58), Color("#fff0b2", 0.92))
 		draw_rect(Rect2(x + dx - 7, y + 55, 14, 2), GOLD.darkened(0.25))
 	draw_rect(Rect2(x - 8, y + 24, 16, 7), GOLD)
 	draw_rect(Rect2(x - 3, y + 16, 6, 8), GOLD.lightened(0.15))
 
 func _draw_wall_sconces() -> void:
-	for x in range(270, W, 360):
-		draw_rect(Rect2(x - 3, 42, 6, 30), WOOD_DARK)
-		draw_rect(Rect2(x - 11, 68, 22, 6), GOLD.darkened(0.2))
-		draw_rect(Rect2(x - 7, 48, 14, 22), Color("#a66b3e"))
-		draw_rect(Rect2(x - 4, 43, 8, 8), Color("#ffe2a1"))
-		draw_rect(Rect2(x - 17, 78, 34, 2), Color("#d79b55", 0.45))
-		draw_rect(Rect2(x - 12, 82, 24, 2), Color("#d79b55", 0.2))
+	for index in range(270, W, 360):
+		var flicker := 0.76 + 0.24 * sin(ambience_time * 6.2 + float(index) * 0.013)
+		draw_circle(Vector2(index, 57), 18.0 + flicker * 4.0, Color(1.0, 0.55, 0.22, 0.035 * flicker))
+		draw_rect(Rect2(index - 3, 42, 6, 30), WOOD_DARK)
+		draw_rect(Rect2(index - 11, 68, 22, 6), GOLD.darkened(0.2))
+		draw_rect(Rect2(index - 7, 48, 14, 22), Color("#a66b3e"))
+		draw_rect(Rect2(index - 4, 43 - flicker * 2.0, 8, 8 + flicker * 2.0), Color("#ffe2a1", 0.9))
+		draw_rect(Rect2(index - 17, 78, 34, 2), Color("#d79b55", 0.45))
+		draw_rect(Rect2(index - 12, 82, 24, 2), Color("#d79b55", 0.2))
 
 func _draw_furniture() -> void:
 	# Mesa de leitura e cadeira, parcialmente encobertas pela penumbra.
