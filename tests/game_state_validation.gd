@@ -15,7 +15,7 @@ func _initialize() -> void:
 		failures.append("false string parsing")
 	if not state._safe_bool("true", false):
 		failures.append("true string parsing")
-	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4) or not state._is_supported_save_version(5) or not state._is_supported_save_version(6):
+	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4) or not state._is_supported_save_version(5) or not state._is_supported_save_version(6) or not state._is_supported_save_version(7):
 		failures.append("backward-compatible save versions")
 	if state._is_supported_save_version(999):
 		failures.append("future save version rejection")
