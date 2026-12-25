@@ -288,11 +288,13 @@ func _update_boss_panel() -> void:
 	if not is_instance_valid(active_boss):
 		boss_panel.visible = false
 		return
-	var boss_id := str(active_boss.get("BOSS_ID"))
-	var current_health := float(active_boss.get("health"))
-	var maximum_health := float(active_boss.get("MAX_HEALTH"))
-	if maximum_health <= 0.0:
-		maximum_health = current_health
+	if not active_boss.has_method("get_boss_health_data"):
+		boss_panel.visible = false
+		return
+	var boss_data: Dictionary = active_boss.get_boss_health_data()
+	var boss_id := str(boss_data.get("id", ""))
+	var current_health := float(boss_data.get("health", 0.0))
+	var maximum_health := float(boss_data.get("max_health", 1.0))
 	boss_name_label.text = _boss_title(boss_id)
 	boss_health_bar.max_value = maxf(1.0, maximum_health)
 	boss_health_bar.value = clampf(current_health, 0.0, maximum_health)
