@@ -168,3 +168,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Ajustes de progressão e recompensa
 - Ganhos de experiência agora atualizam a HUD mesmo quando não provocam subida de nível, evitando barras e números defasados durante a campanha.
 - A recompensa da missão de Laika agora concede o Broche de Laika como relíquia equipável do catálogo, em vez de apenas registrar o nome no inventário.
+
+## Compatibilidade das habilidades de chefes
+- O catálogo de habilidades persistidas agora inclui também os emblemas e selos concedidos pelos chefes (Sargento, Capitão, Tenente, Comandante, General e Lorde), além de Investida, Salto Duplo e Passo das Sombras.
+- A validação anterior reconhecia apenas as três habilidades de mobilidade; com isso, os distintivos de chefes podiam desaparecer após recarregar o save. A lista oficial agora preserva todos os desbloqueios legítimos e impede IDs desconhecidos.
