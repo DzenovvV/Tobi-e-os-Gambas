@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/fortress.gd" id="1_fortress"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -10,6 +10,7 @@
 
 [ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="8_backdrop"]
 [ext_resource type="Script" path="res://scripts/region_landmarks.gd" id="10_landmarks"]
+[ext_resource type="Script" path="res://scripts/region_ambience.gd" id="11_ambience"]
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="9_floor"]
 
 [sub_resource type="RectangleShape2D" id="FortressFloor"]
@@ -22,6 +23,10 @@ region_kind = "fortress"
 [node name="RegionalLandmarks" type="Node2D" parent="."]
 script = ExtResource("10_landmarks")
 region_kind = "fortress"
+[node name="RegionalAmbience" type="Node2D" parent="."]
+script = ExtResource("11_ambience")
+region_kind = "fortress"
+
 
 [node name="BlackFortress" type="Node2D"]
 script = ExtResource("1_fortress")
