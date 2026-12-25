@@ -216,6 +216,15 @@ func _initialize() -> void:
 			failures.append("landmark theme assignment: " + landmark_scene_path)
 		landmark_root.free()
 
+	var lighting_file := FileAccess.open("res://scripts/region_lighting.gd", FileAccess.READ)
+	if lighting_file == null:
+		failures.append("regional lighting renderer resource")
+	else:
+		var lighting_source := lighting_file.get_as_text()
+		for lighting_feature in ["Vector2(1152.0, 222.0)", "Vector2(1518.0, 145.0)"]:
+			if not lighting_source.contains(lighting_feature):
+				failures.append("mountain upper route lighting anchor: " + lighting_feature)
+		lighting_file.close()
 	var ambience_file := FileAccess.open("res://scripts/region_ambience.gd", FileAccess.READ)
 	if ambience_file == null:
 		failures.append("regional ambience renderer resource")
