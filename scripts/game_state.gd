@@ -9,6 +9,7 @@ var quests: Dictionary = {}
 var defeated_bosses: Array[String] = []
 var visited_regions: Dictionary = {}
 var game_completed := false
+var save_blocked := false
 var best_gagongo_wave := 0
 var pending_transition_spawn := Vector2(-1.0, -1.0)
 
@@ -359,6 +360,9 @@ func get_quest_status_text(quest_id: String) -> String:
 	return "Nenhuma missão ativa."
 
 func save_game() -> bool:
+	if save_blocked:
+		push_error("Salvamento bloqueado para proteger um arquivo de progresso não compatível ou danificado.")
+		return false
 	var data := {
 		"save_version": SAVE_VERSION,
 		"equipped_armor": equipped_armor, "owned_armor": owned_armor,
@@ -494,6 +498,7 @@ func load_game() -> bool:
 	if load_error != OK:
 		var backup_config := ConfigFile.new()
 		if backup_config.load("user://tobi_save.bak") != OK:
+			save_blocked = FileAccess.file_exists("user://tobi_save.cfg") or FileAccess.file_exists("user://tobi_save.bak")
 			return false
 		config = backup_config
 		var restore_error := DirAccess.copy_absolute(
@@ -504,9 +509,13 @@ func load_game() -> bool:
 			push_warning("O backup foi carregado, mas não pôde restaurar o arquivo principal: %s" % error_string(restore_error))
 	var raw_data: Variant = config.get_value("save", "data", {})
 	if not (raw_data is Dictionary):
+		save_blocked = true
+		push_error("Estrutura do salvamento inválida; gravação bloqueada para proteger os dados existentes.")
 		return false
 	var data: Dictionary = raw_data
 	if not _is_supported_save_version(data.get("save_version", 1)):
+		save_blocked = true
+		push_warning("Versão de salvamento não suportada; gravação bloqueada para evitar sobrescrever dados de outra versão.")
 		return false
 	level = clampi(_safe_int(data.get("level", 1), 1), 1, 999)
 	experience = clampi(_safe_int(data.get("experience", 0)), 0, 999999999)
