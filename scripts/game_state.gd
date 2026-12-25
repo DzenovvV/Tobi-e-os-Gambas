@@ -338,7 +338,7 @@ func equip_boots(item_id: String) -> bool:
 		return false
 	equipped_boots = str(boots_data[item_id]["name"])
 	stats_changed.emit()
-	 inventory_changed.emit()
+	inventory_changed.emit()
 	save_game()
 	return true
 
