@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -11,6 +11,9 @@
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
 size = Vector2(1800, 48)
+
+[sub_resource type="RectangleShape2D" id="MountainSecretLedge"]
+size = Vector2(300, 16)
 
 [node name="RockyMountains" type="Node2D"]
 script = ExtResource("1_mountains")
@@ -38,6 +41,38 @@ display_name = "Selo da Investida"
 
 [node name="MountainGuard" parent="." instance=ExtResource("3_enemy")]
 position = Vector2(900, 280)
+
+[node name="MountainSecretLedge" type="StaticBody2D" parent="."]
+position = Vector2(1330, 228)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MountainSecretLedge"]
+shape = SubResource("MountainSecretLedge")
+
+[node name="LedgeArt" type="Polygon2D" parent="MountainSecretLedge"]
+polygon = PackedVector2Array(-150, -8, 150, -8, 150, 8, -150, 8)
+color = Color(0.35, 0.39, 0.4, 1)
+
+[node name="LedgeTop" type="Polygon2D" parent="MountainSecretLedge"]
+position = Vector2(0, -8)
+polygon = PackedVector2Array(-150, 0, 150, 0, 142, 4, -142, 4)
+color = Color(0.66, 0.7, 0.68, 1)
+
+[node name="DoubleJumpSeal" parent="." instance=ExtResource("8_gate")]
+position = Vector2(1180, 210)
+required_ability = "double_jump"
+display_name = "Selo do Salto Duplo"
+
+[node name="SecretExperience" parent="." instance=ExtResource("7_pickup")]
+position = Vector2(1320, 198)
+pickup_type = "experience"
+amount = 120
+
+[node name="SecretCoins" parent="." instance=ExtResource("7_pickup")]
+position = Vector2(1410, 198)
+pickup_type = "coin"
+amount = 80
 
 [node name="MountainLieutenant" parent="." instance=ExtResource("6_boss")]
 position = Vector2(1510, 280)
