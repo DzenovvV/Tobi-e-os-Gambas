@@ -93,6 +93,35 @@ func _initialize() -> void:
 			failures.append("backdrop theme assignment: " + backdrop_scene_path)
 		backdrop_root.free()
 
+	var architecture_file := FileAccess.open("res://scripts/region_architecture.gd", FileAccess.READ)
+	if architecture_file == null:
+		failures.append("regional architecture renderer resource")
+	else:
+		var architecture_source := architecture_file.get_as_text()
+		for architecture_feature in ["func _draw_village()", "func _draw_forest()", "func _draw_mountains()", "func _draw_manor()", "func _draw_swamp()", "func _draw_fortress()", "func _draw_sanctum()", "texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST"]:
+			if not architecture_source.contains(architecture_feature):
+				failures.append("regional architecture feature: " + architecture_feature)
+		architecture_file.close()
+	var architecture_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for architecture_scene_path in architecture_expectations:
+		var architecture_scene := load(architecture_scene_path) as PackedScene
+		if architecture_scene == null:
+			failures.append("architecture scene load: " + architecture_scene_path)
+			continue
+		var architecture_root := architecture_scene.instantiate()
+		var architecture_node := architecture_root.get_node_or_null("RegionalArchitecture")
+		if architecture_node == null or architecture_node.region_kind != architecture_expectations[architecture_scene_path]:
+			failures.append("architecture theme assignment: " + architecture_scene_path)
+		architecture_root.free()
+
 	if not FileAccess.file_exists("res://assets/tiles/region_floor_atlas.svg"):
 		failures.append("regional pixel floor atlas missing")
 	if not FileAccess.file_exists("res://assets/tiles/region_wall_atlas.svg"):
