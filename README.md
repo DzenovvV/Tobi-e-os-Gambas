@@ -153,3 +153,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O carregamento de equipamento valida IDs salvos contra os catálogos atuais, remove referências desconhecidas e garante que os itens iniciais permaneçam disponíveis.
 - Se um nome de equipamento salvo não corresponder a um item realmente possuído, o jogo retorna ao equipamento inicial correspondente, evitando referências inválidas em atributos e HUD.
 - A validação automática de projeto não substitui testes manuais de combate, progressão e recuperação de saves no Godot.
+
+## Integridade de carregamento de progresso
+- A validação do equipamento equipado acontece depois de ler o nome salvo, evitando que um nome inválido seja reintroduzido após a checagem.
+- Nível, experiência, moedas, vida, magia, força e defesa carregados são limitados a faixas seguras para impedir valores negativos ou estados impossíveis em arquivos de save danificados.
+- Os limites de vida e magia preservam os bônus máximos previstos para armaduras e relíquias existentes.
