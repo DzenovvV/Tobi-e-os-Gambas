@@ -16,6 +16,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Diário de pausa com controles, equipamento, habilidades, missão e progresso dos chefes.
 - [x] Suporte inicial a gamepad: analógico esquerdo, botões de salto/esquiva/ataque/interação, magia, troca de arma e pausa.
 - [x] Câmera com antecipação suave na direção de movimento e leitura vertical de saltos/descidas.
+- [x] Refinar a antecipação da câmera para combinar direção de Tobi com o momentum horizontal real, prever subida/queda e limitar o deslocamento em dash ou reversões; adicionar regressões para direção, leitura vertical e limites de segurança.
 - [x] Arena de Gagongo com recorde pessoal visível, intervalo de ondas e bônus de marco.
 
 ## Trabalho necessário para chegar a 80%
