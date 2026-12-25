@@ -219,6 +219,27 @@ func _initialize() -> void:
 	if not ResourceLoader.exists("res://scenes/forest_sergeant.tscn"):
 		failures.append("sergeant boss scene resource")
 
+	var captain_art_file := FileAccess.open("res://assets/boss_captain.svg", FileAccess.READ)
+	if captain_art_file == null:
+		failures.append("captain boss art resource")
+	else:
+		var captain_art_source := captain_art_file.get_as_text()
+		for art_feature in ["width=\"68\"", "height=\"68\"", "#263c50", "#d0a74e"]:
+			if not captain_art_source.contains(art_feature):
+				failures.append("captain boss art detail: " + art_feature)
+		captain_art_file.close()
+	var captain_script_file := FileAccess.open("res://scripts/forest_captain.gd", FileAccess.READ)
+	if captain_script_file == null:
+		failures.append("captain boss visual script")
+	else:
+		var captain_source := captain_script_file.get_as_text()
+		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"windup\"", "state == \"charge\"", "target_rotation", "draw_arc("]:
+			if not captain_source.contains(visual_feature):
+				failures.append("captain boss visual feature: " + visual_feature)
+		captain_script_file.close()
+	if not ResourceLoader.exists("res://scenes/forest_captain.tscn"):
+		failures.append("captain boss scene resource")
+
 	# Each boss must retain a distinct attack vocabulary; this guards against accidental copy/paste homogenization.
 	var boss_pattern_requirements := {
 		"res://scripts/forest_sergeant.gd": ["brace", "bash", "func get_boss_health_data()"],
