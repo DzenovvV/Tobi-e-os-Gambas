@@ -34,7 +34,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 ### 3. Combate e chefes
 - [x] Isolar e cobrir com testes automatizados o cálculo de dano, progressão do combo, janela de encadeamento e buffer de entrada, perfis de hitbox por arma e janela direcional/vertical dos ataques inimigos.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
-- [ ] Refinar padrões e fases dos sete chefes sem tornar os golpes injustos.
+- [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes (investida, salto/impacto, varredura, esporos, combo/abalo e duas fases do antagonista final).\n- [ ] Testar manualmente telegráficos, recuperação e janelas de invulnerabilidade dos sete chefes.
 - [ ] Diferenciar visual e mecanicamente mais arquétipos de inimigos comuns.
 
 ### 4. Som e apresentação
