@@ -889,6 +889,9 @@ func _initialize() -> void:
 			failures.append("mountain ridge step placement/collision")
 		if secret_ledge != null and secret_ledge.get_node_or_null("CollisionShape2D") == null:
 			failures.append("mountain secret ledge collision")
+		for art_node in ["ShelfMineralSeam", "RidgeQuartzSeam", "LedgeStrata"]:
+			if mountain_route_root.find_child(art_node, true, false) == null:
+				failures.append("mountain ledge natural rock detailing: " + art_node)
 		for platform in [ascent_shelf, ridge_step, secret_ledge]:
 			if platform == null:
 				continue
