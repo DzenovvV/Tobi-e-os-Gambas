@@ -19,8 +19,8 @@ func _initialize() -> void:
 	if state._is_supported_save_version(999):
 		failures.append("future save version rejection")
 
-	var flags := state._validated_flags({"dash": true, "unknown_ability": true}, GameStateScript.ABILITY_IDS)
-	if not flags.has("dash") or flags.has("unknown_ability"):
+	var flags := state._validated_flags({"dash": true, "shadow_step": "false", "unknown_ability": true}, GameStateScript.ABILITY_IDS)
+	if not flags.has("dash") or flags.has("shadow_step") or flags.has("unknown_ability"):
 		failures.append("ability allowlist")
 	var boss_flags := state._validated_flags({"forest_crest": true, "warlord_crest": true}, GameStateScript.ABILITY_IDS)
 	if not boss_flags.has("forest_crest") or not boss_flags.has("warlord_crest"):
@@ -49,8 +49,8 @@ func _initialize() -> void:
 	if quests.has("broken") or quests.has("invalid_shape"):
 		failures.append("invalid quest filtering")
 
-	var regions := state._validated_region_flags({"World": true, "UnknownRegion": true})
-	if not regions.has("World") or regions.has("UnknownRegion"):
+	var regions := state._validated_region_flags({"World": true, "GagongoForest": "false", "UnknownRegion": true})
+	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
 		failures.append("region allowlist")
 
 	var weapons := state._validated_ids(["fake_weapon", "rusted_sword", "rusted_sword"], state.weapon_data, "rusted_sword")
