@@ -14,7 +14,7 @@ func _initialize() -> void:
 		failures.append("false string parsing")
 	if not state._safe_bool("true", false):
 		failures.append("true string parsing")
-	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3):
+	if not state._is_supported_save_version(1) or not state._is_supported_save_version(2) or not state._is_supported_save_version(3) or not state._is_supported_save_version(4):
 		failures.append("backward-compatible save versions")
 	if state._is_supported_save_version(999):
 		failures.append("future save version rejection")
@@ -741,6 +741,19 @@ func _initialize() -> void:
 	var weapons := state._validated_ids(["fake_weapon", "rusted_sword", "rusted_sword"], state.weapon_data, "rusted_sword")
 	if weapons.size() != 1 or weapons[0] != "rusted_sword":
 		failures.append("owned equipment filtering")
+	state.owned_weapons.assign(["rusted_sword", "village_blade"])
+	state.equipped_weapon = "Lâmina da Vila"
+	state.coins = 300
+	state.weapon_upgrade_levels = {}
+	if state.get_weapon_upgrade_cost("village_blade") != 60 or not state.temper_equipped_weapon():
+		failures.append("first weapon temper transaction")
+	if state.get_weapon_upgrade_level("village_blade") != 1 or state.get_equipped_weapon_damage() != 25 or state.coins != 240:
+		failures.append("weapon temper damage and currency")
+	if state.get_weapon_upgrade_cost("village_blade") != 105:
+		failures.append("weapon temper escalating cost")
+	state.weapon_upgrade_levels = state._validated_weapon_upgrades({"village_blade": 99, "fake_weapon": 3, "rusted_sword": -2})
+	if state.weapon_upgrade_levels.get("village_blade", 0) != 3 or state.weapon_upgrade_levels.has("fake_weapon") or state.weapon_upgrade_levels.has("rusted_sword"):
+		failures.append("weapon temper save-data validation")
 
 	var protected_state = GameStateScript.new()
 	protected_state.save_blocked = true
@@ -780,7 +793,7 @@ func _initialize() -> void:
 		failures.append("forge service script resource")
 	else:
 		var forge_source := forge_service_file.get_as_text()
-		for forge_feature in ["const SERVICE_COST := 30", "const HEAL_AMOUNT := 35", "GameState.spend_coins(SERVICE_COST)", "GameState.heal(restored)", "E  •  REFORÇAR"]:
+		for forge_feature in ["const SERVICE_COST := 30", "const HEAL_AMOUNT := 35", "GameState.spend_coins(SERVICE_COST)", "GameState.heal(restored)", "GameState.temper_equipped_weapon()", "get_weapon_upgrade_cost", "E  •  REFORÇAR"]:
 			if not forge_source.contains(forge_feature):
 				failures.append("forge service feature: " + forge_feature)
 		forge_service_file.close()
