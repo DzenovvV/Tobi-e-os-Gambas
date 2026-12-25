@@ -10,11 +10,17 @@
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="8_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/ability_gate.tscn" id="9_gate"]
 
+[ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="10_backdrop"]
+
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
 
 [sub_resource type="RectangleShape2D" id="ManorSecretLedge"]
 size = Vector2(360, 16)
+
+[node name="RegionalBackdrop" type="Node2D" parent="."]
+script = ExtResource("10_backdrop")
+region_kind = "manor"
 
 [node name="AbandonedManor" type="Node2D"]
 script = ExtResource("1_manor")
