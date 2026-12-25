@@ -1,6 +1,11 @@
 extends Node2D
-## Decorative surface treatment for the main ground slab. No physics or collision changes.
+## Crisp, grid-aligned regional floor treatment. Decorative only; collision remains on Floor.
 @export_enum("village", "forest", "mountains", "manor", "swamp", "fortress", "sanctum") var region_kind := "village"
+
+const TILE_WIDTH := 32.0
+const TILE_TOP := -24.0
+const TILE_HEIGHT := 16.0
+const WORLD_WIDTH := 1800.0
 
 func _ready() -> void:
 	z_index = -1
@@ -8,48 +13,76 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var p := _palette()
-	draw_rect(Rect2(-900.0, -24.0, 1800.0, 48.0), p.base)
-	draw_rect(Rect2(-900.0, -25.0, 1800.0, 5.0), p.top)
-	draw_line(Vector2(-900.0, -20.0), Vector2(900.0, -20.0), p.edge, 1.5)
-	for i in range(30):
-		var x := -870.0 + float(i) * 60.0
-		var seam_y := -12.0 + float((i * 17) % 22)
-		draw_line(Vector2(x, seam_y), Vector2(x + 18.0 + float(i % 4) * 4.0, seam_y + 3.0), p.seam, 1.0)
-		draw_line(Vector2(x + 30.0, 4.0 + float(i % 3) * 5.0), Vector2(x + 48.0, 7.0 + float(i % 3) * 5.0), p.highlight, 1.0)
-		match region_kind:
-			"village":
-				draw_rect(Rect2(x + 5.0, -23.0, 3.0, 2.0), p.accent)
-				draw_line(Vector2(x + 12.0, 18.0), Vector2(x + 23.0, 16.0), p.accent, 1.0)
-			"forest":
-				draw_line(Vector2(x + 8.0, -22.0), Vector2(x + 13.0, -27.0), p.accent, 1.5)
-				draw_line(Vector2(x + 13.0, -27.0), Vector2(x + 18.0, -22.0), p.accent, 1.0)
-			"mountains":
-				draw_colored_polygon(PackedVector2Array([Vector2(x + 8.0, -20.0), Vector2(x + 14.0, -25.0), Vector2(x + 20.0, -20.0)]), p.accent)
-			"manor":
-				draw_line(Vector2(x + 9.0, -22.0), Vector2(x + 14.0, -18.0), p.accent, 1.0)
-				draw_line(Vector2(x + 14.0, -18.0), Vector2(x + 19.0, -22.0), p.accent, 1.0)
-			"swamp":
-				draw_circle(Vector2(x + 15.0, -22.0), 1.5, p.accent)
-				draw_line(Vector2(x + 25.0, 13.0), Vector2(x + 39.0, 11.0), p.accent, 1.0)
-			"fortress":
-				draw_rect(Rect2(x + 8.0, -23.0, 14.0, 2.0), p.accent)
-			"sanctum":
-				draw_line(Vector2(x + 14.0, -25.0), Vector2(x + 14.0, -19.0), p.accent, 1.0)
-				draw_line(Vector2(x + 11.0, -22.0), Vector2(x + 17.0, -22.0), p.accent, 1.0)
+	# Deep side wall and narrow top lip give the platform a readable silhouette.
+	draw_rect(Rect2(-900.0, TILE_TOP, WORLD_WIDTH, 48.0), p.side)
+	draw_rect(Rect2(-900.0, TILE_TOP, WORLD_WIDTH, 3.0), p.rim)
+	draw_line(Vector2(-900.0, TILE_TOP + 3.0), Vector2(900.0, TILE_TOP + 3.0), p.rim_shadow, 1.0)
+	for tile_index in range(57):
+		var x := -900.0 + float(tile_index) * TILE_WIDTH
+		_draw_tile_top(x, tile_index, p)
+		_draw_tile_face(x, tile_index, p)
+
+func _draw_tile_top(x: float, index: int, p: Dictionary) -> void:
+	var top := TILE_TOP + 4.0
+	draw_rect(Rect2(x, top, TILE_WIDTH, TILE_HEIGHT), p.top)
+	# Alternating inset edges make the surface read as assembled stone/earth blocks.
+	var inset := 2.0 if index % 2 == 0 else 5.0
+	draw_rect(Rect2(x + inset, top + 3.0, TILE_WIDTH - inset * 2.0, 1.0), p.highlight)
+	draw_rect(Rect2(x + inset, top + 12.0, TILE_WIDTH - inset * 2.0, 1.0), p.seam)
+	if index % 2 == 0:
+		draw_line(Vector2(x + TILE_WIDTH - 1.0, top + 1.0), Vector2(x + TILE_WIDTH - 1.0, top + 14.0), p.seam, 1.0)
+	else:
+		draw_line(Vector2(x + 1.0, top + 1.0), Vector2(x + 1.0, top + 14.0), p.seam, 1.0)
+	_draw_material_mark(x, top, index, p)
+
+func _draw_material_mark(x: float, top: float, index: int, p: Dictionary) -> void:
+	match region_kind:
+		"village":
+			draw_rect(Rect2(x + 8.0, top + 6.0, 7.0, 2.0), p.accent)
+			draw_rect(Rect2(x + 19.0, top + 9.0, 3.0, 2.0), p.highlight)
+		"forest":
+			draw_rect(Rect2(x + 7.0, top + 5.0, 2.0, 5.0), p.accent)
+			draw_rect(Rect2(x + 9.0, top + 8.0, 5.0, 2.0), p.accent)
+			draw_rect(Rect2(x + 22.0, top + 4.0, 3.0, 2.0), p.highlight)
+		"mountains":
+			draw_colored_polygon(PackedVector2Array([Vector2(x + 7.0, top + 10.0), Vector2(x + 13.0, top + 4.0), Vector2(x + 19.0, top + 10.0)]), p.accent)
+			draw_rect(Rect2(x + 23.0, top + 5.0, 3.0, 2.0), p.highlight)
+		"manor":
+			draw_line(Vector2(x + 8.0, top + 5.0), Vector2(x + 14.0, top + 11.0), p.accent, 1.0)
+			draw_line(Vector2(x + 14.0, top + 11.0), Vector2(x + 20.0, top + 5.0), p.accent, 1.0)
+		"swamp":
+			draw_rect(Rect2(x + 8.0, top + 5.0, 3.0, 3.0), p.accent)
+			draw_rect(Rect2(x + 10.0, top + 8.0, 5.0, 2.0), p.accent)
+			draw_rect(Rect2(x + 22.0, top + 5.0, 4.0, 1.0), p.highlight)
+		"fortress":
+			draw_rect(Rect2(x + 7.0, top + 5.0, 17.0, 2.0), p.accent)
+			draw_rect(Rect2(x + 11.0, top + 8.0, 2.0, 3.0), p.highlight)
+		"sanctum":
+			draw_rect(Rect2(x + 14.0, top + 4.0, 2.0, 8.0), p.accent)
+			draw_rect(Rect2(x + 11.0, top + 7.0, 8.0, 2.0), p.accent)
+			draw_rect(Rect2(x + 23.0, top + 5.0, 2.0, 2.0), p.highlight)
+
+func _draw_tile_face(x: float, index: int, p: Dictionary) -> void:
+	var face_y := TILE_TOP + 20.0
+	var face_color: Color = p.face_light if index % 3 == 0 else p.side
+	draw_rect(Rect2(x, face_y, TILE_WIDTH, 8.0), face_color)
+	draw_rect(Rect2(x + 3.0, face_y + 3.0, 8.0 + float(index % 4) * 2.0, 1.0), p.face_detail)
+	if index % 4 == 1:
+		draw_rect(Rect2(x + 22.0, face_y + 1.0, 2.0, 4.0), p.seam)
 
 func _palette() -> Dictionary:
 	match region_kind:
 		"forest":
-			return {"base": Color("#182b29"), "top": Color("#526b45"), "edge": Color("#a0ad70"), "seam": Color("#30453a"), "highlight": Color("#71865a"), "accent": Color("#9eae68")}
+			return {"side": Color("#182b29"), "top": Color("#354b38"), "rim": Color("#8a9a5c"), "rim_shadow": Color("#263c31"), "highlight": Color("#718653"), "seam": Color("#24392f"), "accent": Color("#9eae68"), "face_light": Color("#40543b"), "face_detail": Color("#2b402f")}
 		"mountains":
-			return {"base": Color("#303b48"), "top": Color("#8b9da4"), "edge": Color("#d0d8d4"), "seam": Color("#465563"), "highlight": Color("#71838e"), "accent": Color("#c5d1cf")}
+			return {"side": Color("#303b48"), "top": Color("#596b75"), "rim": Color("#c4d0cb"), "rim_shadow": Color("#465663"), "highlight": Color("#9cabb0"), "seam": Color("#3d4c59"), "accent": Color("#c5d1cf"), "face_light": Color("#687c87"), "face_detail": Color("#435461")}
 		"manor":
-			return {"base": Color("#302735"), "top": Color("#665064"), "edge": Color("#b18b78"), "seam": Color("#493947"), "highlight": Color("#80677a"), "accent": Color("#c09b82")}
+			return {"side": Color("#302735"), "top": Color("#514052"), "rim": Color("#b18b78"), "rim_shadow": Color("#493947"), "highlight": Color("#80677a"), "seam": Color("#392f3d"), "accent": Color("#c09b82"), "face_light": Color("#604b60"), "face_detail": Color("#403345")}
 		"swamp":
-			return {"base": Color("#26372e"), "top": Color("#68764b"), "edge": Color("#a0a36a"), "seam": Color("#394b38"), "highlight": Color("#536746"), "accent": Color("#b0b36e")}
+			return {"side": Color("#26372e"), "top": Color("#46583b"), "rim": Color("#a0a36a"), "rim_shadow": Color("#394b38"), "highlight": Color("#71804b"), "seam": Color("#304334"), "accent": Color("#b0b36e"), "face_light": Color("#536343"), "face_detail": Color("#344936")}
 		"fortress":
-			return {"base": Color("#292b39"), "top": Color("#5d5260"), "edge": Color("#a34f61"), "seam": Color("#3c3948"), "highlight": Color("#71616b"), "accent": Color("#c27679")}
+			return {"side": Color("#292b39"), "top": Color("#494451"), "rim": Color("#a34f61"), "rim_shadow": Color("#3c3948"), "highlight": Color("#71616b"), "seam": Color("#34313f"), "accent": Color("#c27679"), "face_light": Color("#57505d"), "face_detail": Color("#393744")}
 		"sanctum":
-			return {"base": Color("#30243a"), "top": Color("#74516d"), "edge": Color("#d29ab1"), "seam": Color("#49334e"), "highlight": Color("#8c6484"), "accent": Color("#e0a9c1")}
+			return {"side": Color("#30243a"), "top": Color("#59415a"), "rim": Color("#d29ab1"), "rim_shadow": Color("#49334e"), "highlight": Color("#8c6484"), "seam": Color("#3d2d47"), "accent": Color("#e0a9c1"), "face_light": Color("#694c68"), "face_detail": Color("#44314d")}
 		_:
-			return {"base": Color("#41413d"), "top": Color("#8a805f"), "edge": Color("#d4bd86"), "seam": Color("#5a5548"), "highlight": Color("#a1956b"), "accent": Color("#e0c78d")}
+			return {"side": Color("#41413d"), "top": Color("#71694f"), "rim": Color("#d4bd86"), "rim_shadow": Color("#5a5548"), "highlight": Color("#a1956b"), "seam": Color("#514b40"), "accent": Color("#e0c78d"), "face_light": Color("#817456"), "face_detail": Color("#5a5344")}
