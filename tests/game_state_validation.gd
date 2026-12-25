@@ -754,6 +754,26 @@ func _initialize() -> void:
 	if state.current_health != 100 or state.current_mp != 40:
 		failures.append("equipment resource maximum normalization")
 
+	# Workshop doors require deliberate interaction and show a contextual prompt.
+	var door_script_file := FileAccess.open("res://scripts/interior_door.gd", FileAccess.READ)
+	if door_script_file == null:
+		failures.append("interactive interior door script")
+	else:
+		var door_source := door_script_file.get_as_text()
+		for door_feature in ["func _create_interaction_hint()", "E  •  ENTRAR", "Input.is_action_just_pressed(\"interact\")", "func _on_body_entered(body: Node2D)", "func _on_body_exited(body: Node2D)"]:
+			if not door_source.contains(door_feature):
+				failures.append("interactive door feature: " + door_feature)
+		door_script_file.close()
+	var village_architecture_file := FileAccess.open("res://scripts/region_architecture.gd", FileAccess.READ)
+	if village_architecture_file == null:
+		failures.append("workshop facade renderer")
+	else:
+		var village_architecture_source := village_architecture_file.get_as_text()
+		for facade_feature in ["func _draw_workshop_entry()", "Vector2(900.0, 274.0)", '"HUSKAR"']:
+			if not village_architecture_source.contains(facade_feature):
+				failures.append("workshop facade feature: " + facade_feature)
+		village_architecture_file.close()
+
 	# Workshop scene, functional blacksmith and safe return portal integration.
 	var workshop_scene := load("res://scenes/blacksmith_interior.tscn") as PackedScene
 	if workshop_scene == null:
