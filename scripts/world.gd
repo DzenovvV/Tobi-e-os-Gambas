@@ -12,6 +12,7 @@ func _ready() -> void:
 		GameState.set_transition_spawn(GameState.checkpoint_position)
 		get_tree().call_deferred("change_scene_to_file", GameState.checkpoint_scene_path)
 		return
+	GameState.set_transition_spawn(GameState.checkpoint_position)
 	GameState.visit_region("World")
 	$Player.add_to_group("player")
 	$Player.position = GameState.consume_transition_spawn($Player.position)
