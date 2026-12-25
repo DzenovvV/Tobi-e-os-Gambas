@@ -10,6 +10,7 @@ collision_mask = 1
 script = ExtResource("1_npc")
 npc_name = "Huskar"
 greeting = "As ferramentas da vila precisam de manutenção. Posso reforçar seu equipamento quando você trouxer materiais."
+service_id = "blacksmith"
 quest_id = ""
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_sprite")
@@ -20,12 +21,12 @@ position = Vector2(0, -25)
 shape = SubResource("NpcArea")
 [node name="Dialogue" type="PanelContainer" parent="."]
 visible = false
-offset_left = -120.0
-offset_top = -116.0
-offset_right = 160.0
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 170.0
 offset_bottom = -56.0
 [node name="DialogueLabel" type="Label" parent="Dialogue"]
-custom_minimum_size = Vector2(270, 54)
+custom_minimum_size = Vector2(286, 54)
 theme_override_colors/font_color = Color(0.94, 0.91, 0.82, 1)
 theme_override_font_sizes/font_size = 10
 autowrap_mode = 3
