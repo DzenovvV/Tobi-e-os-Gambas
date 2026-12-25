@@ -387,6 +387,8 @@ func _initialize() -> void:
 
 	var enemy_combat_script = load("res://scripts/enemy.gd")
 	if enemy_combat_script != null:
+		if enemy_combat_script.get_hit_stop_duration(0) <= 0.0 or enemy_combat_script.get_hit_stop_duration(2) <= enemy_combat_script.get_hit_stop_duration(0):
+			failures.append("enemy hit-stop scales slightly for heavier guard")
 		if not enemy_combat_script._is_attack_range(110.0, 1):
 			failures.append("scout engages inside ranged band")
 		if enemy_combat_script._is_attack_range(40.0, 1) or enemy_combat_script._is_attack_range(170.0, 1):
