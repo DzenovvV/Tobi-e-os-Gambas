@@ -952,6 +952,15 @@ func _initialize() -> void:
 			failures.append("manor gallery legacy art layering")
 		manor_platform_root.free()
 
+	var manor_archive_art_file := FileAccess.open("res://scripts/manor.gd", FileAccess.READ)
+	if manor_archive_art_file == null:
+		failures.append("manor sealed archive visual resource")
+	else:
+		var manor_archive_art_source := manor_archive_art_file.get_as_text()
+		for archive_art_feature in ["func _draw_sealed_archive_entrance()", "_draw_sealed_archive_entrance()", "has_ability(\"manor_seal\")", "has_defeated_boss(\"commander_gamba\")", "Vector2(1395, 244)"]:
+			if not manor_archive_art_source.contains(archive_art_feature):
+				failures.append("manor sealed archive visual feature: " + archive_art_feature)
+		manor_archive_art_file.close()
 	# The sealed archive is a post-commander optional room with a persistent one-time reward.
 	var archive_door_file := FileAccess.open("res://scripts/manor_archive_door.gd", FileAccess.READ)
 	if archive_door_file == null:
