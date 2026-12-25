@@ -31,6 +31,13 @@ var current_mp := 40
 var max_mp := 40
 var equipped_armor := "Túnica de viajante"
 var owned_armor: Array[String] = ["traveler_tunic"]
+var equipped_shield := "Broquel da Vila"
+var owned_shields: Array[String] = ["village_buckler"]
+var shield_data := {
+	"village_buckler": {"name": "Broquel da Vila", "parry_window": 0.18, "block_reduction": 0.62, "stamina_cost": 24.0, "max_stamina": 100.0},
+	"ranger_shield": {"name": "Escudo do Patrulheiro", "parry_window": 0.15, "block_reduction": 0.72, "stamina_cost": 20.0, "max_stamina": 115.0},
+	"fortress_shield": {"name": "Escudo da Fortaleza", "parry_window": 0.12, "block_reduction": 0.84, "stamina_cost": 34.0, "max_stamina": 145.0}
+}
 var equipped_relic := "Broche simples"
 var owned_relics: Array[String] = ["plain_brooch"]
 var armor_data := {
@@ -65,7 +72,7 @@ const REGION_NAMES := {
 	"RabbitSanctum": "Santuário do Exílio",
 	"GagongoForest": "Floresta Gagongo"
 }
-const SAVE_VERSION := 5
+const SAVE_VERSION := 6
 const DEFAULT_CHECKPOINT_SCENE := "res://scenes/world.tscn"
 const CHECKPOINT_SCENES: Array[String] = [
 	"res://scenes/world.tscn", "res://scenes/forest.tscn",
@@ -253,6 +260,34 @@ func get_equipped_armor_data() -> Dictionary:
 		if armor_data.has(armor_id) and str(armor_data[armor_id]["name"]) == equipped_armor:
 			return armor_data[armor_id]
 	return armor_data["traveler_tunic"]
+
+func get_equipped_shield_data() -> Dictionary:
+	for shield_id in owned_shields:
+		if shield_data.has(shield_id) and str(shield_data[shield_id]["name"]) == equipped_shield:
+			return shield_data[shield_id]
+	return shield_data["village_buckler"]
+
+func add_shield(shield_id: String) -> void:
+	if shield_data.has(shield_id) and not owned_shields.has(shield_id):
+		owned_shields.append(shield_id)
+		add_item(str(shield_data[shield_id]["name"]))
+		inventory_changed.emit()
+		save_game()
+
+func equip_shield(shield_id: String) -> bool:
+	if not owned_shields.has(shield_id) or not shield_data.has(shield_id):
+		return false
+	equipped_shield = str(shield_data[shield_id]["name"])
+	stats_changed.emit()
+	inventory_changed.emit()
+	save_game()
+	return true
+
+func cycle_shield() -> void:
+	if owned_shields.size() < 2:
+		return
+	var current := owned_shields.find(_get_equipped_id(owned_shields, shield_data, equipped_shield))
+	equip_shield(owned_shields[(current + 1) % owned_shields.size()])
 
 func get_equipped_relic_data() -> Dictionary:
 	for relic_id in owned_relics:
@@ -493,6 +528,7 @@ func save_game() -> bool:
 	var data := {
 		"save_version": SAVE_VERSION,
 		"equipped_armor": equipped_armor, "owned_armor": owned_armor,
+		"equipped_shield": equipped_shield, "owned_shields": owned_shields,
 		"equipped_relic": equipped_relic, "owned_relics": owned_relics,
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
 		"coins": coins, "max_health": max_health, "current_health": current_health,
@@ -681,11 +717,15 @@ func load_game() -> bool:
 	weapon_upgrade_levels = _validated_weapon_upgrades(data.get("weapon_upgrade_levels", {}))
 	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
 	owned_armor.assign(_validated_ids(data.get("owned_armor", ["traveler_tunic"]), armor_data, "traveler_tunic"))
+	equipped_shield = str(data.get("equipped_shield", "Broquel da Vila"))
+	owned_shields.assign(_validated_ids(data.get("owned_shields", ["village_buckler"]), shield_data, "village_buckler"))
 	equipped_relic = str(data.get("equipped_relic", "Broche simples"))
 	owned_relics.assign(_validated_ids(data.get("owned_relics", ["plain_brooch"]), relic_data, "plain_brooch"))
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
 	if not _has_equipped_name(owned_weapons, weapon_data, equipped_weapon):
 		equipped_weapon = str(weapon_data["rusted_sword"]["name"])
+	if not _has_equipped_name(owned_shields, shield_data, equipped_shield):
+		equipped_shield = str(shield_data["village_buckler"]["name"])
 	if not _has_equipped_name(owned_armor, armor_data, equipped_armor):
 		equipped_armor = str(armor_data["traveler_tunic"]["name"])
 	if not _has_equipped_name(owned_relics, relic_data, equipped_relic):
