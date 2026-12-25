@@ -905,7 +905,7 @@ func _initialize() -> void:
 			failures.append("mountain ridge step placement/collision")
 		if secret_ledge != null and secret_ledge.get_node_or_null("CollisionShape2D") == null:
 			failures.append("mountain secret ledge collision")
-		for art_node in ["ShelfMineralSeam", "RidgeQuartzSeam", "LedgeStrata"]:
+		for art_node in ["ShelfMineralSeam", "RidgeQuartzSeam", "LedgeStrata", "SkyShelfSupportRock", "SkyShelfSupportFacet", "SkyShelfSupportSeam"]:
 			if mountain_route_root.find_child(art_node, true, false) == null:
 				failures.append("mountain ledge natural rock detailing: " + art_node)
 		for platform in [ascent_shelf, ridge_step, secret_ledge, sky_shelf]:
@@ -922,6 +922,10 @@ func _initialize() -> void:
 		var sky_cache := mountain_route_root.get_node_or_null("MountainSkyCache")
 		if sky_shelf == null or sky_shelf.position != Vector2(1535, 160) or sky_shelf.get_node_or_null("CollisionShape2D") == null:
 			failures.append("mountain double-jump sky shelf geometry")
+		if sky_shelf != null:
+			var support_rock := sky_shelf.get_node_or_null("SkyShelfSupportRock") as Polygon2D
+			if support_rock == null or support_rock.z_index >= 0 or support_rock.polygon.size() < 8:
+				failures.append("mountain sky shelf integrated rock support")
 		if sky_cache == null or sky_cache.secret_id != "mountain_sky_cache" or sky_cache.required_ability != "double_jump" or sky_cache.coin_reward != 95 or sky_cache.experience_reward != 110 or sky_cache.get_node_or_null("CollisionShape2D") == null:
 			failures.append("mountain sky cache gated persistent reward")
 		var gate_scene := load("res://scenes/ability_gate.tscn") as PackedScene
