@@ -379,6 +379,14 @@ func _initialize() -> void:
 		failures.append("boots contribute their defense bonus")
 	state.equip_boots("walker_boots")
 
+	var merchant_script = FileAccess.open("res://scripts/village_npc.gd", FileAccess.READ)
+	if merchant_script != null:
+		var merchant_source := merchant_script.get_as_text()
+		for shop_feature in ["_purchase_ranger_gloves", "_purchase_ranger_boots", "RANGER_GLOVES_PRICE", "RANGER_BOOTS_PRICE", "GameState.add_gloves(\"ranger_gloves\")", "GameState.add_boots(\"ranger_boots\")"]:
+			if not merchant_source.contains(shop_feature):
+				failures.append("Bolota merchant gear integration: " + shop_feature)
+		merchant_script.close()
+
 	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script != null:
 		var light_attack: Dictionary = player_combat_script.get_attack_classification(1)
