@@ -18,6 +18,22 @@ func _initialize() -> void:
 	var flags := state._validated_flags({"dash": true, "unknown_ability": true}, GameStateScript.ABILITY_IDS)
 	if not flags.has("dash") or flags.has("unknown_ability"):
 		failures.append("ability allowlist")
+	var boss_flags := state._validated_flags({"forest_crest": true, "warlord_crest": true}, GameStateScript.ABILITY_IDS)
+	if not boss_flags.has("forest_crest") or not boss_flags.has("warlord_crest"):
+		failures.append("boss unlock persistence")
+
+	var forest_scene := load("res://scenes/forest.tscn") as PackedScene
+	if forest_scene == null:
+		failures.append("forest scene resource")
+	else:
+		var forest_root := forest_scene.instantiate()
+		var quest_enemy_count := 0
+		for node in forest_root.find_children("*", "", true, false):
+			if node.is_in_group("forest_quest_enemy"):
+				quest_enemy_count += 1
+		if quest_enemy_count != 3:
+			failures.append("Laika patrol enemy count")
+		forest_root.free()
 
 	var quests := state._validated_quests({
 		"forest_patrol": {"state": "active", "progress": 99},
