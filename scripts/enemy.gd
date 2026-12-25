@@ -209,6 +209,16 @@ func _update_visual(delta: float) -> void:
 	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 18.0))
 	
 
+func apply_parry_stagger(duration: float) -> void:
+	if health <= 0:
+		return
+	state = State.HURT
+	state_timer = maxf(0.18, duration)
+	hit_stop_left = 0.055
+	velocity.x = -direction * 76.0
+	knockback = Vector2(-direction * 38.0, -22.0)
+	hurt_flash = maxf(hurt_flash, 0.20)
+
 func take_damage(amount: int) -> void:
 	if health <= 0:
 		return
