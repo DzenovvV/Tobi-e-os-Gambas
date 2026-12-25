@@ -1,0 +1,46 @@
+# Plano de desenvolvimento — marco de 80%
+
+Este documento separa sistemas implementados de acabamento efetivamente validado. A meta de 80% é um marco de versão jogável avançada, não a declaração de que o jogo já alcançou o acabamento final de Castlevania: Symphony of the Night.
+
+## Base funcional já construída
+
+- [x] Estrutura Metroidvania e regiões principais de Valdora.
+- [x] Cadeia de sete chefes e progressão de habilidades/recompensas.
+- [x] Inventário, armas, armaduras, relíquias, XP, moedas e magia.
+- [x] Missão de Laika, arena secreta de Gagongo e recorde de ondas.
+- [x] Salvamento com validação, versionamento e proteção contra sobrescrita incompatível.
+- [x] Combate com combo, esquiva, magia, telegráficos e feedback de impacto.
+- [x] Mapa ilustrado com regiões, exploração e marcadores de chefes.
+- [x] Teste headless de integridade e carregamento das oito cenas de campanha.
+
+## Trabalho necessário para chegar a 80%
+
+### 1. Protagonista e animação
+- [ ] Criar spritesheets consistentes a partir do Tobi aprovado (coelho Lionhead, pelagem clara volumosa, marcas castanho-acinzentadas e capa vinho).
+- [ ] Implementar ciclos reais quadro a quadro: idle, caminhada, corrida, salto, queda, esquiva, dano, ataques e derrota.
+- [ ] Validar pivô, escala, colisão e leitura da silhueta em movimento.
+
+### 2. Cenários e identidade das regiões
+- [ ] Substituir gradualmente desenhos provisórios por tilesets modulares de pixel art.
+- [ ] Criar camadas de profundidade, elementos de primeiro plano, decoração e iluminação coerentes por região.
+- [ ] Revisar plataformas, colisões, rotas alternativas e salas secretas.
+
+### 3. Combate e chefes
+- [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
+- [ ] Refinar padrões e fases dos sete chefes sem tornar os golpes injustos.
+- [ ] Diferenciar visual e mecanicamente mais arquétipos de inimigos comuns.
+
+### 4. Som e apresentação
+- [ ] Adicionar efeitos sonoros de movimento, armas, magia, dano, coleta e interface.
+- [ ] Criar identidade musical por região e encontros de chefe.
+- [ ] Refinar transições, telas de pausa, vitória/derrota e feedback de interação.
+
+### 5. Validação de versão jogável
+- [ ] Executar uma campanha completa no Godot 4.3+.
+- [ ] Testar todas as transições, progressão, segredos, chefes e saves em execução real.
+- [ ] Ajustar dificuldade, recompensas, ritmo de exploração e desempenho.
+- [ ] Fazer revisão visual comparativa com SOTN sem perder a identidade de Tobi e Valdora.
+
+## Critério para declarar 80%
+
+O marco só será declarado quando os sistemas principais estiverem integrados, as animações essenciais e a direção visual das regiões tiverem uma passagem consistente, o combate tiver sido revisado e a campanha puder ser percorrida com validação automatizada e teste manual no Godot. CI headless, isoladamente, não substitui o teste manual.
