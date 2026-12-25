@@ -102,6 +102,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Inimigos comuns só entram em perseguição quando Tobi está em uma faixa vertical próxima, evitando perseguições horizontais sem sentido entre plataformas; a preparação do golpe recebeu um indicador visual pulsante.
 - Golpes dos gambás comuns agora verificam também o lado para o qual o inimigo anunciou o ataque. Se Tobi atravessar o adversário durante a preparação e ficar atrás dele, o golpe pode errar, valorizando esquiva, posicionamento e leitura do telégrafo.
 - Vida máxima efetiva considera bônus de armadura, MP máximo considera relíquias, cura e evolução respeitam esses limites, e a HUD exibe a vida máxima efetiva.
+- Santuários de salvamento agora restauram a vida até o limite efetivo calculado com os bônus da armadura equipada, evitando cura incompleta ou inconsistência com os atributos ativos.
 - Estas alterações foram publicadas por revisão de código. Ainda não foram executadas no Godot nesta sessão; validação de runtime e ajuste de valores continuam pendentes.
 
 ## Reconstrução visual — primeira passagem da Vila dos Animais
