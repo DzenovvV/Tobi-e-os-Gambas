@@ -3,7 +3,7 @@ extends Area2D
 @export var npc_name := "Laika"
 @export_multiline var greeting := "A trilha da floresta está perigosa. Os gambás estão impedindo a passagem."
 @export var quest_id := "forest_patrol"
-@export_enum("none", "blacksmith") var service_id := "none"
+@export_enum("none", "blacksmith", "merchant") var service_id := "none"
 @export var idle_bob_height := 1.5
 @export var idle_bob_speed := 2.2
 
@@ -15,6 +15,7 @@ var base_sprite_scale := Vector2.ONE
 var interaction_hint: Label
 var service_button: Button
 const VILLAGE_BLADE_PRICE := 85
+const RANGER_VEST_PRICE := 120
 
 @onready var dialogue: PanelContainer = $Dialogue
 @onready var dialogue_label: Label = $Dialogue/DialogueLabel
@@ -30,14 +31,14 @@ func _ready() -> void:
 		idle_time = float(get_instance_id() % 100) * 0.13
 	_create_interaction_hint()
 	_apply_dialogue_style()
-	if service_id == "blacksmith":
-		_build_blacksmith_service()
+	if service_id != "none":
+		_build_service()
 	if not quest_id.is_empty():
 		GameState.quest_changed.connect(_on_quest_changed)
 
 func _create_interaction_hint() -> void:
 	interaction_hint = Label.new()
-	interaction_hint.text = "E  •  FORJA" if service_id == "blacksmith" else "E  •  CONVERSAR"
+	interaction_hint.text = "E  •  FORJA" if service_id == "blacksmith" else ("E  •  LOJA" if service_id == "merchant" else "E  •  CONVERSAR")
 	interaction_hint.position = Vector2(-47.0, -69.0)
 	interaction_hint.size = Vector2(110.0, 18.0)
 	interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -52,7 +53,7 @@ func _create_interaction_hint() -> void:
 
 func _process(delta: float) -> void:
 	idle_time += delta
-	if service_id == "blacksmith" and service_button != null:
+	if service_id != "none" and service_button != null:
 		_refresh_blacksmith_button()
 	if character_sprite != null:
 		var bob := sin(idle_time * idle_bob_speed) * idle_bob_height
@@ -84,6 +85,9 @@ func _interact() -> void:
 	if service_id == "blacksmith":
 		_show_blacksmith()
 		return
+	if service_id == "merchant":
+		_show_merchant()
+		return
 	if quest_id.is_empty():
 		_show_message(npc_name + ": " + greeting)
 		return
@@ -100,7 +104,7 @@ func _interact() -> void:
 	else:
 		_show_message(npc_name + ": Obrigada por ajudar a proteger nossa vila.")
 
-func _build_blacksmith_service() -> void:
+func _build_service() -> void:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 6)
 	var original_parent := dialogue_label.get_parent()
@@ -108,10 +112,10 @@ func _build_blacksmith_service() -> void:
 	content.add_child(dialogue_label)
 	original_parent.add_child(content)
 	service_button = Button.new()
-	service_button.text = "Comprar Lâmina da Vila • 85 moedas"
+	service_button.text = "Comprar Lâmina da Vila • 85 moedas" if service_id == "blacksmith" else "Comprar Colete do Patrulheiro • 120 moedas"
 	service_button.custom_minimum_size = Vector2(250.0, 28.0)
 	service_button.add_theme_font_size_override("font_size", 9)
-	service_button.pressed.connect(_purchase_village_blade)
+	service_button.pressed.connect(_purchase_service_item)
 	content.add_child(service_button)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dialogue.custom_minimum_size = Vector2(286.0, 0.0)
@@ -127,22 +131,40 @@ func _show_blacksmith() -> void:
 func _refresh_blacksmith_button() -> void:
 	if service_button == null:
 		return
-	var owned := GameState.owned_weapons.has("village_blade")
+	var is_blacksmith := service_id == "blacksmith"
+	var owned := GameState.owned_weapons.has("village_blade") if is_blacksmith else GameState.owned_armor.has("ranger_vest")
+	var price := VILLAGE_BLADE_PRICE if is_blacksmith else RANGER_VEST_PRICE
+	var item_name := "Lâmina da Vila" if is_blacksmith else "Colete do Patrulheiro"
 	service_button.visible = not owned
-	service_button.disabled = GameState.coins < VILLAGE_BLADE_PRICE
-	service_button.text = "Comprar Lâmina da Vila • 85 moedas" if not owned else "Lâmina da Vila adquirida"
+	service_button.disabled = GameState.coins < price
+	service_button.text = "Comprar %s • %d moedas" % [item_name, price] if not owned else "%s adquirido" % item_name
 
-func _purchase_village_blade() -> void:
-	if GameState.owned_weapons.has("village_blade"):
+func _show_merchant() -> void:
+	if GameState.owned_armor.has("ranger_vest"):
+		_show_message("Bolota: O Colete do Patrulheiro já é seu. Cuide bem dele nas trilhas!")
+	else:
+		_show_message("Bolota: Tenho um Colete do Patrulheiro reforçado. Ele oferece mais defesa e resistência por 120 moedas.")
+	_refresh_blacksmith_button()
+
+func _purchase_service_item() -> void:
+	var is_blacksmith := service_id == "blacksmith"
+	var owned := GameState.owned_weapons.has("village_blade") if is_blacksmith else GameState.owned_armor.has("ranger_vest")
+	var price := VILLAGE_BLADE_PRICE if is_blacksmith else RANGER_VEST_PRICE
+	if owned:
 		_refresh_blacksmith_button()
 		return
-	if not GameState.spend_coins(VILLAGE_BLADE_PRICE):
-		_show_message("Huskar: Ainda faltam moedas. Volte quando tiver 85 e deixarei a lâmina pronta.")
+	if not GameState.spend_coins(price):
+		_show_message(npc_name + ": Você ainda não tem moedas suficientes. Volte quando puder pagar.")
 		_refresh_blacksmith_button()
 		return
-	GameState.add_weapon("village_blade")
-	GameState.equip_weapon("village_blade")
-	_show_message("Huskar: Aço firme, fio limpo. Que esta lâmina abra seu caminho, Tobi!")
+	if is_blacksmith:
+		GameState.add_weapon("village_blade")
+		GameState.equip_weapon("village_blade")
+		_show_message("Huskar: Aço firme, fio limpo. Que esta lâmina abra seu caminho, Tobi!")
+	else:
+		GameState.add_armor("ranger_vest")
+		GameState.equip_armor("ranger_vest")
+		_show_message("Bolota: Ajustei as fivelas para você. O colete está pronto para a estrada!")
 	_refresh_blacksmith_button()
 
 func _show_message(message: String) -> void:
