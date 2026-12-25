@@ -114,6 +114,18 @@ func _initialize() -> void:
 	if not FileAccess.file_exists("res://assets/tobi_approved_portrait.png"):
 		failures.append("approved Tobi portrait asset missing")
 
+	if player_combat_script != null:
+		var sword_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "sword")
+		var whip_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "whip")
+		var dagger_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "dagger")
+		var finisher_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 3, "sword")
+		if float(whip_hitbox.height) <= float(sword_hitbox.height):
+			failures.append("whip vertical reach specialization")
+		if float(dagger_hitbox.width) >= float(sword_hitbox.width):
+			failures.append("dagger narrower attack profile")
+		if float(finisher_hitbox.width) <= float(sword_hitbox.width) or float(finisher_hitbox.reach) <= float(sword_hitbox.reach):
+			failures.append("combo finisher hitbox scaling")
+
 	var enemy_combat_script = load("res://scripts/enemy.gd")
 	if enemy_combat_script == null:
 		failures.append("enemy combat script")

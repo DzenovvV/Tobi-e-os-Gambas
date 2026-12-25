@@ -311,6 +311,19 @@ static func calculate_attack_damage(base_strength: int, weapon_damage: int, stag
 	var kind_bonus := 5 if weapon_kind == "axe" and normalized_stage == 3 else 0
 	return maxi(1, base_strength + weapon_damage + combo_bonus + kind_bonus)
 
+static func get_attack_hitbox(weapon_reach: float, combo: int, weapon_kind: String) -> Dictionary:
+	var stage := clampi(combo, 1, 3)
+	var reach := weapon_reach + float(stage) * 3.0
+	var hit_height := 38.0 if weapon_kind == "whip" else 25.0
+	var hit_width := weapon_reach * (1.62 if weapon_kind == "whip" else 1.35)
+	if weapon_kind == "dagger":
+		hit_width *= 0.82
+	return {
+		"reach": reach,
+		"width": hit_width + float(stage) * 4.0,
+		"height": hit_height + float(stage) * 2.0
+	}
+
 func _perform_attack() -> void:
 	# Damage is applied only during the readable middle of the swing,
 	# not during anticipation or recovery.
@@ -323,14 +336,10 @@ func _perform_attack() -> void:
 	var weapon: Dictionary = GameState.get_equipped_weapon_data()
 	var weapon_reach := float(weapon.get("reach", 30.0))
 	var weapon_kind := str(weapon.get("kind", "sword"))
-	var reach := weapon_reach + float(combo_stage) * 3.0
-	var hit_height := 38.0 if weapon_kind == "whip" else 25.0
-	var hit_width := weapon_reach * (1.62 if weapon_kind == "whip" else 1.35)
-	if weapon_kind == "dagger":
-		hit_width *= 0.82
-	shape.size = Vector2(hit_width + float(combo_stage) * 4.0, hit_height + float(combo_stage) * 2.0)
+	var hitbox := get_attack_hitbox(weapon_reach, combo_stage, weapon_kind)
+	shape.size = Vector2(float(hitbox.width), float(hitbox.height))
 	query.shape = shape
-	query.transform = Transform2D(0.0, global_position + Vector2(facing * reach, -14))
+	query.transform = Transform2D(0.0, global_position + Vector2(facing * float(hitbox.reach), -14))
 	query.collision_mask = 2
 	query.exclude = [get_rid()]
 	var landed_hit := false
