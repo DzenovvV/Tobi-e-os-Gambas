@@ -305,7 +305,49 @@ func cycle_shield() -> void:
 	var current := owned_shields.find(_get_equipped_id(owned_shields, shield_data, equipped_shield))
 	equip_shield(owned_shields[(current + 1) % owned_shields.size()])
 
-func add_gloves(item_id: String) -> void:\n\tif gloves_data.has(item_id) and not owned_gloves.has(item_id):\n\t\towned_gloves.append(item_id)\n\t\tadd_item(str(gloves_data[item_id]["name"]))\n\t\tinventory_changed.emit()\n\t\tsave_game()\n\nfunc equip_gloves(item_id: String) -> bool:\n\tif not owned_gloves.has(item_id) or not gloves_data.has(item_id):\n\t\treturn false\n\tequipped_gloves = str(gloves_data[item_id]["name"])\n\tstats_changed.emit()\n\tinventory_changed.emit()\n\tsave_game()\n\treturn true\n\nfunc cycle_gloves() -> void:\n\tif owned_gloves.size() > 1:\n\t\tvar current := owned_gloves.find(_get_equipped_id(owned_gloves, gloves_data, equipped_gloves))\n\t\tequip_gloves(owned_gloves[(current + 1) % owned_gloves.size()])\n\nfunc add_boots(item_id: String) -> void:\n\tif boots_data.has(item_id) and not owned_boots.has(item_id):\n\t\towned_boots.append(item_id)\n\t\tadd_item(str(boots_data[item_id]["name"]))\n\t\tinventory_changed.emit()\n\t\tsave_game()\n\nfunc equip_boots(item_id: String) -> bool:\n\tif not owned_boots.has(item_id) or not boots_data.has(item_id):\n\t\treturn false\n\tequipped_boots = str(boots_data[item_id]["name"])\n\tstats_changed.emit()\n\t inventory_changed.emit()\n\tsave_game()\n\treturn true\n\nfunc cycle_boots() -> void:\n\tif owned_boots.size() > 1:\n\t\tvar current := owned_boots.find(_get_equipped_id(owned_boots, boots_data, equipped_boots))\n\t\tequip_boots(owned_boots[(current + 1) % owned_boots.size()])\n\nfunc get_equipped_relic_data() -> Dictionary:
+func add_gloves(item_id: String) -> void:
+	if gloves_data.has(item_id) and not owned_gloves.has(item_id):
+		owned_gloves.append(item_id)
+		add_item(str(gloves_data[item_id]["name"]))
+		inventory_changed.emit()
+		save_game()
+
+func equip_gloves(item_id: String) -> bool:
+	if not owned_gloves.has(item_id) or not gloves_data.has(item_id):
+		return false
+	equipped_gloves = str(gloves_data[item_id]["name"])
+	stats_changed.emit()
+	inventory_changed.emit()
+	save_game()
+	return true
+
+func cycle_gloves() -> void:
+	if owned_gloves.size() > 1:
+		var current := owned_gloves.find(_get_equipped_id(owned_gloves, gloves_data, equipped_gloves))
+		equip_gloves(owned_gloves[(current + 1) % owned_gloves.size()])
+
+func add_boots(item_id: String) -> void:
+	if boots_data.has(item_id) and not owned_boots.has(item_id):
+		owned_boots.append(item_id)
+		add_item(str(boots_data[item_id]["name"]))
+		inventory_changed.emit()
+		save_game()
+
+func equip_boots(item_id: String) -> bool:
+	if not owned_boots.has(item_id) or not boots_data.has(item_id):
+		return false
+	equipped_boots = str(boots_data[item_id]["name"])
+	stats_changed.emit()
+	 inventory_changed.emit()
+	save_game()
+	return true
+
+func cycle_boots() -> void:
+	if owned_boots.size() > 1:
+		var current := owned_boots.find(_get_equipped_id(owned_boots, boots_data, equipped_boots))
+		equip_boots(owned_boots[(current + 1) % owned_boots.size()])
+
+func get_equipped_relic_data() -> Dictionary:
 	for relic_id in owned_relics:
 		if relic_data.has(relic_id) and str(relic_data[relic_id]["name"]) == equipped_relic:
 			return relic_data[relic_id]
@@ -543,7 +585,9 @@ func save_game() -> bool:
 		return false
 	var data := {
 		"save_version": SAVE_VERSION,
-		"equipped_armor": equipped_armor, "owned_armor": owned_armor,\n\t\t"equipped_gloves": equipped_gloves, "owned_gloves": owned_gloves,\n\t\t"equipped_boots": equipped_boots, "owned_boots": owned_boots,
+		"equipped_armor": equipped_armor, "owned_armor": owned_armor,
+		"equipped_gloves": equipped_gloves, "owned_gloves": owned_gloves,
+		"equipped_boots": equipped_boots, "owned_boots": owned_boots,
 		"equipped_shield": equipped_shield, "owned_shields": owned_shields,
 		"equipped_relic": equipped_relic, "owned_relics": owned_relics,
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
@@ -733,14 +777,22 @@ func load_game() -> bool:
 	weapon_upgrade_levels = _validated_weapon_upgrades(data.get("weapon_upgrade_levels", {}))
 	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
 	owned_armor.assign(_validated_ids(data.get("owned_armor", ["traveler_tunic"]), armor_data, "traveler_tunic"))
-	equipped_gloves = str(data.get("equipped_gloves", "Luvas de Aprendiz"))\n\towned_gloves.assign(_validated_ids(data.get("owned_gloves", ["apprentice_gloves"]), gloves_data, "apprentice_gloves"))\n\tequipped_boots = str(data.get("equipped_boots", "Botas de Caminhante"))\n\towned_boots.assign(_validated_ids(data.get("owned_boots", ["walker_boots"]), boots_data, "walker_boots"))\n\tequipped_shield = str(data.get("equipped_shield", "Broquel da Vila"))
+	equipped_gloves = str(data.get("equipped_gloves", "Luvas de Aprendiz"))
+	owned_gloves.assign(_validated_ids(data.get("owned_gloves", ["apprentice_gloves"]), gloves_data, "apprentice_gloves"))
+	equipped_boots = str(data.get("equipped_boots", "Botas de Caminhante"))
+	owned_boots.assign(_validated_ids(data.get("owned_boots", ["walker_boots"]), boots_data, "walker_boots"))
+	equipped_shield = str(data.get("equipped_shield", "Broquel da Vila"))
 	owned_shields.assign(_validated_ids(data.get("owned_shields", ["village_buckler"]), shield_data, "village_buckler"))
 	equipped_relic = str(data.get("equipped_relic", "Broche simples"))
 	owned_relics.assign(_validated_ids(data.get("owned_relics", ["plain_brooch"]), relic_data, "plain_brooch"))
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
 	if not _has_equipped_name(owned_weapons, weapon_data, equipped_weapon):
 		equipped_weapon = str(weapon_data["rusted_sword"]["name"])
-	if not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):\n\t\tequipped_gloves = str(gloves_data["apprentice_gloves"]["name"])\n\tif not _has_equipped_name(owned_boots, boots_data, equipped_boots):\n\t\tequipped_boots = str(boots_data["walker_boots"]["name"])\n\tif not _has_equipped_name(owned_shields, shield_data, equipped_shield):
+	if not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):\n\t\tequipped_gloves = str(gloves_data["apprentice_gloves"]["name"])\n\tif not _has_equipped_name(owned_boots, boots_data, equipped_boots):\n\t\tequipped_boots = str(boots_data["walker_boots"]["name"])\n\tif not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):
+		equipped_gloves = str(gloves_data["apprentice_gloves"]["name"])
+	if not _has_equipped_name(owned_boots, boots_data, equipped_boots):
+		equipped_boots = str(boots_data["walker_boots"]["name"])
+	if not _has_equipped_name(owned_shields, shield_data, equipped_shield):
 		equipped_shield = str(shield_data["village_buckler"]["name"])
 	if not _has_equipped_name(owned_armor, armor_data, equipped_armor):
 		equipped_armor = str(armor_data["traveler_tunic"]["name"])
