@@ -24,6 +24,7 @@ var dodge_left := 0.0
 var dodge_cooldown := 0.0
 var dodge_direction := 1
 var dodge_elapsed := 0.0
+var dodge_trail_left := 0.0
 var landing_squash := 0.0
 var was_on_floor := false
 var attack_left := 0.0
@@ -193,6 +194,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0 and dodge_cooldown <= 0.0:
 		dodge_left = DODGE_TIME
 		dodge_elapsed = 0.0
+		dodge_trail_left = 0.0
 		dodge_direction = facing
 		dodge_cooldown = DODGE_COOLDOWN
 		attack_left = 0.0
@@ -222,10 +224,15 @@ func _physics_process(delta: float) -> void:
 	if dodge_left > 0.0:
 		dodge_elapsed += delta
 		dodge_left = maxf(0.0, dodge_left - delta)
+		dodge_trail_left -= delta
+		if dodge_trail_left <= 0.0:
+			_spawn_dodge_afterimage()
+			dodge_trail_left = 0.045
 		var dodge_phase := clampf(dodge_elapsed / DODGE_TIME, 0.0, 1.0)
 		var dodge_ease := 0.65 + 0.35 * sin(dodge_phase * PI)
 		velocity.x = dodge_direction * DODGE_SPEED * dodge_ease
 	else:
+		dodge_trail_left = 0.0
 		var acceleration := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
 		if absf(direction) > 0.01:
 			velocity.x = move_toward(velocity.x, direction * SPEED, acceleration * delta)
@@ -309,6 +316,28 @@ func _draw() -> void:
 	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * (35.0 + combo_stage * 5.0), -3.0), Color("#d9e7ed"), 2.0)
 	if combo_stage == 3:
 		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 12, Color("#8bc9e8", 0.7), 2.0, false)
+
+func _spawn_dodge_afterimage() -> void:
+	var trail := Sprite2D.new()
+	trail.texture = sprite.texture
+	trail.texture_filter = sprite.texture_filter
+	trail.hframes = sprite.hframes
+	trail.vframes = sprite.vframes
+	trail.frame = sprite.frame
+	trail.flip_h = sprite.flip_h
+	trail.centered = sprite.centered
+	trail.offset = sprite.offset
+	get_tree().current_scene.add_child(trail)
+	trail.global_position = sprite.global_position
+	trail.global_rotation = sprite.global_rotation
+	trail.global_scale = sprite.global_scale
+	trail.z_index = sprite.z_index - 1
+	trail.modulate = Color(0.68, 0.80, 1.0, 0.32)
+	var fade := trail.create_tween()
+	fade.set_parallel()
+	fade.tween_property(trail, "modulate:a", 0.0, 0.16)
+	fade.tween_property(trail, "scale", trail.scale * 1.035, 0.16)
+	fade.finished.connect(trail.queue_free)
 
 func _trigger_camera_shake(strength: float, duration: float) -> void:
 	if strength >= camera_shake or camera_shake_left <= 0.0:
