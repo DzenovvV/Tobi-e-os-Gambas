@@ -283,6 +283,8 @@ func add_item(item_name: String) -> void:
 		inventory_changed.emit()
 
 func heal(amount: int) -> void:
+	if amount <= 0:
+		return
 	current_health = mini(get_effective_max_health(), current_health + amount)
 	stats_changed.emit()
 
@@ -291,7 +293,7 @@ func damage(amount: int) -> void:
 	stats_changed.emit()
 
 func register_boss_defeat(boss_id: String) -> void:
-	if boss_id == "" or defeated_bosses.has(boss_id):
+	if not BOSS_NAMES.has(boss_id) or defeated_bosses.has(boss_id):
 		return
 	defeated_bosses.append(boss_id)
 	inventory_changed.emit()
