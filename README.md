@@ -137,3 +137,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Golpes corpo a corpo que realmente atingem um inimigo agora aplicam um pulso curto e discreto de câmera; o terceiro golpe do combo recebe intensidade ligeiramente maior.
 - O feedback é disparado apenas no primeiro alvo atingido por golpe, evitando tremor excessivo ao atravessar grupos. Impactos mais fortes, como dano recebido, mantêm prioridade sobre esse efeito leve.
 - O efeito reforça a confirmação do contato sem alterar dano, alcance, janela de ataque ou regras de invulnerabilidade.
+
+## Chefes — leitura de ataques e janela de acerto
+- O Capitão Gambá agora fixa a direção durante a preparação e a investida, anuncia a trajetória com um indicador frontal e só causa dano uma vez por investida.
+- O golpe também exige alinhamento vertical e que Tobi permaneça à frente do chefe; saltar ou atravessar o adversário durante a preparação pode evitar o impacto.
+- A mudança melhora a justiça do combate e reduz dano repetido por contato durante a mesma investida. Ainda requer teste manual de ritmo e colisões no Godot.
