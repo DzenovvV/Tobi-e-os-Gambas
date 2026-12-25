@@ -774,6 +774,17 @@ func _initialize() -> void:
 				failures.append("workshop facade feature: " + facade_feature)
 		village_architecture_file.close()
 
+	# Forge restoration must charge only when health is missing and cap healing at the effective maximum.
+	var forge_service_file := FileAccess.open("res://scripts/forge_service.gd", FileAccess.READ)
+	if forge_service_file == null:
+		failures.append("forge service script resource")
+	else:
+		var forge_source := forge_service_file.get_as_text()
+		for forge_feature in ["const SERVICE_COST := 30", "const HEAL_AMOUNT := 35", "GameState.spend_coins(SERVICE_COST)", "GameState.heal(restored)", "E  •  REFORÇAR"]:
+			if not forge_source.contains(forge_feature):
+				failures.append("forge service feature: " + forge_feature)
+		forge_service_file.close()
+
 	# Workshop scene, functional blacksmith and safe return portal integration.
 	var workshop_scene := load("res://scenes/blacksmith_interior.tscn") as PackedScene
 	if workshop_scene == null:
