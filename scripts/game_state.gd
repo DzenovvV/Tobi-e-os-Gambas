@@ -108,6 +108,9 @@ func get_map_status_text() -> String:
 		var status := "✓" if has_defeated_boss(boss_id) else "—"
 		lines.append("%s %s" % [status, BOSS_NAMES[boss_id]])
 	lines.append("")
+	lines.append("MISSÃO DA LAIKA")
+	lines.append(get_quest_status_text("forest_patrol"))
+	lines.append("")
 	lines.append("GAGONGO • recorde: onda %d" % best_gagongo_wave)
 	if game_completed:
 		lines.append("")
