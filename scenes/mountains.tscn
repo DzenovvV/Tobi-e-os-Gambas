@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -23,6 +23,12 @@ size = Vector2(1800, 48)
 
 [sub_resource type="RectangleShape2D" id="MountainSecretLedge"]
 size = Vector2(300, 16)
+
+[sub_resource type="RectangleShape2D" id="MountainAscentShelfShape"]
+size = Vector2(180, 12)
+
+[sub_resource type="RectangleShape2D" id="MountainRidgeStepShape"]
+size = Vector2(112, 12)
 
 [node name="RegionalArchitecture" type="Node2D" parent="."]
 script = ExtResource("1_architecture")
@@ -74,6 +80,40 @@ display_name = "Selo da Investida"
 
 [node name="MountainGuard" parent="." instance=ExtResource("3_enemy")]
 position = Vector2(900, 280)
+
+[node name="MountainAscentShelf" type="StaticBody2D" parent="."]
+position = Vector2(1000, 276)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MountainAscentShelf"]
+shape = SubResource("MountainAscentShelfShape")
+
+[node name="ShelfStone" type="Polygon2D" parent="MountainAscentShelf"]
+polygon = PackedVector2Array(-90, -6, 90, -6, 90, 6, -90, 6)
+color = Color(0.29, 0.35, 0.38, 1)
+
+[node name="ShelfRim" type="Polygon2D" parent="MountainAscentShelf"]
+position = Vector2(0, -6)
+polygon = PackedVector2Array(-90, 0, 90, 0, 84, 3, -84, 3)
+color = Color(0.68, 0.73, 0.72, 1)
+
+[node name="MountainRidgeStep" type="StaticBody2D" parent="."]
+position = Vector2(1140, 246)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MountainRidgeStep"]
+shape = SubResource("MountainRidgeStepShape")
+
+[node name="StepStone" type="Polygon2D" parent="MountainRidgeStep"]
+polygon = PackedVector2Array(-56, -6, 56, -6, 56, 6, -56, 6)
+color = Color(0.32, 0.39, 0.42, 1)
+
+[node name="StepRim" type="Polygon2D" parent="MountainRidgeStep"]
+position = Vector2(0, -6)
+polygon = PackedVector2Array(-56, 0, 56, 0, 50, 3, -50, 3)
+color = Color(0.72, 0.76, 0.74, 1)
 
 [node name="MountainSecretLedge" type="StaticBody2D" parent="."]
 position = Vector2(1330, 228)
