@@ -33,7 +33,8 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Separar diálogo de moradores comuns da lógica de missão da Laika, evitando que todos compartilhem o mesmo estado de quest.
 - [x] Refinar sprites de Laika e Meg para a mesma escala/densidade dos novos moradores.
 - [ ] Criar animações quadro a quadro e retratos de diálogo para os seis NPCs.
-- [x] Adicionar animação procedural sutil de idle (flutuação/respiração) e caixa de diálogo com moldura dourada e painel escuro para os moradores.\n- [x] Adicionar indicação persistente de interação por proximidade, removida ao sair do alcance.
+- [x] Adicionar animação procedural sutil de idle (flutuação/respiração) e caixa de diálogo com moldura dourada e painel escuro para os moradores, incluindo Meg.\n- [x] Adicionar indicação persistente de interação por proximidade, removida ao sair do alcance, incluindo Meg.
+- [x] Preservar a escala-base dos sprites durante a respiração procedural e adicionar verificações de regressão para os seis moradores e Meg.
 
 ### 3. Cenários e identidade das regiões
 - [x] Integrar uma camada arquitetônica de média distância nas sete regiões, com fachadas, telhados, janelas, copas monumentais, picos, palafitas, torres e arcos próprios; filtragem nearest e testes de recurso/associação por cena.
