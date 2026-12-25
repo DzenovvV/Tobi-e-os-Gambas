@@ -228,3 +228,4 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O mapa agora mostra também o estado da patrulha da Laika e o contador de gambás derrotados, permitindo acompanhar o objetivo sem voltar ao NPC.
 - O teste de regressão confere a presença do progresso da missão no texto do mapa.
 - O painel do mapa foi ajustado para acomodar o novo bloco de missão no viewport 640×360, com tipografia compacta e margens preservadas.
+- A cobertura também percorre a lista completa dos sete chefes e dos seis desbloqueios de patente, para evitar divergências entre as recompensas e o catálogo persistido.
