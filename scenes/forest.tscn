@@ -67,6 +67,12 @@ position = Vector2(1240, 280)
 [node name="ForestCaptain" parent="." instance=ExtResource("7_boss")]
 position = Vector2(1510, 280)
 
+[node name="DashAbility" parent="." instance=ExtResource("6_pickup")]
+position = Vector2(1630, 278)
+pickup_type = "ability"
+item_id = "dash"
+item_name = "Investida"
+
 [node name="ToRockyMountains" parent="." instance=ExtResource("9_ranked_exit")]
 position = Vector2(1740, 302)
 target_scene = "res://scenes/mountains.tscn"
