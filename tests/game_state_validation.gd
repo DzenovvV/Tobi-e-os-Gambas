@@ -114,6 +114,7 @@ func _initialize() -> void:
 	if not FileAccess.file_exists("res://assets/tobi_approved_portrait.png"):
 		failures.append("approved Tobi portrait asset missing")
 
+	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script != null:
 		var sword_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "sword")
 		var whip_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "whip")
@@ -141,7 +142,6 @@ func _initialize() -> void:
 		if not enemy_combat_script.is_strike_connected(Vector2(-40, 0), -1):
 			failures.append("enemy strike mirrored facing")
 
-	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script == null:
 		failures.append("player combat script")
 	else:
@@ -174,7 +174,7 @@ func _initialize() -> void:
 		"res://scripts/manor_commander.gd": ["signal", "sweep", "retreat", "func get_boss_health_data()"],
 		"res://scripts/swamp_general.gd": ["spore_windup", "spore_burst", "rush_windup", "func get_boss_health_data()"],
 		"res://scripts/skunk_warlord.gd": ["combo_windup", "slam_windup", "slam", "func get_boss_health_data()"],
-		"res://scripts/exiled_rabbit.gd": ["phase = 2", "sigil_windup", "shadow_dash"]
+		"res://scripts/exiled_rabbit.gd": ["phase = 2", "sigil_windup", "shadow_dash", "func get_boss_health_data()"]
 	}
 	for boss_path in boss_pattern_requirements:
 		var boss_file := FileAccess.open(boss_path, FileAccess.READ)
