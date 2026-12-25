@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="24" viewBox="0 0 224 24" shape-rendering="crispEdges">
+<rect width="224" height="24" fill="#17202a"/>
+<!-- village cobble -->
+<g transform="translate(0 0)">
+<rect width="32" height="24" fill="#514b3e"/><rect width="32" height="3" fill="#d4bd86"/><rect y="3" width="32" height="2" fill="#8a805f"/>
+<path d="M1 7h13v6H1z M16 6h14v7H16z M2 15h10v7H2z M14 15h16v7H14z" fill="#71694f"/>
+<path d="M2 8h10v1H2z M18 7h10v1H18z M3 16h7v1H3z M16 16h12v1H16z" fill="#a1956b"/>
+<path d="M14 7v6 M12 15v7" stroke="#514b40" stroke-width="1"/>
+</g>
+<!-- forest roots and moss -->
+<g transform="translate(32 0)">
+<rect width="32" height="24" fill="#182b29"/><rect width="32" height="3" fill="#9eae68"/><rect y="3" width="32" height="2" fill="#526b45"/>
+<path d="M1 7h13v6H1z M16 6h15v7H16z M1 15h15v7H1z M18 15h13v7H18z" fill="#354b38"/>
+<path d="M2 8h10v1H2z M18 7h11v1H18z M3 16h10v1H3z" fill="#718653"/>
+<path d="M5 11h2v4H5z M7 13h5v2H7z M22 17h2v4h-2z M24 18h5v2h-5z" fill="#9eae68"/>
+</g>
+<!-- mountain slate -->
+<g transform="translate(64 0)">
+<rect width="32" height="24" fill="#303b48"/><rect width="32" height="3" fill="#d0d8d4"/><rect y="3" width="32" height="2" fill="#8b9da4"/>
+<path d="M1 7h14v6H1z M17 6h14v7H17z M2 15h13v7H2z M17 15h14v7H17z" fill="#596b75"/>
+<path d="M2 8h11v1H2z M19 7h10v1H19z M3 16h10v1H3z" fill="#9cabb0"/>
+<path d="M8 10l3-3 3 3h-2l-1-1-1 1z M22 17l3-3 3 3h-2l-1-1-1 1z" fill="#c5d1cf"/>
+</g>
+<!-- manor cracked stone -->
+<g transform="translate(96 0)">
+<rect width="32" height="24" fill="#302735"/><rect width="32" height="3" fill="#c09b82"/><rect y="3" width="32" height="2" fill="#665064"/>
+<path d="M1 7h14v6H1z M17 6h14v7H17z M1 15h14v7H1z M17 15h14v7H17z" fill="#514052"/>
+<path d="M2 8h11v1H2z M19 7h10v1H19z M2 16h11v1H2z" fill="#80677a"/>
+<path d="M8 9l3 2-2 2 M23 16l-2 2 3 2" fill="none" stroke="#c09b82" stroke-width="1"/>
+</g>
+<!-- swamp wet peat -->
+<g transform="translate(128 0)">
+<rect width="32" height="24" fill="#26372e"/><rect width="32" height="3" fill="#b0b36e"/><rect y="3" width="32" height="2" fill="#68764b"/>
+<path d="M1 7h14v6H1z M17 6h14v7H17z M2 15h13v7H2z M17 15h14v7H17z" fill="#46583b"/>
+<path d="M2 8h11v1H2z M19 7h10v1H19z M3 16h10v1H3z" fill="#71804b"/>
+<path d="M5 11h4v1H5z M22 17h5v1h-5z M10 19h2v2h-2z" fill="#b0b36e"/>
+</g>
+<!-- fortress basalt and crimson mortar -->
+<g transform="translate(160 0)">
+<rect width="32" height="24" fill="#292b39"/><rect width="32" height="3" fill="#c27679"/><rect y="3" width="32" height="2" fill="#5d5260"/>
+<path d="M1 7h14v6H1z M17 6h14v7H17z M1 15h14v7H1z M17 15h14v7H17z" fill="#494451"/>
+<path d="M2 8h11v1H2z M19 7h10v1H19z M2 16h11v1H2z" fill="#71616b"/>
+<path d="M7 10h5v1H7z M22 17h6v1h-6z" fill="#9d4d60"/>
+</g>
+<!-- sanctum arcane marble -->
+<g transform="translate(192 0)">
+<rect width="32" height="24" fill="#30243a"/><rect width="32" height="3" fill="#e0a9c1"/><rect y="3" width="32" height="2" fill="#74516d"/>
+<path d="M1 7h14v6H1z M17 6h14v7H17z M1 15h14v7H1z M17 15h14v7H17z" fill="#59415a"/>
+<path d="M2 8h11v1H2z M19 7h10v1H19z M2 16h11v1H2z" fill="#8c6484"/>
+<path d="M7 9h2v4H7z M6 10h4v2H6z M23 16h2v4h-2z M22 17h4v2h-4z" fill="#e0a9c1"/>
+</g>
+</svg>
