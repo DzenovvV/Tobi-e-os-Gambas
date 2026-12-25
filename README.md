@@ -77,3 +77,11 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Coletáveis agora aceitam armas por identificador do catálogo e restauração de MP.
 - Armas iniciais de catálogo: Espada enferrujada, Lâmina da Vila, Chicote de Raízes, Machado Rochoso e Adagas Sombrias. Elas já têm atributos distintos; a distribuição delas como recompensas precisa ser configurada nas cenas e balanceada em jogo.
 - Controles atualizados: K magia; Q troca arma.
+
+## Equipamentos e progressão de build
+- Equipamentos agora têm três slots independentes: arma, armadura e relíquia.
+- Armaduras modificam defesa; relíquias modificam força e capacidade máxima de magia por seus atributos catalogados.
+- O jogador pode alternar armas com Q, armaduras com R e relíquias com F.
+- Armaduras e relíquias são persistidas junto do save e exibidas no HUD.
+- Novos achados opcionais: Colete do Patrulheiro nas Montanhas, Amuleto Lunar na Mansão, Malha Rochosa no Pântano e Totem Gagongo na Fortaleza.
+- A defesa efetiva e força efetiva agora consideram o equipamento ativo; o sistema continua compatível com saves antigos por valores padrão.
