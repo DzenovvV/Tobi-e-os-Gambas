@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/manor.gd" id="1_manor"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -22,12 +22,16 @@
 [ext_resource type="Script" path="res://scripts/architectural_stair_art.gd" id="17_stair_art"]
 [ext_resource type="Script" path="res://scripts/architectural_arch_art.gd" id="18_arch_art"]
 [ext_resource type="Script" path="res://scripts/architectural_depth_art.gd" id="19_depth_art"]
+[ext_resource type="Script" path="res://scripts/secret_cache.gd" id="20_secret_cache"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
 
 [sub_resource type="RectangleShape2D" id="ManorSecretLedge"]
 size = Vector2(360, 16)
+
+[sub_resource type="CircleShape2D" id="ManorMirrorCacheShape"]
+radius = 28.0
 
 [node name="RegionalArchitecture" type="Node2D" parent="."]
 script = ExtResource("1_architecture")
@@ -143,6 +147,19 @@ amount = 180
 position = Vector2(1160, 194)
 pickup_type = "coin"
 amount = 110
+
+[node name="ManorMirrorCache" type="Area2D" parent="."]
+position = Vector2(850, 190)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("20_secret_cache")
+secret_id = "manor_mirror_cache"
+coin_reward = 130
+experience_reward = 150
+required_ability = "double_jump"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ManorMirrorCache"]
+shape = SubResource("ManorMirrorCacheShape")
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
 
