@@ -205,3 +205,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Santuários — salvamento e restauração
 - Santuários agora exibem a interação de forma clara, confirmam visualmente o resultado do salvamento e informam quando a gravação falha.
 - Interagir restaura vida e magia aos limites efetivos dos equipamentos antes de salvar, aproximando o ponto de descanso da função clássica de uma sala segura de Metroidvania.
+
+## Lorde dos Gambás — proteção de recompensa final
+- O Lorde agora entra imediatamente em estado de derrota ao chegar a zero de vida, interrompe sua IA e ignora novos golpes durante a cena de transição.
+- Isso impede que ataques adicionais durante a espera da revelação concedam XP, moedas e desbloqueios repetidos ou iniciem várias transições para o Santuário do Exílio.
