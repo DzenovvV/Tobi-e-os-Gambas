@@ -124,3 +124,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - A locomoção recebe oscilação de passada e inclinação proporcionais à velocidade; a preparação comprime o corpo e a investida desloca o sprite para reforçar a intenção do ataque.
 - As transições são suavizadas por interpolação para evitar mudanças visuais abruptas entre estados.
 - Revisão estática do script publicada; ainda é necessário executar no Godot para validar o resultado visual, o ritmo e eventuais ajustes por sprite.
+
+## Esquiva — rastro visual
+- A esquiva de Tobi agora deixa breves imagens residuais azuladas do sprite, com transparência e expansão suaves. O rastro acompanha orientação, escala e pose atuais do personagem e desaparece automaticamente em poucos instantes.
+- O efeito é limitado à janela de esquiva e usa sprites temporários removidos ao fim do tween, evitando acumular objetos na cena.
+- É um reforço de leitura e impacto visual; não substitui a integração futura de animações quadro a quadro.
