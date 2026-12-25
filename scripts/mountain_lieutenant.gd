@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 				velocity.x = 0.0
 		"impact":
 			velocity.x = 0.0
-			if absf(dx) < 78.0 and hit_cooldown <= 0.0:
+			if absf(dx) < 78.0 and absf(player.global_position.y - global_position.y) <= 54.0 and hit_cooldown <= 0.0:
 				if player.has_method("take_damage"):
 					player.take_damage(22)
 				hit_cooldown = 1.1
