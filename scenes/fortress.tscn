@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/fortress.gd" id="1_fortress"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -8,8 +8,14 @@
 [ext_resource type="PackedScene" path="res://scenes/skunk_warlord.tscn" id="6_boss"]
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="7_pickup"]
 
+[ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="8_backdrop"]
+
 [sub_resource type="RectangleShape2D" id="FortressFloor"]
 size = Vector2(1800, 48)
+
+[node name="RegionalBackdrop" type="Node2D" parent="."]
+script = ExtResource("8_backdrop")
+region_kind = "fortress"
 
 [node name="BlackFortress" type="Node2D"]
 script = ExtResource("1_fortress")
