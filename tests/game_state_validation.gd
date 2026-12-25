@@ -548,6 +548,9 @@ func _initialize() -> void:
 		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"slam_windup\"", "draw_arc(", "visual_clock"]:
 			if not warlord_source.contains(visual_feature):
 				failures.append("warlord boss visual feature: " + visual_feature)
+		for phase_feature in ["var phase := 1", "if health <= MAX_HEALTH / 2 and phase == 1:", "phase = 2", "player.take_damage(34 if phase == 1 else 42)", "var size_factor := 1.0 if phase == 1 else 1.07"]:
+			if not warlord_source.contains(phase_feature):
+				failures.append("warlord phase escalation: " + phase_feature)
 		warlord_script_file.close()
 
 	var rabbit_art_file := FileAccess.open("res://assets/exiled_rabbit.svg", FileAccess.READ)
