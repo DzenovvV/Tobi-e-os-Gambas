@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/forest.gd" id="1_forest"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -18,9 +18,14 @@
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="12_floor"]
 
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="16_foreground"]
+[ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 
 [sub_resource type="RectangleShape2D" id="ForestFloor"]
 size = Vector2(1800, 48)
+
+[node name="RegionalArchitecture" type="Node2D" parent="."]
+script = ExtResource("1_architecture")
+region_kind = "forest"
 
 [node name="RegionalBackdrop" type="Node2D" parent="."]
 script = ExtResource("11_backdrop")
