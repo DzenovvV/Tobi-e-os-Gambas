@@ -229,3 +229,11 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O teste de regressão confere a presença do progresso da missão no texto do mapa.
 - O painel do mapa foi ajustado para acomodar o novo bloco de missão no viewport 640×360, com tipografia compacta e margens preservadas.
 - A cobertura também percorre a lista completa dos sete chefes e dos seis desbloqueios de patente, para evitar divergências entre as recompensas e o catálogo persistido.
+
+
+## Mapa ilustrado de Valdora
+- O painel M agora combina um mapa de regiões conectadas com marcadores de exploração e estado dos chefes.
+- Áreas visitadas, região atual e chefes derrotados recebem sinais visuais distintos; Gagongo aparece como ramificação secreta ligada à Floresta Sombria.
+- O painel usa rolagem para preservar a lista completa de regiões, chefes e progresso da missão em resoluções menores.
+- A suíte headless foi ampliada para carregar e instanciar as oito cenas de campanha, verificando a presença do jogador e da HUD em cada região.
+- A checagem ampliada encontrou e corrigiu a ordem inválida da declaração de recurso em `scenes/hud.tscn`. A correção ainda depende da execução final da CI para ser considerada validada.
