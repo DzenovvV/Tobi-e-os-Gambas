@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.55
 		"sweep":
 			velocity.x = move_toward(velocity.x, facing * 260.0, 700.0 * delta)
-			if absf(dx) < 92.0 and attack_cooldown <= 0.0:
+			if absf(dx) < 92.0 and absf(player.global_position.y - global_position.y) <= 42.0 and attack_cooldown <= 0.0:
 				if player.has_method("take_damage"):
 					player.take_damage(26)
 				attack_cooldown = 1.0
