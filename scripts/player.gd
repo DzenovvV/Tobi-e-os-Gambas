@@ -22,6 +22,8 @@ var health := 100
 var facing := 1
 var dodge_left := 0.0
 var dodge_cooldown := 0.0
+var dodge_direction := 1
+var dodge_elapsed := 0.0
 var landing_squash := 0.0
 var was_on_floor := false
 var attack_left := 0.0
@@ -184,12 +186,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= 0.48
 
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction != 0.0:
+	if direction != 0.0 and dodge_left <= 0.0:
 		facing = 1 if direction > 0.0 else -1
 		sprite.flip_h = facing < 0
 
 	if Input.is_action_just_pressed("dodge") and dodge_left <= 0.0 and dodge_cooldown <= 0.0:
 		dodge_left = DODGE_TIME
+		dodge_elapsed = 0.0
+		dodge_direction = facing
 		dodge_cooldown = DODGE_COOLDOWN
 		attack_left = 0.0
 		attack_buffer_left = 0.0
@@ -216,8 +220,11 @@ func _physics_process(delta: float) -> void:
 		_perform_attack()
 
 	if dodge_left > 0.0:
+		dodge_elapsed += delta
 		dodge_left = maxf(0.0, dodge_left - delta)
-		velocity.x = facing * DODGE_SPEED
+		var dodge_phase := clampf(dodge_elapsed / DODGE_TIME, 0.0, 1.0)
+		var dodge_ease := 0.65 + 0.35 * sin(dodge_phase * PI)
+		velocity.x = dodge_direction * DODGE_SPEED * dodge_ease
 	else:
 		var acceleration := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
 		if absf(direction) > 0.01:
