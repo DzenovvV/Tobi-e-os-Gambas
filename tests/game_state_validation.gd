@@ -198,6 +198,27 @@ func _initialize() -> void:
 		if player_combat_script.calculate_attack_damage(10, 15, 9, "sword") != 37:
 			failures.append("combo stage upper-bound normalization")
 
+	var sergeant_art_file := FileAccess.open("res://assets/boss_sergeant.svg", FileAccess.READ)
+	if sergeant_art_file == null:
+		failures.append("sergeant boss art resource")
+	else:
+		var sergeant_art_source := sergeant_art_file.get_as_text()
+		for art_feature in ["width=\"64\"", "height=\"64\"", "#c77f84", "#d7b45f"]:
+			if not sergeant_art_source.contains(art_feature):
+				failures.append("sergeant boss art detail: " + art_feature)
+		sergeant_art_file.close()
+	var sergeant_script_file := FileAccess.open("res://scripts/forest_sergeant.gd", FileAccess.READ)
+	if sergeant_script_file == null:
+		failures.append("sergeant boss visual script")
+	else:
+		var sergeant_source := sergeant_script_file.get_as_text()
+		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"brace\"", "state == \"bash\"", "draw_arc(", "draw_line("]:
+			if not sergeant_source.contains(visual_feature):
+				failures.append("sergeant boss visual feature: " + visual_feature)
+		sergeant_script_file.close()
+	if not ResourceLoader.exists("res://scenes/forest_sergeant.tscn"):
+		failures.append("sergeant boss scene resource")
+
 	# Each boss must retain a distinct attack vocabulary; this guards against accidental copy/paste homogenization.
 	var boss_pattern_requirements := {
 		"res://scripts/forest_sergeant.gd": ["brace", "bash", "func get_boss_health_data()"],
