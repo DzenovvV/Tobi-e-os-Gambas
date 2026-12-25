@@ -30,7 +30,10 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 ### 2. Cenários e identidade das regiões
 - [ ] Substituir gradualmente desenhos provisórios por tilesets modulares de pixel art.
 - [x] Integrar silhuetas de fundo específicas para Vila, Floresta, Montanhas, Mansão, Pântano, Fortaleza e Santuário, com paletas e camadas próprias; adicionar testes de associação por região.
-- [x] Criar uma primeira camada de acabamento do piso com materiais, bordas e microdetalhes cromáticos próprios para as sete regiões; integração coberta por verificações de cena.\n- [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.\n- [ ] Expandir iluminação dinâmica, partículas ambientais e composição de primeiro plano em pixel art.
+- [x] Criar uma primeira camada de acabamento do piso com materiais, bordas e microdetalhes cromáticos próprios para as sete regiões; integração coberta por verificações de cena.
+- [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.
+- [x] Adicionar partículas ambientais animadas e discretas, com cor, direção e velocidade próprias para cada região; integração coberta por verificações de cena.
+- [ ] Expandir iluminação dinâmica e composição de primeiro plano em pixel art.
 - [ ] Revisar plataformas, colisões, rotas alternativas e salas secretas.
 
 ### 3. Combate e chefes
