@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ranked_room_exit.tscn" id="5_exit"]
 [ext_resource type="PackedScene" path="res://scenes/mountain_lieutenant.tscn" id="6_boss"]
 [ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="7_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/ability_gate.tscn" id="8_gate"]
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
 size = Vector2(1800, 48)
@@ -29,6 +30,11 @@ target_scene = "res://scenes/forest.tscn"
 
 [node name="MountainScout" parent="." instance=ExtResource("3_enemy")]
 position = Vector2(420, 280)
+
+[node name="DashSeal" parent="." instance=ExtResource("8_gate")]
+position = Vector2(700, 302)
+required_ability = "dash"
+display_name = "Selo da Investida"
 
 [node name="MountainGuard" parent="." instance=ExtResource("3_enemy")]
 position = Vector2(900, 280)
