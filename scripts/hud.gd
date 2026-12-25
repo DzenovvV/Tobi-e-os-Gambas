@@ -17,8 +17,12 @@ var map_canvas: Control
 var health_value_label: Label
 var xp_value_label: Label
 var mp_value_label: Label
+var pause_panel: PanelContainer
+var pause_details: Label
+var pause_open := false
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	GameState.stats_changed.connect(refresh)
 	GameState.inventory_changed.connect(refresh)
 	GameState.inventory_changed.connect(refresh_map)
@@ -26,7 +30,9 @@ func _ready() -> void:
 	_apply_visual_theme()
 	_create_resource_labels()
 	_register_map_action()
+	_register_pause_action()
 	_build_map_panel()
+	_build_pause_panel()
 	var current_scene := get_tree().current_scene
 	if current_scene != null:
 		GameState.visit_region(current_scene.name)
@@ -86,6 +92,14 @@ func _make_bar_label(bar: ProgressBar) -> Label:
 	bar.add_child(value_label)
 	return value_label
 
+func _register_pause_action() -> void:
+	if not InputMap.has_action("pause_menu"):
+		InputMap.add_action("pause_menu")
+	var event := InputEventKey.new()
+	event.physical_keycode = KEY_ESCAPE
+	if not InputMap.action_has_event("pause_menu", event):
+		InputMap.action_add_event("pause_menu", event)
+
 func _register_map_action() -> void:
 	if not InputMap.has_action("world_map"):
 		InputMap.add_action("world_map")
@@ -136,7 +150,89 @@ func _build_map_panel() -> void:
 	footer.add_theme_font_size_override("font_size", 10)
 	column.add_child(footer)
 
+func _build_pause_panel() -> void:
+	pause_panel = PanelContainer.new()
+	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	pause_panel.position = Vector2(-176, -142)
+	pause_panel.custom_minimum_size = Vector2(352, 284)
+	pause_panel.visible = false
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.035, 0.045, 0.065, 0.98)
+	style.border_color = Color("#c49a61")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(7)
+	pause_panel.add_theme_stylebox_override("panel", style)
+	add_child(pause_panel)
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 18)
+	margin.add_theme_constant_override("margin_right", 18)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_bottom", 14)
+	pause_panel.add_child(margin)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 9)
+	margin.add_child(column)
+	var title := Label.new()
+	title.text = "CRÔNICAS DE VALDORA"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color("#e8c98b"))
+	title.add_theme_font_size_override("font_size", 18)
+	column.add_child(title)
+	pause_details = Label.new()
+	pause_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_details.add_theme_color_override("font_color", Color("#ddd5c8"))
+	pause_details.add_theme_font_size_override("font_size", 10)
+	column.add_child(pause_details)
+	var divider := HSeparator.new()
+	column.add_child(divider)
+	var controls := Label.new()
+	controls.text = "A / D  mover     ESPAÇO  saltar\nSHIFT  esquiva     J  atacar\nK  magia     Q / R / F  equipamento\nM  mapa     E  interagir"
+	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	controls.add_theme_color_override("font_color", Color("#b9b1a5"))
+	controls.add_theme_font_size_override("font_size", 10)
+	column.add_child(controls)
+	var resume := Button.new()
+	resume.text = "CONTINUAR"
+	resume.custom_minimum_size.y = 34
+	resume.pressed.connect(_close_pause_menu)
+	column.add_child(resume)
+	var shrine := Button.new()
+	shrine.text = "RETORNAR AO ÚLTIMO SANTUÁRIO"
+	shrine.custom_minimum_size.y = 32
+	shrine.pressed.connect(_return_to_checkpoint)
+	column.add_child(shrine)
+
+func _open_pause_menu() -> void:
+	pause_open = true
+	get_tree().paused = true
+	pause_panel.visible = true
+	pause_details.text = "NÍVEL %d   •   %d MOEDAS   •   %d/%d VIDA" % [
+		GameState.level, GameState.coins, GameState.current_health, GameState.get_effective_max_health()
+	]
+
+func _close_pause_menu() -> void:
+	pause_open = false
+	pause_panel.visible = false
+	get_tree().paused = false
+
+func _return_to_checkpoint() -> void:
+	get_tree().paused = false
+	GameState.set_transition_spawn(GameState.checkpoint_position)
+	var result := get_tree().change_scene_to_file(GameState.checkpoint_scene_path)
+	if result != OK:
+		push_warning("Não foi possível retornar ao último santuário: %s" % error_string(result))
+		get_tree().paused = true
+
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("pause_menu"):
+		if pause_open:
+			_close_pause_menu()
+		else:
+			_open_pause_menu()
+		return
+	if pause_open:
+		return
 	if Input.is_action_just_pressed("world_map"):
 		map_panel.visible = not map_panel.visible
 		if map_panel.visible:
