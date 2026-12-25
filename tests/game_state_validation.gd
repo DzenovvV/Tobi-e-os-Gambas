@@ -366,6 +366,19 @@ func _initialize() -> void:
 	if float(state.shield_data["fortress_shield"].get("max_stamina", 0.0)) <= float(state.shield_data["village_buckler"].get("max_stamina", 0.0)):
 		failures.append("fortress shield has higher stamina capacity")
 
+	if state.gloves_data.size() < 4 or state.boots_data.size() < 4:
+		failures.append("glove and boot catalogs contain multiple equipment choices")
+	if str(state.get_equipped_gloves_data().get("name", "")) != "Luvas de Aprendiz":
+		failures.append("starter gloves are equipped by default")
+	if str(state.get_equipped_boots_data().get("name", "")) != "Botas de Caminhante":
+		failures.append("starter boots are equipped by default")
+	if not state.equip_gloves("duelist_gauntlets") or state.get_total_strength() <= state.strength:
+		failures.append("gloves contribute their strength bonus")
+	state.equip_gloves("apprentice_gloves")
+	if not state.equip_boots("mountain_greaves") or state.get_total_defense() <= state.defense + int(state.get_equipped_armor_data().get("defense", 0)):
+		failures.append("boots contribute their defense bonus")
+	state.equip_boots("walker_boots")
+
 	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script != null:
 		var light_attack: Dictionary = player_combat_script.get_attack_classification(1)
