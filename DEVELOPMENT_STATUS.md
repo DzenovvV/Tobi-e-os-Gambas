@@ -40,7 +40,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Introduzir primeiro arquétipo alternativo de inimigo comum: batedor gambá que mantém distância e dispara projéteis, com testes de faixa de ataque e recurso.
 - [x] Expandir os inimigos comuns com gambá batedor à distância e guarda blindado com defesa frontal/vulnerabilidade traseira; adicionar testes automatizados de comportamento e recursos.
 
-- [x] Redesenhar visualmente Sargento, Capitão, Tenente e Comandante Gambá com silhuetas, paletas e equipamentos próprios; adicionar animação procedural de estados e telegráficos visuais aos quatro primeiros chefes.\n\n### 4. Som e apresentação
+- [x] Redesenhar visualmente Sargento, Capitão, Tenente, Comandante, General e Lorde dos Gambás com silhuetas, paletas e equipamentos próprios; adicionar animação procedural de estados e telegráficos visuais aos seis primeiros chefes.\n\n### 4. Som e apresentação
 - [ ] Adicionar efeitos sonoros de movimento, armas, magia, dano, coleta e interface.
 - [ ] Criar identidade musical por região e encontros de chefe.
 - [ ] Refinar transições, telas de pausa, vitória/derrota e feedback de interação.
