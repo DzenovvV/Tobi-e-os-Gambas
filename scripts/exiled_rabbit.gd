@@ -84,6 +84,9 @@ func _damage_player(amount: int) -> void:
 	if player != null and player.has_method("take_damage"):
 		player.take_damage(amount)
 
+func get_boss_health_data() -> Dictionary:
+	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
+
 func take_damage(amount: int) -> void:
 	if defeated:
 		return
