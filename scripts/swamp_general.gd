@@ -42,12 +42,11 @@ func _physics_process(delta: float) -> void:
 			if absf(dx) < 260.0:
 				state = "spore_windup"
 				timer = 1.0
+				_mark_spore_lanes()
 				velocity.x = 0.0
 		"spore_windup":
 			velocity.x = 0.0
 			if timer <= 0.0:
-				var predicted_x := clampf(player.global_position.x - global_position.x, -230.0, 230.0)
-				spore_lanes = [Vector2(predicted_x, 8.0), Vector2(predicted_x - 72.0, 8.0), Vector2(predicted_x + 72.0, 8.0)]
 				state = "spore_burst"
 				timer = 0.65
 		"spore_burst":
@@ -85,6 +84,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_boss_visual(delta)
 	queue_redraw()
+
+func _mark_spore_lanes() -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	var predicted_x := clampf(player.global_position.x - global_position.x, -230.0, 230.0)
+	spore_lanes = [Vector2(predicted_x, 8.0), Vector2(predicted_x - 72.0, 8.0), Vector2(predicted_x + 72.0, 8.0)]
 
 func _update_boss_visual(delta: float) -> void:
 	if sprite == null:
@@ -139,6 +144,9 @@ func _draw() -> void:
 		var pulse := 1.0 + sin(visual_clock * 12.0) * 0.15
 		draw_circle(Vector2(0, -82), 25.0 * pulse, Color(0.55, 0.78, 0.43, 0.28))
 		draw_arc(Vector2(0, -20), 38.0, PI, TAU, 24, Color("#b8c77c"), 2.5)
+		for lane in spore_lanes:
+			draw_arc(lane, 34.0, 0.0, TAU, 24, Color(0.72, 0.9, 0.48, 0.65), 2.0)
+			draw_line(lane + Vector2(-24, 0), lane + Vector2(24, 0), Color(0.72, 0.9, 0.48, 0.45), 2.0)
 	elif state == "spore_burst":
 		for lane in spore_lanes:
 			draw_circle(lane, 34.0, Color(0.57, 0.78, 0.39, 0.23))
