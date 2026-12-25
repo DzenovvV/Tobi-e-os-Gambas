@@ -879,7 +879,7 @@ func _initialize() -> void:
 		failures.append("village secret cache script")
 	else:
 		var secret_cache_source := secret_cache_file.get_as_text()
-		for secret_feature in ["village_root_cache", "manor_mirror_cache", "cold-glass", "GameState.has_ability", "GameState.discover_secret", "GameState.ability_unlocked.connect", "_refresh_hint()", "INVESTIGAR"]:
+		for secret_feature in ["village_root_cache", "manor_mirror_cache", "A cold glass shard marks this cache", "GameState.has_ability", "GameState.discover_secret", "GameState.ability_unlocked.connect", "_refresh_hint()", "INVESTIGAR"]:
 			if not secret_cache_source.contains(secret_feature):
 				failures.append("village secret cache feature: " + secret_feature)
 		secret_cache_file.close()
