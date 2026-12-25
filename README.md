@@ -19,6 +19,7 @@ Projeto de um jogo 2D de ação e aventura em pixel art, desenvolvido em Godot 4
 
 ## Conteúdo implementado no repositório
 - Movimento, pulo, esquiva e ataque corpo a corpo, com feedback visual procedural de corrida, salto, golpe, esquiva e dano.
+- Tremor de câmera determinístico e amortecido para aterrissagens e dano, com intensidade e duração distintas e retorno suave ao enquadramento.
 - Inimigos com perseguição, dano de contato e vida.
 - Experiência, níveis, força, defesa e aumento de vida.
 - Moedas, inventário básico, arma equipada, coleta e relíquias.
