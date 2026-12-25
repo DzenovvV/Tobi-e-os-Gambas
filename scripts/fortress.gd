@@ -49,3 +49,7 @@ func _draw_floor() -> void:
 		draw_rect(Rect2(x, 332, 46, 24), Color("#392c39"))
 		draw_rect(Rect2(x + 20, 308, 2, 22), Color("#201923"))
 	draw_rect(Rect2(0, 356, 1800, 4), Color("#0d0d16"))
+
+
+func _ready() -> void:
+	GameState.visit_region("BlackFortress")
