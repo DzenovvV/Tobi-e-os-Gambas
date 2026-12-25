@@ -93,6 +93,18 @@ func _initialize() -> void:
 			failures.append("backdrop theme assignment: " + backdrop_scene_path)
 		backdrop_root.free()
 
+	# Mountain silhouettes must not paint an opaque full-screen layer over the regional backdrop.
+	var mountains_art_file := FileAccess.open("res://scripts/mountains.gd", FileAccess.READ)
+	if mountains_art_file == null:
+		failures.append("mountain silhouette renderer resource")
+	else:
+		var mountains_art_source := mountains_art_file.get_as_text()
+		if not mountains_art_source.contains("z_index = -10") or not mountains_art_source.contains("texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST"):
+			failures.append("mountain silhouette layer and pixel filtering")
+		if mountains_art_source.contains('draw_rect(Rect2(-100, 0, 2100, 360), Color("#111923"))'):
+			failures.append("mountain silhouette must preserve regional backdrop sky")
+		mountains_art_file.close()
+
 	var architecture_file := FileAccess.open("res://scripts/region_architecture.gd", FileAccess.READ)
 	if architecture_file == null:
 		failures.append("regional architecture renderer resource")
