@@ -196,3 +196,8 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - O teste automatizado cobre a compatibilidade com versões anteriores e a recusa de versões não suportadas.
 
 - A experiência carregada também é normalizada para ficar abaixo do próximo limiar de nível, evitando barras acima de 100% em saves inconsistentes.
+
+## Backup e recuperação do progresso
+- Antes de gravar um novo save, o arquivo principal válido é copiado para `user://tobi_save.bak`.
+- Se o arquivo principal não puder ser lido como ConfigFile, o jogo tenta carregar o backup e restaurá-lo como arquivo principal.
+- Falhas de gravação e de cópia do backup agora geram mensagens de erro/aviso em vez de serem ignoradas silenciosamente.
