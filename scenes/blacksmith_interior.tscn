@@ -29,6 +29,7 @@ collision_mask = 1
 script = ExtResource("4")
 target_scene = "res://scenes/world.tscn"
 arrival_position = Vector2(900, 260)
+prompt_text = "E  •  SAIR"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ReturnDoor"]
 position = Vector2(0, -42)
 shape = SubResource("DoorShape")
