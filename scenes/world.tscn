@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -22,6 +22,10 @@
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="11_floor"]
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="15_foreground"]
 [ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
+[ext_resource type="Script" path="res://scripts/interior_door.gd" id="21_interior_door"]
+
+[sub_resource type="RectangleShape2D" id="InteriorDoorShape"]
+size = Vector2(42, 84)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 48)
@@ -116,3 +120,15 @@ destination_label = "Floresta Sombria"
 [node name="SurfaceArt" type="Node2D" parent="Floor"]
 script = ExtResource("11_floor")
 region_kind = "village"
+
+[node name="BlacksmithDoor" type="Area2D" parent="."]
+position = Vector2(900, 302)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("21_interior_door")
+target_scene = "res://scenes/blacksmith_interior.tscn"
+arrival_position = Vector2(180, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlacksmithDoor"]
+position = Vector2(0, -42)
+shape = SubResource("InteriorDoorShape")
