@@ -25,6 +25,8 @@ var boss_panel: PanelContainer
 var boss_name_label: Label
 var boss_health_bar: ProgressBar
 var active_boss: Node
+var tracked_boss_instance_id := 0
+var boss_health_displayed := -1.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -276,7 +278,7 @@ func _boss_title(boss_id: String) -> String:
 	}
 	return str(titles.get(boss_id, "CHEFE"))
 
-func _update_boss_panel() -> void:
+func _update_boss_panel(delta: float) -> void:
 	if not is_instance_valid(boss_panel):
 		return
 	if not is_instance_valid(active_boss) or not active_boss.is_inside_tree():
@@ -297,7 +299,12 @@ func _update_boss_panel() -> void:
 	var maximum_health := float(boss_data.get("max_health", 1.0))
 	boss_name_label.text = _boss_title(boss_id)
 	boss_health_bar.max_value = maxf(1.0, maximum_health)
-	boss_health_bar.value = clampf(current_health, 0.0, maximum_health)
+	var boss_instance_id := active_boss.get_instance_id()
+	if tracked_boss_instance_id != boss_instance_id or boss_health_displayed < 0.0:
+		tracked_boss_instance_id = boss_instance_id
+		boss_health_displayed = maximum_health
+	boss_health_displayed = move_toward(boss_health_displayed, current_health, maxf(48.0, maximum_health * 1.8) * delta)
+	boss_health_bar.value = clampf(boss_health_displayed, 0.0, maximum_health)
 	boss_panel.visible = current_health > 0.0
 
 func _open_pause_menu() -> void:
@@ -340,8 +347,8 @@ func _return_to_checkpoint() -> void:
 		push_warning("Não foi possível retornar ao último santuário: %s" % error_string(result))
 		get_tree().paused = true
 
-func _process(_delta: float) -> void:
-	_update_boss_panel()
+func _process(delta: float) -> void:
+	_update_boss_panel(delta)
 	if Input.is_action_just_pressed("pause_menu"):
 		if pause_open:
 			_close_pause_menu()
