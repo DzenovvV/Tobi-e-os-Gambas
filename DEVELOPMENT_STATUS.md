@@ -27,7 +27,14 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [ ] Implementar ciclos reais quadro a quadro: idle, caminhada, corrida, salto, queda, esquiva, dano, ataques e derrota.
 - [ ] Validar pivô, escala, colisão e leitura da silhueta em movimento.
 
-### 2. Cenários e identidade das regiões
+### 2. Vila dos Animais — elenco e interação
+- [x] Criar sprites pixel-art individuais para Huskar, Bolota, Amarelinha e Branquinha, preservando silhuetas e paletas próprias.
+- [x] Integrar Huskar, Bolota, Amarelinha, Branquinha, Laika e Meg como NPCs na cena principal da Vila.
+- [x] Separar diálogo de moradores comuns da lógica de missão da Laika, evitando que todos compartilhem o mesmo estado de quest.
+- [ ] Refinar sprites de Laika e Meg para a mesma escala/densidade dos novos moradores.
+- [ ] Criar animações quadro a quadro e retratos de diálogo para os seis NPCs.
+
+### 3. Cenários e identidade das regiões
 - [x] Integrar uma camada arquitetônica de média distância nas sete regiões, com fachadas, telhados, janelas, copas monumentais, picos, palafitas, torres e arcos próprios; filtragem nearest e testes de recurso/associação por cena.
 - [x] Criar e integrar um atlas de pisos pixel-art artesanal (32×24 por bioma) para as sete regiões, com filtragem nearest e leitura de material própria; testes verificam o recurso e a integração.
 - [x] Integrar detalhes de primeiro plano em pixel art para as sete regiões (vegetação, rochas, ruínas, juncos, tijolos e cristais), sem cobrir a área principal de combate; testes verificam os sete temas.
@@ -43,7 +50,7 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [ ] Evoluir a iluminação procedural para fontes de luz com textura, sombras e integração visual em pixel art.
 - [ ] Revisar plataformas, colisões, rotas alternativas e salas secretas.
 
-### 3. Combate e chefes
+### 4. Combate e chefes
 - [x] Isolar e cobrir com testes automatizados o cálculo de dano, progressão do combo, janela de encadeamento e buffer de entrada, perfis de hitbox por arma e janela direcional/vertical dos ataques inimigos.
 - [ ] Testar manualmente alcance, recuperação, telegráficos e janelas de invulnerabilidade.
 - [x] Preservar e verificar automaticamente os arquétipos distintos dos sete chefes e suas fases.
@@ -53,12 +60,12 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Redesenhar Sargento, Capitão, Tenente, Comandante, General e Lorde dos Gambás com silhuetas, paletas e equipamentos próprios, animação procedural de estados e telegráficos visuais.
 - [x] Redesenhar o Coelho Exilado como antagonista final e integrar animação procedural, leitura visual das duas fases e telegráficos de sigilo/avanço sombrio; adicionar verificações automatizadas de recursos e estados.
 
-### 4. Som e apresentação
+### 5. Som e apresentação
 - [ ] Adicionar efeitos sonoros de movimento, armas, magia, dano, coleta e interface.
 - [ ] Criar identidade musical por região e encontros de chefe.
 - [ ] Refinar transições, telas de pausa, vitória/derrota e feedback de interação.
 
-### 5. Validação de versão jogável
+### 6. Validação de versão jogável
 - [ ] Executar uma campanha completa no Godot 4.3+.
 - [ ] Testar todas as transições, progressão, segredos, chefes e saves em execução real.
 - [ ] Ajustar dificuldade, recompensas, ritmo de exploração e desempenho.
