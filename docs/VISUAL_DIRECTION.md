@@ -18,7 +18,7 @@ Coelho macho Lionhead, pequeno e robusto, juba branca/creme volumosa, marcas cas
 O inimigo comum deve ser reconhecível como gambá brasileiro, não rato ou doninha humanoide: corpo baixo e alongado, focinho pontudo, orelhas rosadas, máscara clara, faixa dorsal clara e cauda nua comprida. Armaduras e roupas devem acompanhar a anatomia quadrúpede/semiereta sem ocultar a espécie.
 
 ### Classes de combate
-- Batedor: leve, mantém distância e anuncia disparo venenoso com linha verde.
+- Batedor: leve, mantém distância e anuncia disparo venenoso com linha verde. (implementado na Floresta Sombria)\n- Escudeiro: gambá blindado, mais resistente, avanço lento, defesa frontal reduz dano e possui antecipação de golpe mais longa. (implementado na Floresta Sombria)
 - Bruto: curto alcance, avanço pesado e recuperação longa.
 - Atirador: projétil com trajetória e tempo de reação claros.
 - Escudeiro: defesa frontal e abertura após bloqueio.
