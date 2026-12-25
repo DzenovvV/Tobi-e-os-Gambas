@@ -59,7 +59,8 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Validar matematicamente a cadeia de plataformas das Montanhas contra a largura real de colisão de Tobi e o alcance do salto simples/duplo, verificando lacunas horizontais e altura dos degraus.
 - [x] Tornar a regressão da rota tolerante a nós de plataforma ausentes, registrando a falha sem interromper prematuramente a suíte.
 - [x] Acrescentar dois focos frios de luz ambiental nos patamares superiores, reforçando a leitura de profundidade e a descoberta do afloramento sem iluminar excessivamente a rota; verificar os pontos de luz em regressão.
-- [ ] Expandir os tilesets para plataformas elevadas, escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
+- [x] Criar atlas pixel-art modular de superfícies elevadas com variações visuais para os sete biomas e renderer reutilizável com filtragem nearest; integrar nas quatro plataformas da rota das Montanhas sem alterar colisões, mantendo veios minerais como detalhes superiores e cobrindo a integração com testes.
+- [ ] Expandir o conjunto modular para escadas, molduras e encontros de geometria; revisar repetição visual em gameplay.
 - [x] Criar a primeira construção explorável da Vila: oficina do Huskar com interior próprio, forja animada, estantes, piso de pedra/madeira, HUD e portal de retorno preservando a posição do jogador.
 - [x] Levar Huskar para dentro da oficina, mantendo a loja funcional no ambiente explorável; o jogador pode entrar, conversar e comprar a Lâmina da Vila sem depender do NPC externo.
 - [x] Integrar a fachada da oficina à arquitetura da Vila, com letreiro e porta alinhada ao portal; exigir interação consciente (E) para entrar e sair, com indicação contextual e testes de regressão.
