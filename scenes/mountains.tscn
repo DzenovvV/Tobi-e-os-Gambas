@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -16,12 +16,17 @@
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="10_floor"]
 
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="14_foreground"]
+[ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
 size = Vector2(1800, 48)
 
 [sub_resource type="RectangleShape2D" id="MountainSecretLedge"]
 size = Vector2(300, 16)
+
+[node name="RegionalArchitecture" type="Node2D" parent="."]
+script = ExtResource("1_architecture")
+region_kind = "mountains"
 
 [node name="RegionalBackdrop" type="Node2D" parent="."]
 script = ExtResource("9_backdrop")
