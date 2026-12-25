@@ -3,7 +3,7 @@ extends Area2D
 @export var secret_id := "village_root_cache"
 @export var coin_reward := 45
 @export var experience_reward := 55
-@export var required_ability := required_ability
+@export var required_ability := "dash"
 var player_nearby := false
 var pulse_time := 0.0
 var hint: Label
@@ -29,11 +29,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pulse_time += delta
 	queue_redraw()
-	if player_nearby and GameState.has_ability("dash") and Input.is_action_just_pressed("interact"):
+	if player_nearby and GameState.has_ability(required_ability) and Input.is_action_just_pressed("interact"):
 		_investigate()
 
 func _draw() -> void:
-	if GameState.has_discovered_secret(SECRET_ID):
+	if GameState.has_discovered_secret(secret_id):
 		return
 	var glow := 0.35 + 0.18 * (0.5 + 0.5 * sin(pulse_time * 2.8))
 	draw_circle(Vector2(0, -3), 17.0, Color(0.72, 0.52, 0.25, glow * 0.22))
@@ -45,7 +45,7 @@ func _draw() -> void:
 	draw_line(Vector2(-15, 7), Vector2(15, 7), Color("#211f29"), 2.0)
 
 func _on_ability_unlocked(ability_id: String) -> void:
-	if ability_id == "dash":
+	if ability_id == required_ability:
 		_refresh_hint()
 
 func _refresh_hint() -> void:
