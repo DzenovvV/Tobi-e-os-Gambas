@@ -113,3 +113,4 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 
 O marco só será declarado quando os sistemas principais estiverem integrados, as animações essenciais e a direção visual das regiões tiverem uma passagem consistente, o combate tiver sido revisado e a campanha puder ser percorrida com validação automatizada e teste manual no Godot. CI headless, isoladamente, não substitui o teste manual.
 - [x] Aplicar hit-stop local de 0,04 s aos inimigos comuns e 0,055 s aos guardas após dano confirmado, sem congelamento global; regressão cobre a duração específica por arquétipo.
+- [x] Diferenciar visualmente os golpes de espada, chicote, machado e adagas com perfis próprios de alcance, abertura e espessura; sincronizar a intensidade do rastro com a janela ativa de dano e cobrir os perfis com regressões automatizadas. Os ciclos quadro a quadro do protagonista continuam pendentes.
