@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/fortress.gd" id="1_fortress"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://scripts/region_ambience.gd" id="11_ambience"]
 [ext_resource type="Script" path="res://scripts/region_lighting.gd" id="12_lighting"]
 [ext_resource type="Script" path="res://scripts/region_floor_art.gd" id="9_floor"]
+
+[ext_resource type="Script" path="res://scripts/region_foreground.gd" id="13_foreground"]
 
 [sub_resource type="RectangleShape2D" id="FortressFloor"]
 size = Vector2(1800, 48)
@@ -29,6 +31,10 @@ script = ExtResource("11_ambience")
 region_kind = "fortress"
 [node name="RegionalLighting" type="Node2D" parent="."]
 script = ExtResource("12_lighting")
+region_kind = "fortress"
+
+[node name="RegionalForeground" type="Node2D" parent="."]
+script = ExtResource("13_foreground")
 region_kind = "fortress"
 
 
