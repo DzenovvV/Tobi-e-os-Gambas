@@ -1,0 +1,44 @@
+extends Node2D
+## Mid-ground architectural wall bays add depth behind actors without affecting traversal.
+@export_enum("village", "forest", "mountains", "manor", "swamp", "fortress", "sanctum") var region_kind := "manor"
+@export_range(2, 8, 1) var bay_count := 4
+
+func _ready() -> void:
+	z_index = -7
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	queue_redraw()
+
+func _draw() -> void:
+	if region_kind not in ["manor", "fortress", "sanctum"]:
+		return
+	var p := _palette()
+	var spacing := 1800.0 / float(bay_count)
+	for index in range(bay_count):
+		var center_x := spacing * (float(index) + 0.5)
+		var width := spacing * 0.56
+		var top := 118.0 + float(index % 2) * 12.0
+		var wall := Rect2(center_x - width * 0.5, top, width, 184.0 - float(index % 2) * 12.0)
+		draw_rect(wall, p["wall"])
+		draw_rect(Rect2(wall.position.x, wall.position.y, 4.0, wall.size.y), p["shadow"])
+		draw_rect(Rect2(wall.position.x + 4.0, wall.position.y, 2.0, wall.size.y), p["light"])
+		draw_rect(Rect2(wall.position.x + 8.0, wall.position.y + 8.0, wall.size.x - 16.0, 3.0), p["trim"])
+		var window_width := 24.0
+		var window_height := 58.0
+		var window_x := center_x - window_width * 0.5
+		var window_y := top + 34.0
+		draw_rect(Rect2(window_x - 4.0, window_y - 4.0, window_width + 8.0, window_height + 8.0), p["shadow"])
+		draw_rect(Rect2(window_x, window_y, window_width, window_height), p["recess"])
+		draw_arc(Vector2(center_x, window_y + 3.0), window_width * 0.5, PI, TAU, 12, p["trim"], 2.0)
+		draw_rect(Rect2(center_x - 1.0, window_y + 2.0, 2.0, window_height - 4.0), p["mullion"])
+		draw_rect(Rect2(window_x + 3.0, window_y + 12.0, window_width - 6.0, 2.0), p["mullion"])
+		draw_rect(Rect2(center_x - 20.0, top + 104.0, 40.0, 3.0), p["trim"])
+		draw_rect(Rect2(center_x - 15.0, top + 109.0, 30.0, 2.0), p["shadow"])
+
+func _palette() -> Dictionary:
+	match region_kind:
+		"fortress":
+			return {"wall": Color("#292b39", 0.82), "shadow": Color("#171b29", 0.92), "light": Color("#57505d", 0.82), "trim": Color("#a34f61", 0.82), "recess": Color("#171b2a", 0.94), "mullion": Color("#c27679", 0.72)}
+		"sanctum":
+			return {"wall": Color("#382a48", 0.82), "shadow": Color("#211a2b", 0.92), "light": Color("#694c68", 0.82), "trim": Color("#bd7f9d", 0.82), "recess": Color("#171326", 0.94), "mullion": Color("#e0a9c1", 0.72)}
+		_:
+			return {"wall": Color("#302838", 0.82), "shadow": Color("#211c29", 0.92), "light": Color("#604b60", 0.82), "trim": Color("#9a796b", 0.82), "recess": Color("#171b2a", 0.94), "mullion": Color("#c09b82", 0.72)}
