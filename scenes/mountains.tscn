@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/mountains.gd" id="1_mountains"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="14_foreground"]
 [ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 [ext_resource type="Script" path="res://scripts/secret_cache.gd" id="15_secret_cache"]
+[ext_resource type="Script" path="res://scripts/platform_surface_art.gd" id="16_platform_surface"]
 
 [sub_resource type="RectangleShape2D" id="MountainFloor"]
 size = Vector2(1800, 48)
@@ -93,21 +94,29 @@ position = Vector2(1000, 276)
 collision_layer = 1
 collision_mask = 0
 
+[node name="PlatformSurfaceArt" type="Node2D" parent="MountainAscentShelf"]
+script = ExtResource("16_platform_surface")
+region_kind = "mountains"
+surface_width = 180.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainAscentShelf"]
 one_way_collision = true
 one_way_collision_margin = 6.0
 shape = SubResource("MountainAscentShelfShape")
 
 [node name="ShelfStone" type="Polygon2D" parent="MountainAscentShelf"]
+visible = false
 polygon = PackedVector2Array(-90, -6, -68, -6, -58, -2, -38, -5, -20, -1, 2, -4, 20, -1, 43, -5, 61, -2, 78, -5, 90, -6, 90, 6, 68, 5, 51, 10, 28, 7, 8, 12, -14, 8, -35, 11, -57, 7, -76, 10, -90, 6)
 color = Color(0.29, 0.35, 0.38, 1)
 
 [node name="ShelfRim" type="Polygon2D" parent="MountainAscentShelf"]
 position = Vector2(0, -6)
+visible = false
 polygon = PackedVector2Array(-90, 0, -66, 0, -57, 2, -38, 0, -18, 2, 4, 0, 26, 2, 48, 0, 68, 2, 90, 0, 84, 3, -84, 3)
 color = Color(0.68, 0.73, 0.72, 1)
 [node name="ShelfMineralSeam" type="Polygon2D" parent="MountainAscentShelf"]
 position = Vector2(-18, 3)
+z_index = 1
 polygon = PackedVector2Array(-34, 0, -20, -2, -8, 0, 8, -1, 24, 1, 32, 0, 20, 2, 4, 1, -12, 3, -26, 1)
 color = Color(0.18, 0.24, 0.28, 1)
 
@@ -116,21 +125,29 @@ position = Vector2(1140, 246)
 collision_layer = 1
 collision_mask = 0
 
+[node name="PlatformSurfaceArt" type="Node2D" parent="MountainRidgeStep"]
+script = ExtResource("16_platform_surface")
+region_kind = "mountains"
+surface_width = 112.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainRidgeStep"]
 one_way_collision = true
 one_way_collision_margin = 6.0
 shape = SubResource("MountainRidgeStepShape")
 
 [node name="StepStone" type="Polygon2D" parent="MountainRidgeStep"]
+visible = false
 polygon = PackedVector2Array(-56, -6, -39, -6, -29, -2, -10, -5, 8, -2, 26, -5, 43, -2, 56, -6, 56, 6, 38, 8, 18, 5, -1, 10, -21, 6, -42, 9, -56, 6)
 color = Color(0.32, 0.39, 0.42, 1)
 
 [node name="StepRim" type="Polygon2D" parent="MountainRidgeStep"]
 position = Vector2(0, -6)
+visible = false
 polygon = PackedVector2Array(-56, 0, -38, 0, -28, 2, -8, 0, 10, 2, 28, 0, 56, 0, 50, 3, -50, 3)
 color = Color(0.72, 0.76, 0.74, 1)
 [node name="RidgeQuartzSeam" type="Polygon2D" parent="MountainRidgeStep"]
 position = Vector2(12, 3)
+z_index = 1
 polygon = PackedVector2Array(-22, 0, -12, -1, -2, 1, 9, 0, 18, 2, 24, 0, 15, 3, 2, 2, -10, 3)
 color = Color(0.2, 0.28, 0.32, 1)
 
@@ -139,21 +156,29 @@ position = Vector2(1330, 228)
 collision_layer = 1
 collision_mask = 0
 
+[node name="PlatformSurfaceArt" type="Node2D" parent="MountainSecretLedge"]
+script = ExtResource("16_platform_surface")
+region_kind = "mountains"
+surface_width = 300.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainSecretLedge"]
 one_way_collision = true
 one_way_collision_margin = 6.0
 shape = SubResource("MountainSecretLedge")
 
 [node name="LedgeArt" type="Polygon2D" parent="MountainSecretLedge"]
+visible = false
 polygon = PackedVector2Array(-150, -8, -126, -8, -112, -4, -88, -7, -63, -3, -39, -6, -12, -3, 14, -7, 38, -3, 64, -6, 88, -3, 112, -7, 132, -4, 150, -8, 150, 8, 126, 10, 103, 7, 79, 12, 53, 8, 28, 11, 2, 7, -24, 12, -50, 8, -77, 11, -103, 7, -128, 10, -150, 8)
 color = Color(0.35, 0.39, 0.4, 1)
 
 [node name="LedgeTop" type="Polygon2D" parent="MountainSecretLedge"]
 position = Vector2(0, -8)
+visible = false
 polygon = PackedVector2Array(-150, 0, -124, 0, -108, 2, -82, 0, -56, 2, -28, 0, 0, 2, 28, 0, 56, 2, 82, 0, 108, 2, 150, 0, 142, 4, -142, 4)
 color = Color(0.66, 0.7, 0.68, 1)
 [node name="LedgeStrata" type="Polygon2D" parent="MountainSecretLedge"]
 position = Vector2(-8, 5)
+z_index = 1
 polygon = PackedVector2Array(-112, 0, -88, -2, -62, 1, -36, -1, -8, 1, 18, -2, 44, 1, 72, -1, 98, 1, 118, 0, 96, 3, 70, 2, 44, 4, 18, 2, -8, 4, -34, 2, -60, 4, -86, 2)
 color = Color(0.22, 0.27, 0.3, 1)
 
@@ -177,6 +202,11 @@ position = Vector2(1535, 160)
 collision_layer = 1
 collision_mask = 0
 
+[node name="PlatformSurfaceArt" type="Node2D" parent="MountainSkyShelf"]
+script = ExtResource("16_platform_surface")
+region_kind = "mountains"
+surface_width = 104.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MountainSkyShelf"]
 one_way_collision = true
 one_way_collision_margin = 6.0
@@ -199,11 +229,13 @@ polygon = PackedVector2Array(-3, 0, 4, 5, 0, 15, 7, 24, 3, 35, 8, 44, 2, 37, 5, 
 color = Color(0.13, 0.19, 0.23, 1)
 
 [node name="SkyShelfStone" type="Polygon2D" parent="MountainSkyShelf"]
+visible = false
 polygon = PackedVector2Array(-52, -6, -34, -7, -19, -3, 0, -6, 19, -3, 36, -7, 52, -6, 52, 6, 31, 9, 12, 6, -8, 10, -28, 7, -52, 6)
 color = Color(0.31, 0.37, 0.4, 1)
 
 [node name="SkyShelfRim" type="Polygon2D" parent="MountainSkyShelf"]
 position = Vector2(0, -6)
+visible = false
 polygon = PackedVector2Array(-52, 0, -31, 0, -12, 2, 9, 0, 29, 2, 52, 0, 45, 3, -45, 3)
 color = Color(0.72, 0.77, 0.76, 1)
 
