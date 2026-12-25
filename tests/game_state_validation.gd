@@ -1,6 +1,7 @@
 extends SceneTree
 
 const GameStateScript = preload("res://scripts/game_state.gd")
+const BossCodexScript = preload("res://scripts/boss_codex.gd")
 
 func _initialize() -> void:
 	var state = GameStateScript.new()
@@ -39,6 +40,18 @@ func _initialize() -> void:
 	for boss_id in official_boss_ids:
 		if not state.BOSS_NAMES.has(boss_id):
 			failures.append("missing boss registry entry: " + boss_id)
+
+	var first_boss_rank: Dictionary = BossCodexScript.get_next_rank([])
+	if first_boss_rank.get("id", "") != "sergeant_gamba" or int(first_boss_rank.get("tier", 0)) != 1:
+		failures.append("boss codex starts with the sergeant")
+	var post_commander_rank: Dictionary = BossCodexScript.get_next_rank(["sergeant_gamba", "captain_gamba", "lieutenant_gamba", "commander_gamba"])
+	if post_commander_rank.get("id", "") != "general_gamba" or post_commander_rank.get("region", "") != "Pântano dos Gambás":
+		failures.append("boss codex advances through the campaign hierarchy")
+	var final_boss_rank: Dictionary = BossCodexScript.get_next_rank(["sergeant_gamba", "captain_gamba", "lieutenant_gamba", "commander_gamba", "general_gamba", "warlord_gamba"])
+	if final_boss_rank.get("id", "") != "exiled_rabbit" or int(final_boss_rank.get("tier", 0)) != 7:
+		failures.append("boss codex reveals the exiled rabbit after the warlord")
+	if not BossCodexScript.get_next_rank(["sergeant_gamba", "captain_gamba", "lieutenant_gamba", "commander_gamba", "general_gamba", "warlord_gamba", "exiled_rabbit"]).is_empty():
+		failures.append("boss codex completes after the exiled rabbit")
 
 	# Load every campaign region, not just the starting area. This catches
 	# broken PackedScene references before the player reaches a later chapter.
