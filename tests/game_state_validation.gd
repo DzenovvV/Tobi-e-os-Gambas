@@ -871,6 +871,29 @@ func _initialize() -> void:
 			failures.append("interior portal preserves destination spawn")
 		interior_door_file.close()
 
+	# The mountain secret route now has a readable two-step ascent before the double-jump seal.
+	var mountain_route_scene := load("res://scenes/mountains.tscn") as PackedScene
+	if mountain_route_scene == null:
+		failures.append("mountain vertical route scene resource")
+	else:
+		var mountain_route_root := mountain_route_scene.instantiate()
+		for route_node in ["MountainAscentShelf", "MountainRidgeStep", "MountainSecretLedge", "DoubleJumpSeal"]:
+			if mountain_route_root.get_node_or_null(route_node) == null:
+				failures.append("mountain vertical route node: " + route_node)
+		var ascent_shelf := mountain_route_root.get_node_or_null("MountainAscentShelf") as StaticBody2D
+		var ridge_step := mountain_route_root.get_node_or_null("MountainRidgeStep") as StaticBody2D
+		var secret_ledge := mountain_route_root.get_node_or_null("MountainSecretLedge") as StaticBody2D
+		if ascent_shelf != null and (ascent_shelf.position != Vector2(1000, 276) or ascent_shelf.get_node_or_null("CollisionShape2D") == null):
+			failures.append("mountain ascent shelf placement/collision")
+		if ridge_step != null and (ridge_step.position != Vector2(1140, 246) or ridge_step.get_node_or_null("CollisionShape2D") == null):
+			failures.append("mountain ridge step placement/collision")
+		if secret_ledge != null and secret_ledge.get_node_or_null("CollisionShape2D") == null:
+			failures.append("mountain secret ledge collision")
+		var double_jump_seal := mountain_route_root.get_node_or_null("DoubleJumpSeal")
+		if double_jump_seal == null or double_jump_seal.required_ability != "double_jump":
+			failures.append("mountain upper route double-jump lock")
+		mountain_route_root.free()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
