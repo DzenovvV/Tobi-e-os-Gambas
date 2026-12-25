@@ -40,7 +40,8 @@ var magic_cooldown := 0.0
 var mp_regen_timer := 0.0
 var air_jump_available := true
 var camera_shake := 0.0
-var camera_shake_time := 0.0
+var camera_shake_left := 0.0
+var camera_shake_duration := 0.0
 var camera_base_offset := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -77,11 +78,15 @@ func _register_key_action(action: String, key: Key) -> void:
 
 func _process(delta: float) -> void:
 	visual_time += delta
-	camera_shake_time += delta
-	camera_shake = move_toward(camera_shake, 0.0, delta * 22.0)
-	if camera_shake > 0.01:
-		camera.offset = camera_base_offset + Vector2(randf_range(-camera_shake, camera_shake), randf_range(-camera_shake * 0.55, camera_shake * 0.55))
+	if camera_shake_left > 0.0:
+		camera_shake_left = maxf(0.0, camera_shake_left - delta)
+		var envelope := camera_shake_left / maxf(camera_shake_duration, 0.001)
+		var elapsed := camera_shake_duration - camera_shake_left
+		var oscillation := sin(elapsed * 58.0)
+		var secondary := sin(elapsed * 83.0 + 0.7)
+		camera.offset = camera_base_offset + Vector2(oscillation * camera_shake * envelope, secondary * camera_shake * 0.38 * envelope)
 	else:
+		camera_shake = 0.0
 		camera.offset = camera.offset.lerp(camera_base_offset, minf(1.0, delta * 14.0))
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
 	var grounded := is_on_floor()
@@ -156,7 +161,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if not was_on_floor and velocity.y > 90.0:
 			landing_squash = 1.0
-			camera_shake = maxf(camera_shake, 2.0)
+			_trigger_camera_shake(2.0, 0.09)
 		was_on_floor = true
 		coyote_left = COYOTE_TIME
 		air_jump_available = true
@@ -266,7 +271,7 @@ func take_damage(amount: int) -> void:
 	max_health = GameState.get_effective_max_health()
 	invulnerable_left = 0.65
 	hurt_flash_left = 0.18
-	camera_shake = maxf(camera_shake, 4.5)
+	_trigger_camera_shake(4.5, 0.17)
 	health_changed.emit(health, max_health)
 	if health == 0:
 		GameState.current_health = GameState.get_effective_max_health()
@@ -297,6 +302,14 @@ func _draw() -> void:
 	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * (35.0 + combo_stage * 5.0), -3.0), Color("#d9e7ed"), 2.0)
 	if combo_stage == 3:
 		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 12, Color("#8bc9e8", 0.7), 2.0, false)
+
+func _trigger_camera_shake(strength: float, duration: float) -> void:
+	if strength >= camera_shake or camera_shake_left <= 0.0:
+		camera_shake = strength
+		camera_shake_duration = duration
+		camera_shake_left = duration
+	else:
+		camera_shake_left = maxf(camera_shake_left, duration)
 
 func _sync_equipment_stats() -> void:
 	max_health = GameState.get_effective_max_health()
