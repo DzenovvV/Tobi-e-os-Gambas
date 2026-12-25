@@ -543,6 +543,9 @@ func _initialize() -> void:
 		for visual_feature in ["func _update_boss_visual", "sprite.flip_h", "state == \"spore_windup\"", "draw_arc(", "visual_clock"]:
 			if not general_source.contains(visual_feature):
 				failures.append("general boss visual feature: " + visual_feature)
+		for hazard_feature in ["var spore_lanes: Array[Vector2] = []", "func _mark_spore_lanes()", "spore_lanes = [Vector2(predicted_x, 8.0)", "var player_local := to_local(player.global_position)", "absf(player_local.x - lane.x) <= 34.0", "draw_arc(lane, 34.0", "for lane in spore_lanes"]:
+			if not general_source.contains(hazard_feature):
+				failures.append("general swamp spore hazard: " + hazard_feature)
 		general_script_file.close()
 	var warlord_art_file := FileAccess.open("res://assets/boss_warlord.svg", FileAccess.READ)
 	if warlord_art_file == null:
