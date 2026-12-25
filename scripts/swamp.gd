@@ -34,3 +34,4 @@ func _draw() -> void:
 
 func _ready() -> void:
 	GameState.visit_region("SkunkSwamp")
+	$Player.position = GameState.consume_transition_spawn($Player.position)
