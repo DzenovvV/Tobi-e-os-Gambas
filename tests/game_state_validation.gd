@@ -151,6 +151,35 @@ func _initialize() -> void:
 			failures.append("landmark theme assignment: " + landmark_scene_path)
 		landmark_root.free()
 
+	var ambience_file := FileAccess.open("res://scripts/region_ambience.gd", FileAccess.READ)
+	if ambience_file == null:
+		failures.append("regional ambience renderer resource")
+	else:
+		var ambience_source := ambience_file.get_as_text()
+		for ambience_feature in ["func _process(delta: float)", "func _draw()", "func _particle_color()", "func _particle_speed(index: int)"]:
+			if not ambience_source.contains(ambience_feature):
+				failures.append("regional ambience feature: " + ambience_feature)
+		ambience_file.close()
+	var ambience_expectations := {
+		"res://scenes/world.tscn": "village",
+		"res://scenes/forest.tscn": "forest",
+		"res://scenes/mountains.tscn": "mountains",
+		"res://scenes/manor.tscn": "manor",
+		"res://scenes/swamp.tscn": "swamp",
+		"res://scenes/fortress.tscn": "fortress",
+		"res://scenes/rabbit_sanctum.tscn": "sanctum"
+	}
+	for ambience_scene_path in ambience_expectations:
+		var ambience_scene := load(ambience_scene_path) as PackedScene
+		if ambience_scene == null:
+			failures.append("ambience scene load: " + ambience_scene_path)
+			continue
+		var ambience_root := ambience_scene.instantiate()
+		var ambience_node := ambience_root.get_node_or_null("RegionalAmbience")
+		if ambience_node == null or ambience_node.region_kind != ambience_expectations[ambience_scene_path]:
+			failures.append("ambience theme assignment: " + ambience_scene_path)
+		ambience_root.free()
+
 	var region_scripts: Array[String] = [
 		"res://scripts/world.gd",
 		"res://scripts/forest.gd",
