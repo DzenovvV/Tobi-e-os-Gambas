@@ -754,6 +754,29 @@ func _initialize() -> void:
 	if state.current_health != 100 or state.current_mp != 40:
 		failures.append("equipment resource maximum normalization")
 
+	# Workshop scene, functional blacksmith and safe return portal integration.
+	var workshop_scene := load("res://scenes/blacksmith_interior.tscn") as PackedScene
+	if workshop_scene == null:
+		failures.append("blacksmith interior scene resource")
+	else:
+		var workshop_root := workshop_scene.instantiate()
+		if workshop_root.find_child("Player", true, false) == null or workshop_root.find_child("HUD", true, false) == null:
+			failures.append("blacksmith interior player/HUD integration")
+		var return_door := workshop_root.get_node_or_null("ReturnDoor")
+		if return_door == null or return_door.target_scene != "res://scenes/world.tscn":
+			failures.append("blacksmith interior return portal target")
+		var workshop_huskar := workshop_root.get_node_or_null("Huskar")
+		if workshop_huskar == null or workshop_huskar.service_id != "blacksmith":
+			failures.append("blacksmith interior has functional Huskar service")
+		workshop_root.free()
+	var interior_door_file := FileAccess.open("res://scripts/interior_door.gd", FileAccess.READ)
+	if interior_door_file == null:
+		failures.append("interior door script resource")
+	else:
+		if not interior_door_file.get_as_text().contains("set_transition_spawn(arrival_position)"):
+			failures.append("interior portal preserves destination spawn")
+		interior_door_file.close()
+
 	if failures.size() > 0:
 		for failure in failures:
 			push_error("GameState validation failed: " + failure)
