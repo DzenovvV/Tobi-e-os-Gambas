@@ -85,7 +85,7 @@ func _initialize() -> void:
 		script_file.close()
 
 	var checkpoint_sources := {
-		"res://scripts/world.gd": "set_transition_spawn(GameState.checkpoint_position)",
+		"res://scripts/world.gd": "var has_arrival_spawn := GameState.pending_transition_spawn.x >= 0.0",
 		"res://scripts/save_shrine.gd": "set_checkpoint(current_scene.scene_file_path, player.global_position)",
 		"res://scripts/player.gd": "GameState.checkpoint_scene_path"
 	}
