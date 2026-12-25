@@ -293,6 +293,17 @@ func _initialize() -> void:
 				quest_enemy_count += 1
 		if quest_enemy_count != 3:
 			failures.append("Laika patrol enemy count")
+		var scout_node := forest_root.get_node_or_null("SkunkScout")
+		var guard_node := forest_root.get_node_or_null("SkunkHunter")
+		var bruiser_node := forest_root.get_node_or_null("SkunkAmbusher")
+		if scout_node == null or scout_node.archetype != 1:
+			failures.append("forest scout role assignment")
+		if guard_node == null or guard_node.archetype != 2:
+			failures.append("forest armored guard role assignment")
+		if bruiser_node == null or bruiser_node.archetype != 0:
+			failures.append("forest bruiser role assignment")
+		if not ResourceLoader.exists("res://assets/skunk_guard.svg"):
+			failures.append("armored guard sprite resource")
 		forest_root.free()
 
 	var quests := state._validated_quests({
