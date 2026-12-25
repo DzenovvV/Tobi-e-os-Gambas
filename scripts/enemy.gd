@@ -23,12 +23,16 @@ var hurt_flash := 0.0
 var patrol_origin := 0.0
 var patrol_limit := 88.0
 var attack_has_hit := false
+var visual_time := 0.0
+var base_sprite_position := Vector2.ZERO
 
 @onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
 
 func _ready() -> void:
 	health = max_health
 	patrol_origin = global_position.x
+	if is_instance_valid(sprite):
+		base_sprite_position = sprite.position
 	add_to_group("enemies")
 
 func _physics_process(delta: float) -> void:
@@ -111,21 +115,38 @@ func _apply_strike(player: CharacterBody2D) -> void:
 func _update_visual(delta: float) -> void:
 	if not is_instance_valid(sprite):
 		return
+	visual_time += delta
+	var speed_ratio := clampf(absf(velocity.x) / CHASE_SPEED, 0.0, 1.0)
 	var target_scale := Vector2.ONE
 	var target_rotation := 0.0
-	if state == State.WINDUP:
-		target_scale = Vector2(1.18, 0.84)
-		target_rotation = deg_to_rad(-7.0 * direction)
-	elif state == State.STRIKE:
-		target_scale = Vector2(1.22, 0.82)
-		target_rotation = deg_to_rad(5.0 * direction)
-	elif state == State.RECOVER:
-		target_scale = Vector2(0.92, 1.06)
-	elif absf(velocity.x) > 8.0:
-		target_scale = Vector2(0.96, 1.04)
+	var target_position := base_sprite_position
+	match state:
+		State.PATROL, State.CHASE:
+			var gait_speed := 8.0 + speed_ratio * 8.0
+			var gait_amount := 0.55 + speed_ratio * 1.0
+			target_position.y -= absf(sin(visual_time * gait_speed)) * gait_amount
+			target_scale = Vector2(1.0 - speed_ratio * 0.035, 1.0 + speed_ratio * 0.035)
+			target_rotation = sin(visual_time * gait_speed * 0.5) * 0.025 * speed_ratio
+		State.WINDUP:
+			var anticipation := 0.5 + sin(visual_time * 22.0) * 0.08
+			target_scale = Vector2(1.18 + anticipation * 0.04, 0.84 - anticipation * 0.025)
+			target_position.y += 2.0
+			target_rotation = deg_to_rad(-7.0 * direction)
+		State.STRIKE:
+			target_scale = Vector2(1.22, 0.82)
+			target_position.x += direction * 4.0
+			target_rotation = deg_to_rad(5.0 * direction)
+		State.RECOVER:
+			var settle := sin((RECOVER_TIME - state_timer) * 12.0)
+			target_scale = Vector2(0.94 + absf(settle) * 0.04, 1.06 - absf(settle) * 0.04)
+			target_position.y -= maxf(0.0, settle) * 1.2
+		State.HURT:
+			target_scale = Vector2(1.12, 0.90)
+			target_rotation = deg_to_rad(sin(visual_time * 65.0) * 3.0 - 5.0 * direction)
 	sprite.flip_h = direction > 0
-	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 14.0))
-	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 14.0))
+	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 18.0))
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
+	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 18.0))
 	sprite.modulate = Color(1.5, 1.2, 1.2) if hurt_flash > 0.0 else Color.WHITE
 
 func take_damage(amount: int) -> void:
