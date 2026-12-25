@@ -201,3 +201,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Antes de gravar um novo save, o arquivo principal válido é copiado para `user://tobi_save.bak`.
 - Se o arquivo principal não puder ser lido como ConfigFile, o jogo tenta carregar o backup e restaurá-lo como arquivo principal.
 - Falhas de gravação e de cópia do backup agora geram mensagens de erro/aviso em vez de serem ignoradas silenciosamente.
+
+## Santuários — salvamento e restauração
+- Santuários agora exibem a interação de forma clara, confirmam visualmente o resultado do salvamento e informam quando a gravação falha.
+- Interagir restaura vida e magia aos limites efetivos dos equipamentos antes de salvar, aproximando o ponto de descanso da função clássica de uma sala segura de Metroidvania.
