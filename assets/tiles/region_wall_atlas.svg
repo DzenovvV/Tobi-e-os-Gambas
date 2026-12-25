@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="32" viewBox="0 0 224 32" shape-rendering="crispEdges">
+<rect width="224" height="32" fill="#101720"/>
+<!-- village timber and cobble wall -->
+<g transform="translate(0 0)"><rect width="32" height="32" fill="#514b40"/><path d="M0 0h32v3H0z" fill="#d4bd86"/><path d="M0 7h15v9H0z M17 6h15v10H17z M1 19h14v11H1z M17 19h14v11H17z" fill="#71694f"/><path d="M2 9h11v1H2z M19 8h10v1H19z M3 21h10v1H3z" fill="#a1956b"/><path d="M15 7v9 M16 19v11" stroke="#514b40"/><path d="M4 4h7v1H4z M22 4h5v1h-5z" fill="#e0c78d"/></g>
+<!-- forest root wall -->
+<g transform="translate(32 0)"><rect width="32" height="32" fill="#182b29"/><path d="M0 0h32v3H0z" fill="#9eae68"/><path d="M1 6h13v9H1z M17 6h14v10H17z M1 18h14v12H1z M17 19h14v11H17z" fill="#354b38"/><path d="M2 8h10v1H2z M19 8h10v1H19z" fill="#718653"/><path d="M4 12h3v8H4z M7 17h9v3H7z M22 16h3v11h-3z M24 23h7v3h-7z" fill="#526b45"/><path d="M1 29h30v2H1z" fill="#263c31"/></g>
+<!-- mountain slate -->
+<g transform="translate(64 0)"><rect width="32" height="32" fill="#303b48"/><path d="M0 0h32v3H0z" fill="#d0d8d4"/><path d="M1 6h14v10H1z M17 6h14v10H17z M1 19h14v11H1z M17 19h14v11H17z" fill="#596b75"/><path d="M2 8h11v1H2z M19 8h10v1H19z M2 21h11v1H2z" fill="#9cabb0"/><path d="M7 13l4-6 4 6h-3l-1-2-1 2z M22 25l3-5 4 5h-2l-2-2-1 2z" fill="#c5d1cf"/><path d="M0 30h32v2H0z" fill="#465663"/></g>
+<!-- manor carved stone -->
+<g transform="translate(96 0)"><rect width="32" height="32" fill="#302735"/><path d="M0 0h32v3H0z" fill="#c09b82"/><path d="M1 6h14v10H1z M17 6h14v10H17z M1 19h14v11H1z M17 19h14v11H17z" fill="#514052"/><path d="M2 8h11v1H2z M19 8h10v1H19z" fill="#80677a"/><path d="M8 11l4 3-3 4 M23 20l-3 4 5 3" fill="none" stroke="#c09b82"/><path d="M0 30h32v2H0z" fill="#493947"/></g>
+<!-- swamp peat -->
+<g transform="translate(128 0)"><rect width="32" height="32" fill="#26372e"/><path d="M0 0h32v3H0z" fill="#b0b36e"/><path d="M1 6h14v10H1z M17 6h14v10H17z M1 19h14v11H1z M17 19h14v11H17z" fill="#46583b"/><path d="M2 8h11v1H2z M19 8h10v1H19z" fill="#71804b"/><path d="M4 12h4v2H4z M22 22h6v2h-6z M10 25h2v3h-2z" fill="#b0b36e"/><path d="M0 30h32v2H0z" fill="#394b38"/></g>
+<!-- fortress basalt -->
+<g transform="translate(160 0)"><rect width="32" height="32" fill="#292b39"/><path d="M0 0h32v3H0z" fill="#c27679"/><path d="M1 6h14v10H1z M17 6h14v10H17z M1 19h14v11H1z M17 19h14v11H17z" fill="#494451"/><path d="M2 8h11v1H2z M19 8h10v1H19z" fill="#71616b"/><path d="M7 12h5v2H7z M22 22h7v2h-7z" fill="#9d4d60"/><path d="M0 30h32v2H0z" fill="#3c3948"/></g>
+<!-- sanctum runic marble -->
+<g transform="translate(192 0)"><rect width="32" height="32" fill="#30243a"/><path d="M0 0h32v3H0z" fill="#e0a9c1"/><path d="M1 6h14v10H1z M17 6h14v10H17z M1 19h14v11H1z M17 19h14v11H17z" fill="#59415a"/><path d="M2 8h11v1H2z M19 8h10v1H19z" fill="#8c6484"/><path d="M7 10h2v7H7z M5 12h6v2H5z M23 21h2v7h-2z M21 23h6v2h-6z" fill="#e0a9c1"/><path d="M0 30h32v2H0z" fill="#49334e"/></g>
+</svg>
