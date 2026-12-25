@@ -434,7 +434,7 @@ func _spawn_weapon_impact(world_position: Vector2, weapon_kind: String, combo: i
 	var tween := impact.create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(impact, "scale", Vector2.ONE * scale_factor, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(impact, "rotation", deg_to_rad(weapon_kind == "axe" ? 28.0 : 12.0), 0.18)
+	tween.tween_property(impact, "rotation", deg_to_rad(28.0 if weapon_kind == "axe" else 12.0), 0.18)
 	tween.tween_property(impact, "modulate:a", 0.0, 0.18).set_delay(0.035)
 	tween.finished.connect(impact.queue_free)
 
