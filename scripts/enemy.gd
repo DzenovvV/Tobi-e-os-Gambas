@@ -201,7 +201,7 @@ func take_damage(amount: int) -> void:
 	if health <= 0:
 		return
 	var attacker_delta_x := 0.0
-	var player := get_tree().get_first_node_in_group("player")
+	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if is_instance_valid(player):
 		attacker_delta_x = player.global_position.x - global_position.x
 	var applied_damage := calculate_received_damage(amount, archetype, direction, attacker_delta_x)
