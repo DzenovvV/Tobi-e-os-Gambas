@@ -980,6 +980,35 @@ func _initialize() -> void:
 				failures.append("mountain platform rise exceeds double-jump envelope")
 			if chain_index < 2 and rise > single_jump_height:
 				failures.append("mountain early ascent requires double jump before relic")
+		# Elevated platforms use the shared biome atlas while retaining separate collision shapes.
+		var platform_atlas_path := "res://assets/tiles/region_platform_atlas.svg"
+		var platform_renderer_path := "res://scripts/platform_surface_art.gd"
+		if not FileAccess.file_exists(platform_atlas_path):
+			failures.append("regional elevated platform atlas resource")
+		var platform_renderer_file := FileAccess.open(platform_renderer_path, FileAccess.READ)
+		if platform_renderer_file == null:
+			failures.append("regional elevated platform renderer resource")
+		else:
+			var platform_renderer_source := platform_renderer_file.get_as_text()
+			for renderer_feature in ["const ATLAS := preload(\"res://assets/tiles/region_platform_atlas.svg\")", "TEXTURE_FILTER_NEAREST", "draw_texture_rect_region", "surface_width"]:
+				if not platform_renderer_source.contains(renderer_feature):
+					failures.append("regional elevated platform renderer feature: " + renderer_feature)
+			platform_renderer_file.close()
+		var expected_platform_widths := {"MountainAscentShelf": 180.0, "MountainRidgeStep": 112.0, "MountainSecretLedge": 300.0, "MountainSkyShelf": 104.0}
+		for platform_name in expected_platform_widths:
+			var platform_node := mountain_route_root.get_node_or_null(platform_name)
+			var surface_art := platform_node.get_node_or_null("PlatformSurfaceArt") if platform_node != null else null
+			if surface_art == null or surface_art.region_kind != "mountains" or surface_art.surface_width != expected_platform_widths[platform_name]:
+				failures.append("mountain platform atlas integration: " + platform_name)
+			var platform_collision := platform_node.get_node_or_null("CollisionShape2D") as CollisionShape2D if platform_node != null else null
+			if platform_collision == null:
+				failures.append("mountain platform collision preserved: " + platform_name)
+		var platform_scene_file := FileAccess.open("res://scenes/mountains.tscn", FileAccess.READ)
+		if platform_scene_file != null:
+			var platform_scene_source := platform_scene_file.get_as_text()
+			if not platform_scene_source.contains('ExtResource("16_platform_surface")'):
+				failures.append("mountain scene elevated platform renderer resource")
+			platform_scene_file.close()
 		var double_jump_seal := mountain_route_root.get_node_or_null("DoubleJumpSeal")
 		if double_jump_seal == null or double_jump_seal.required_ability != "double_jump":
 			failures.append("mountain upper route double-jump lock")
