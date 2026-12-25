@@ -172,3 +172,7 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 ## Compatibilidade das habilidades de chefes
 - O catálogo de habilidades persistidas agora inclui também os emblemas e selos concedidos pelos chefes (Sargento, Capitão, Tenente, Comandante, General e Lorde), além de Investida, Salto Duplo e Passo das Sombras.
 - A validação anterior reconhecia apenas as três habilidades de mobilidade; com isso, os distintivos de chefes podiam desaparecer após recarregar o save. A lista oficial agora preserva todos os desbloqueios legítimos e impede IDs desconhecidos.
+
+## Missão de patrulha — encontro completo
+- A missão de Laika solicita três gambás da Floresta Sombria. A cena tinha apenas dois inimigos marcados para essa missão, o que impedia concluir o objetivo sem depender de outro sistema.
+- Foi adicionado um terceiro gambá identificado como inimigo da patrulha, mantendo o requisito narrativo de três derrotas.
