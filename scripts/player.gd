@@ -73,26 +73,48 @@ func _register_key_action(action: String, key: Key) -> void:
 func _process(delta: float) -> void:
 	visual_time += delta
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
-	var moving := absf(velocity.x) > 18.0 and is_on_floor()
-	var bob := sin(visual_time * (12.0 if moving else 3.2)) * (2.0 if moving else 1.0)
+	var grounded := is_on_floor()
+	var moving := absf(velocity.x) > 18.0 and grounded
+	var running := absf(velocity.x) > SPEED * 0.78 and grounded
+	var bob := 0.0
+	if moving:
+		bob = sin(visual_time * (17.0 if running else 12.0)) * (1.5 if running else 1.0)
+	else:
+		bob = sin(visual_time * 2.8) * 0.8
 	var target_scale := base_sprite_scale
 	var target_rotation := 0.0
-	var target_y := -2.0 + bob
+	# The 144px-tall Lionhead sprite is anchored at its feet.
+	var target_y := -32.0 + bob
 	landing_squash = maxf(0.0, landing_squash - delta * 3.8)
-	if not is_on_floor():
-		target_y -= 1.0
+	if not grounded:
+		if velocity.y < -35.0:
+			# Rising: stretch slightly and let the mane trail the jump.
+			target_scale = base_sprite_scale * Vector2(0.94, 1.09)
+			target_y -= 2.0
+			target_rotation = deg_to_rad(-3.0 * facing)
+		else:
+			# Falling: tuck the body before landing.
+			target_scale = base_sprite_scale * Vector2(1.07, 0.94)
+			target_y += 1.5
+			target_rotation = deg_to_rad(2.0 * facing)
 	if attack_left > 0.0:
-		target_scale = base_sprite_scale * Vector2(1.12, 0.90)
-		target_rotation = deg_to_rad(-7.0 * facing)
+		var attack_phase := clampf(attack_left / ATTACK_TIME, 0.0, 1.0)
+		var recoil := sin((1.0 - attack_phase) * PI)
+		target_scale = base_sprite_scale * Vector2(1.0 + recoil * 0.10, 1.0 - recoil * 0.07)
+		target_rotation = deg_to_rad(-9.0 * facing * recoil)
 	elif dodge_left > 0.0:
-		target_scale = base_sprite_scale * Vector2(1.22, 0.78)
-		target_rotation = deg_to_rad(9.0 * facing)
+		target_scale = base_sprite_scale * Vector2(1.16, 0.84)
+		target_rotation = deg_to_rad(11.0 * facing)
 		target_y += 2.0
 	elif landing_squash > 0.0:
 		target_scale = base_sprite_scale * Vector2(1.0 + landing_squash * 0.16, 1.0 - landing_squash * 0.20)
+	elif running:
+		target_scale = base_sprite_scale * Vector2(0.96 + absf(sin(visual_time * 17.0)) * 0.08, 1.03)
+		target_rotation = sin(visual_time * 17.0) * 0.025
 	elif moving:
-		target_scale = base_sprite_scale * Vector2(0.94 + absf(sin(visual_time * 12.0)) * 0.08, 1.04)
-		target_rotation = sin(visual_time * 12.0) * 0.035
+		target_scale = base_sprite_scale * Vector2(0.98 + absf(sin(visual_time * 12.0)) * 0.04, 1.015)
+	if hurt_flash_left > 0.0:
+		target_rotation += deg_to_rad(-5.0 * facing)
 	sprite.position = sprite.position.lerp(Vector2(0, target_y), minf(1.0, delta * 16.0))
 	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))
 	sprite.rotation = lerpf(sprite.rotation, target_rotation, minf(1.0, delta * 16.0))
