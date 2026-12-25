@@ -24,6 +24,22 @@ var inventory: Array[String] = ["Espada enferrujada"]
 var owned_weapons: Array[String] = ["rusted_sword"]
 var current_mp := 40
 var max_mp := 40
+var equipped_armor := "Túnica de viajante"
+var owned_armor: Array[String] = ["traveler_tunic"]
+var equipped_relic := "Broche simples"
+var owned_relics: Array[String] = ["plain_brooch"]
+var armor_data := {
+	"traveler_tunic": {"name": "Túnica de viajante", "defense": 2, "health": 0},
+	"ranger_vest": {"name": "Colete do Patrulheiro", "defense": 5, "health": 12},
+	"stone_mail": {"name": "Malha Rochosa", "defense": 9, "health": 24},
+	"night_cloak": {"name": "Manto Noturno", "defense": 4, "health": 8}
+}
+var relic_data := {
+	"plain_brooch": {"name": "Broche simples", "strength": 0, "mp": 0},
+	"laika_badge": {"name": "Broche de Laika", "strength": 2, "mp": 8},
+	"moon_charm": {"name": "Amuleto Lunar", "strength": 1, "mp": 18},
+	"gagongo_token": {"name": "Totem Gagongo", "strength": 3, "mp": 0}
+}
 var weapon_data := {
 	"rusted_sword": {"name": "Espada enferrujada", "damage": 15, "reach": 30.0, "speed": 0.19, "kind": "sword"},
 	"village_blade": {"name": "Lâmina da Vila", "damage": 22, "reach": 34.0, "speed": 0.18, "kind": "sword"},
@@ -119,6 +135,56 @@ func unlock_ability(ability_id: String) -> void:
 
 func has_ability(ability_id: String) -> bool:
 	return abilities.get(ability_id, false)
+
+func get_equipped_armor_data() -> Dictionary:
+	for armor_id in owned_armor:
+		if str(armor_data[armor_id]["name"]) == equipped_armor:
+			return armor_data[armor_id]
+	return armor_data["traveler_tunic"]
+
+func get_equipped_relic_data() -> Dictionary:
+	for relic_id in owned_relics:
+		if str(relic_data[relic_id]["name"]) == equipped_relic:
+			return relic_data[relic_id]
+	return relic_data["plain_brooch"]
+
+func add_armor(armor_id: String) -> void:
+	if armor_data.has(armor_id) and not owned_armor.has(armor_id):
+		owned_armor.append(armor_id)
+		add_item(str(armor_data[armor_id]["name"]))
+		inventory_changed.emit()
+		save_game()
+
+func equip_armor(armor_id: String) -> bool:
+	if not owned_armor.has(armor_id) or not armor_data.has(armor_id):
+		return false
+	equipped_armor = str(armor_data[armor_id]["name"])
+	stats_changed.emit()
+	inventory_changed.emit()
+	save_game()
+	return true
+
+func add_relic(relic_id: String) -> void:
+	if relic_data.has(relic_id) and not owned_relics.has(relic_id):
+		owned_relics.append(relic_id)
+		add_item(str(relic_data[relic_id]["name"]))
+		inventory_changed.emit()
+		save_game()
+
+func equip_relic(relic_id: String) -> bool:
+	if not owned_relics.has(relic_id) or not relic_data.has(relic_id):
+		return false
+	equipped_relic = str(relic_data[relic_id]["name"])
+	stats_changed.emit()
+	inventory_changed.emit()
+	save_game()
+	return true
+
+func get_total_defense() -> int:
+	return defense + int(get_equipped_armor_data().get("defense", 0))
+
+func get_total_strength() -> int:
+	return strength + int(get_equipped_relic_data().get("strength", 0))
 
 func get_equipped_weapon_data() -> Dictionary:
 	for weapon_id in owned_weapons:
@@ -247,8 +313,11 @@ func get_quest_status_text(quest_id: String) -> String:
 
 func save_game() -> void:
 	var data := {
+		"equipped_armor": equipped_armor, "owned_armor": owned_armor,
+		"equipped_relic": equipped_relic, "owned_relics": owned_relics,
 		"level": level, "experience": experience, "experience_to_next": experience_to_next,
-		"coins": coins, "max_health": max_health, "current_health": current_health,\n\t\t"max_mp": max_mp, "current_mp": current_mp, "owned_weapons": owned_weapons,
+		"coins": coins, "max_health": max_health, "current_health": current_health,
+	\t"max_mp": max_mp, "current_mp": current_mp, "owned_weapons": owned_weapons,
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
@@ -268,7 +337,14 @@ func load_game() -> bool:
 	experience_to_next = int(data.get("experience_to_next", 100))
 	coins = int(data.get("coins", 0))
 	max_health = int(data.get("max_health", 100))
-	current_health = int(data.get("current_health", max_health))\n\tmax_mp = int(data.get("max_mp", 40))\n\tcurrent_mp = int(data.get("current_mp", max_mp))\n\towned_weapons.assign(data.get("owned_weapons", ["rusted_sword"]))
+	current_health = int(data.get("current_health", max_health))
+	max_mp = int(data.get("max_mp", 40))
+	current_mp = int(data.get("current_mp", max_mp))
+	owned_weapons.assign(data.get("owned_weapons", ["rusted_sword"]))
+	equipped_armor = str(data.get("equipped_armor", "Túnica de viajante"))
+	owned_armor.assign(data.get("owned_armor", ["traveler_tunic"]))
+	equipped_relic = str(data.get("equipped_relic", "Broche simples"))
+	owned_relics.assign(data.get("owned_relics", ["plain_brooch"]))
 	strength = int(data.get("strength", 10))
 	defense = int(data.get("defense", 0))
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
