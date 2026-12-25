@@ -273,11 +273,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_left = JUMP_BUFFER_TIME
 	if jump_buffer_left > 0.0 and coyote_left > 0.0:
-		velocity.y = JUMP_VELOCITY
+		var boots: Dictionary = GameState.get_equipped_boots_data()
+		velocity.y = JUMP_VELOCITY * clampf(float(boots.get("jump", 1.0)), 0.9, 1.12)
 		jump_buffer_left = 0.0
 		coyote_left = 0.0
 	elif jump_buffer_left > 0.0 and air_jump_available and GameState.has_ability("double_jump"):
-		velocity.y = JUMP_VELOCITY * 0.88
+		var boots: Dictionary = GameState.get_equipped_boots_data()
+		velocity.y = JUMP_VELOCITY * 0.88 * clampf(float(boots.get("jump", 1.0)), 0.9, 1.12)
 		air_jump_available = false
 		jump_buffer_left = 0.0
 	if Input.is_action_just_released("jump") and velocity.y < -100.0:
