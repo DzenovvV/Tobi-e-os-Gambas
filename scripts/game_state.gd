@@ -117,10 +117,32 @@ func has_discovered_secret(secret_id: String) -> bool:
 func discover_secret(secret_id: String, coin_reward: int, experience_reward: int) -> bool:
 	if save_blocked or secret_id != "village_root_cache" or has_discovered_secret(secret_id):
 		return false
+
+	# Keep the reward and its one-time flag atomic: never grant loot that cannot be saved.
+	var previous := {
+		"coins": coins,
+		"experience": experience,
+		"experience_to_next": experience_to_next,
+		"level": level,
+		"max_health": max_health,
+		"current_health": current_health,
+		"current_mp": current_mp
+	}
 	discovered_secrets[secret_id] = true
 	add_coins(maxi(0, coin_reward))
 	add_experience(maxi(0, experience_reward))
-	save_game()
+	if not save_game():
+		discovered_secrets.erase(secret_id)
+		coins = int(previous["coins"])
+		experience = int(previous["experience"])
+		experience_to_next = int(previous["experience_to_next"])
+		level = int(previous["level"])
+		max_health = int(previous["max_health"])
+		current_health = int(previous["current_health"])
+		current_mp = int(previous["current_mp"])
+		stats_changed.emit()
+		inventory_changed.emit()
+		return false
 	inventory_changed.emit()
 	return true
 
