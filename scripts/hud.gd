@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const VALDORA_MAP_SCRIPT = preload("res://scripts/valdora_map.gd")
+const BOSS_CODEX = preload("res://scripts/boss_codex.gd")
 const TOBI_PORTRAIT = preload("res://assets/tobi_approved_portrait.png")
 
 @onready var level_label: Label = $Frame/Margin/VBox/TopRow/Level
@@ -321,7 +322,9 @@ func _open_pause_menu() -> void:
 		if GameState.has_ability(ability_id):
 			ability_names.append(known_abilities[ability_id])
 	var ability_summary := ", ".join(ability_names) if not ability_names.is_empty() else "Nenhuma habilidade especial"
-	pause_details.text = "NÍVEL %d   •   %d MOEDAS   •   %d/%d VIDA\\n%s\\n%s\\n%s\\nCHEFES: %d/%d   •   %s" % [
+	var next_boss: Dictionary = BOSS_CODEX.get_next_rank(GameState.defeated_bosses)
+	var next_boss_text := "VALDORA LIBERTA" if next_boss.is_empty() else "PRÓXIMO ALVO: %s  •  %s" % [str(next_boss.get("title", "CHEFE")), str(next_boss.get("region", ""))]
+	pause_details.text = "NÍVEL %d   •   %d MOEDAS   •   %d/%d VIDA\\n%s\\n%s\\n%s\\nCHEFES: %d/%d   •   %s\\n%s" % [
 		GameState.level,
 		GameState.coins,
 		GameState.current_health,
@@ -331,7 +334,8 @@ func _open_pause_menu() -> void:
 		ability_summary,
 		GameState.get_boss_rank_progress(),
 		GameState.BOSS_NAMES.size(),
-		GameState.get_quest_status_text("forest_patrol") if GameState.get_quest_state("forest_patrol") != "not_started" else "Sem missão ativa"
+		GameState.get_quest_status_text("forest_patrol") if GameState.get_quest_state("forest_patrol") != "not_started" else "Sem missão ativa",
+		next_boss_text
 	]
 
 func _close_pause_menu() -> void:
