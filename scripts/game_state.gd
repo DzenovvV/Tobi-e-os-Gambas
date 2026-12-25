@@ -12,6 +12,8 @@ var game_completed := false
 var save_blocked := false
 var best_gagongo_wave := 0
 var pending_transition_spawn := Vector2(-1.0, -1.0)
+var checkpoint_scene_path := "res://scenes/world.tscn"
+var checkpoint_position := Vector2(120.0, 260.0)
 
 var level := 1
 var experience := 0
@@ -61,7 +63,14 @@ const REGION_NAMES := {
 	"RabbitSanctum": "Santuário do Exílio",
 	"GagongoForest": "Floresta Gagongo"
 }
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
+const DEFAULT_CHECKPOINT_SCENE := "res://scenes/world.tscn"
+const CHECKPOINT_SCENES: Array[String] = [
+	"res://scenes/world.tscn", "res://scenes/forest.tscn",
+	"res://scenes/mountains.tscn", "res://scenes/manor.tscn",
+	"res://scenes/swamp.tscn", "res://scenes/fortress.tscn",
+	"res://scenes/rabbit_sanctum.tscn", "res://scenes/gagongo_forest.tscn"
+]
 const ABILITY_IDS: Array[String] = [
 	"double_jump", "dash", "shadow_step",
 	"sergeant_badge", "forest_crest", "mountain_breaker",
@@ -79,6 +88,16 @@ const BOSS_NAMES := {
 
 func _ready() -> void:
 	load_game()
+
+func is_valid_checkpoint_scene(scene_path: String) -> bool:
+	return CHECKPOINT_SCENES.has(scene_path)
+
+func set_checkpoint(scene_path: String, spawn_position: Vector2) -> bool:
+	if not is_valid_checkpoint_scene(scene_path):
+		return false
+	checkpoint_scene_path = scene_path
+	checkpoint_position = Vector2(clampf(spawn_position.x, 0.0, 1800.0), clampf(spawn_position.y, 0.0, 320.0))
+	return save_game()
 
 func set_transition_spawn(spawn_position: Vector2) -> void:
 	pending_transition_spawn = spawn_position
@@ -384,7 +403,9 @@ func save_game() -> bool:
 		"strength": strength, "defense": defense, "equipped_weapon": equipped_weapon,
 		"inventory": inventory, "abilities": abilities, "quests": quests,
 		"defeated_bosses": defeated_bosses, "visited_regions": visited_regions,
-		"best_gagongo_wave": best_gagongo_wave, "game_completed": game_completed
+		"best_gagongo_wave": best_gagongo_wave, "game_completed": game_completed,
+		"checkpoint_scene_path": checkpoint_scene_path,
+		"checkpoint_x": checkpoint_position.x, "checkpoint_y": checkpoint_position.y
 	}
 	var config := ConfigFile.new()
 	config.set_value("save", "data", data)
@@ -419,6 +440,13 @@ func _validated_ids(raw_ids: Variant, catalog: Dictionary, starter_id: String) -
 	if not result.has(starter_id):
 		result.push_front(starter_id)
 	return result
+
+func _safe_float(value: Variant, fallback: float = 0.0) -> float:
+	if value is int or value is float:
+		return float(value)
+	if value is String and str(value).is_valid_float():
+		return float(value)
+	return fallback
 
 func _safe_int(value: Variant, fallback: int = 0) -> int:
 	match typeof(value):
@@ -563,6 +591,12 @@ func load_game() -> bool:
 		if BOSS_NAMES.has(boss_id):
 			defeated_bosses.append(boss_id)
 	visited_regions = _validated_region_flags(data.get("visited_regions", {}))
+	var saved_checkpoint_scene := str(data.get("checkpoint_scene_path", DEFAULT_CHECKPOINT_SCENE))
+	checkpoint_scene_path = saved_checkpoint_scene if is_valid_checkpoint_scene(saved_checkpoint_scene) else DEFAULT_CHECKPOINT_SCENE
+	checkpoint_position = Vector2(
+		clampf(_safe_float(data.get("checkpoint_x", 120.0), 120.0), 0.0, 1800.0),
+		clampf(_safe_float(data.get("checkpoint_y", 260.0), 260.0), 0.0, 320.0)
+	)
 	best_gagongo_wave = clampi(_safe_int(data.get("best_gagongo_wave", 0)), 0, 999999)
 	game_completed = _safe_bool(data.get("game_completed", false))
 
