@@ -66,3 +66,12 @@ A sequência narrativa final, o mapa e a arena secreta foram adicionados ao proj
 - Arquivos desta etapa: `assets/village_background.svg` e `scripts/world.gd`.
 ## Combate — janela ativa do golpe
 - A detecção de acerto da espada permanece ativa durante os quadros do golpe, em vez de depender apenas do instante em que o botão é pressionado. Cada alvo continua protegido contra múltiplos acertos dentro do mesmo golpe.
+
+## Sistemas de RPG e combate — expansão
+- GameState agora mantém catálogo de armas com dano, alcance, velocidade e categoria; armas adquiridas e arma equipada são persistidas no save.
+- Adicionada troca rápida de arma com Q. A arma equipada altera alcance, dano e intervalo de ataque.
+- Adicionado recurso de magia (MP), barra própria no HUD e ataque mágico de projétil com K, consumindo 12 MP por disparo.
+- Criada cena reutilizável de projétil mágico, com colisão contra inimigos, dano e tempo de vida.
+- Coletáveis agora aceitam armas por identificador do catálogo e restauração de MP.
+- Armas iniciais de catálogo: Espada enferrujada, Lâmina da Vila, Chicote de Raízes, Machado Rochoso e Adagas Sombrias. Elas já têm atributos distintos; a distribuição delas como recompensas precisa ser configurada nas cenas e balanceada em jogo.
+- Controles atualizados: K magia; Q troca arma.
