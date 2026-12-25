@@ -1115,6 +1115,19 @@ func _initialize() -> void:
 				failures.append("manor animated candlelight feature: " + candle_feature)
 		manor_visual_file.close()
 
+	# Environmental storytelling props in the manor must remain part of the room renderer.
+	var manor_story_source_file := FileAccess.open("res://scripts/manor.gd", FileAccess.READ)
+	if manor_story_source_file == null:
+		failures.append("manor environmental storytelling source")
+	else:
+		var manor_story_source := manor_story_source_file.get_as_text()
+		for story_feature in ["func _draw_abandoned_portraits()", "func _draw_scattered_tomes()", "func _draw_cracked_mirror()", "Vector2(560.0, 62.0)", "Vector2(1360.0, 70.0)", "Vector2(1018, 58)", "Vector2(1260.0, 286.0)"]:
+			if not manor_story_source.contains(story_feature):
+				failures.append("manor environmental storytelling feature: " + story_feature)
+		if manor_story_source.contains("draw_ellipse("):
+			failures.append("manor uses unsupported ellipse drawing API")
+		manor_story_source_file.close()
+
 	# Manor mid-ground wall bays add depth while remaining decorative and collision-free.
 	var depth_script_file := FileAccess.open("res://scripts/architectural_depth_art.gd", FileAccess.READ)
 	if depth_script_file == null:
