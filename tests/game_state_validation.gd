@@ -364,6 +364,16 @@ func _initialize() -> void:
 			failures.append("player attack has no damage during anticipation or recovery")
 		if not player_combat_script.is_attack_active(0.22) or not player_combat_script.is_attack_active(0.5) or not player_combat_script.is_attack_active(0.78):
 			failures.append("player attack active window includes readable swing frames")
+		if player_combat_script.get_weapon_impact_color("sword") == player_combat_script.get_weapon_impact_color("whip"):
+			failures.append("sword and whip impact palettes remain distinct")
+		if player_combat_script.get_weapon_impact_color("axe") == player_combat_script.get_weapon_impact_color("dagger"):
+			failures.append("axe and dagger impact palettes remain distinct")
+		if player_combat_script.get_weapon_impact_scale("axe", 1) <= player_combat_script.get_weapon_impact_scale("sword", 1):
+			failures.append("axe impact carries heavier visual weight")
+		if player_combat_script.get_weapon_impact_scale("dagger", 1) >= player_combat_script.get_weapon_impact_scale("whip", 1):
+			failures.append("dagger impact remains the lightest profile")
+		if player_combat_script.get_weapon_impact_scale("sword", 3) <= player_combat_script.get_weapon_impact_scale("sword", 1):
+			failures.append("combo finisher impact escalates")
 		var sword_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "sword")
 		var whip_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "whip")
 		var dagger_hitbox: Dictionary = player_combat_script.get_attack_hitbox(30.0, 1, "dagger")
