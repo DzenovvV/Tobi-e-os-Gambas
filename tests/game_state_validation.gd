@@ -83,6 +83,11 @@ func _initialize() -> void:
 	state.quests = {"forest_patrol": {"state": "active", "progress": 2}}
 	if not state.get_map_status_text().contains("2/3"):
 		failures.append("map mission progress display")
+	if state.get_map_status_text().contains("Floresta Gagongo") or state.get_map_status_text().contains("GAGONGO • recorde"):
+		failures.append("secret Gagongo map visibility before discovery")
+	state.visited_regions["GagongoForest"] = true
+	if not state.get_map_status_text().contains("Floresta Gagongo") or not state.get_map_status_text().contains("GAGONGO • recorde"):
+		failures.append("Gagongo map visibility after discovery")
 
 	var regions := state._validated_region_flags({"World": true, "GagongoForest": "false", "UnknownRegion": true})
 	if not regions.has("World") or regions.has("GagongoForest") or regions.has("UnknownRegion"):
