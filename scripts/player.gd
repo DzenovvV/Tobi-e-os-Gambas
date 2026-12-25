@@ -261,6 +261,16 @@ func take_damage(amount: int) -> void:
 		get_tree().reload_current_scene()
 
 func _draw() -> void:
+	# Small ground particles make acceleration, landing and dodge feel physical.
+	if is_on_floor() and absf(velocity.x) > 65.0:
+		var dust_phase := fposmod(visual_time * 9.0, 1.0)
+		var dust_alpha := 0.42 * (1.0 - dust_phase)
+		var dust_x := -facing * (10.0 + dust_phase * 12.0)
+		draw_circle(Vector2(dust_x, -2.0), 1.5 + dust_phase * 1.4, Color(0.72, 0.68, 0.60, dust_alpha))
+		draw_circle(Vector2(dust_x - facing * 5.0, -1.0), 1.0 + dust_phase, Color(0.82, 0.77, 0.68, dust_alpha * 0.7))
+	if landing_squash > 0.35:
+		var impact_alpha := minf(0.5, landing_squash * 0.5)
+		draw_arc(Vector2(0, -1), 13.0 + (1.0 - landing_squash) * 12.0, PI, TAU, 14, Color(0.86, 0.80, 0.68, impact_alpha), 1.5, false)
 	if attack_left <= 0.0:
 		return
 	var center := Vector2(facing * 18.0, -15.0)
@@ -268,7 +278,9 @@ func _draw() -> void:
 	var end_angle := 1.15 if facing > 0 else PI - 1.15
 	var reach := 29.0 + float(combo_stage) * 5.0
 	var slash_color := Color("#fff0c4") if combo_stage != 3 else Color("#9fe7ff")
-	draw_arc(center, reach, start_angle, end_angle, 14, slash_color, 3.0 + float(combo_stage), false)
+	var attack_progress := 1.0 - clampf(attack_left / ATTACK_TIME, 0.0, 1.0)
+	var slash_width := 2.0 + sin(attack_progress * PI) * 2.0
+	draw_arc(center, reach, start_angle, end_angle, 14, slash_color, slash_width + float(combo_stage) * 0.4, false)
 	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * (35.0 + combo_stage * 5.0), -3.0), Color("#d9e7ed"), 2.0)
 	if combo_stage == 3:
 		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 12, Color("#8bc9e8", 0.7), 2.0, false)
