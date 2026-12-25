@@ -239,17 +239,17 @@ func _draw_scattered_tomes() -> void:
 
 func _draw_cracked_mirror() -> void:
 	# A damaged mirror catches a thin cold glint, not a full-screen light wash.
-	draw_rect(Rect2(1018, 58, 62, 104), SHADOW)
-	draw_rect(Rect2(1022, 62, 54, 96), GOLD.darkened(0.32))
-	draw_rect(Rect2(1027, 67, 44, 86), Color("#27313d"))
-	draw_rect(Rect2(1031, 71, 36, 78), Color("#596b79", 0.42))
+	draw_rect(Rect2(1080, 58, 34, 104), SHADOW)
+	draw_rect(Rect2(1083, 62, 28, 96), GOLD.darkened(0.32))
+	draw_rect(Rect2(1086, 67, 22, 86), Color("#27313d"))
+	draw_rect(Rect2(1088, 71, 18, 78), Color("#596b79", 0.42))
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(1032, 74), Vector2(1044, 71), Vector2(1058, 91),
-		Vector2(1048, 104), Vector2(1054, 119), Vector2(1040, 145),
-		Vector2(1037, 111), Vector2(1043, 98)
+		Vector2(1088, 74), Vector2(1095, 71), Vector2(1104, 91),
+		Vector2(1098, 104), Vector2(1102, 119), Vector2(1092, 145),
+		Vector2(1090, 111), Vector2(1094, 98)
 	]), Color("#c2d1d5", 0.66))
-	draw_line(Vector2(1032, 74), Vector2(1065, 145), Color("#dce5e4", 0.72), 1)
-	draw_rect(Rect2(1012, 160, 74, 4), GOLD.darkened(0.25))
+	draw_line(Vector2(1088, 74), Vector2(1107, 145), Color("#dce5e4", 0.72), 1)
+	draw_rect(Rect2(1072, 160, 50, 4), GOLD.darkened(0.25))
 
 func _draw_chandelier(x: int, y: int) -> void:
 	draw_rect(Rect2(x - 2, y, 4, 30), Color("#16121a"))
