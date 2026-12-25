@@ -12,8 +12,11 @@ var timer := 0.8
 var facing := -1
 var damage_cooldown := 0.0
 var defeated := false
+var visual_clock := 0.0
+var sprite: Sprite2D
 
 func _ready() -> void:
+	sprite = get_node_or_null("Sprite2D") as Sprite2D
 	add_to_group("boss")
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	queue_redraw()
@@ -72,7 +75,34 @@ func _physics_process(delta: float) -> void:
 			if timer <= 0.0:
 				state = "stalk"
 	move_and_slide()
+	_update_boss_visual(delta)
 	queue_redraw()
+
+func _update_boss_visual(delta: float) -> void:
+	if sprite == null:
+		return
+	visual_clock += delta
+	sprite.flip_h = facing > 0
+	var target_scale := Vector2(1.5, 1.5)
+	var target_position := Vector2(0.0, -10.0)
+	match state:
+		"stalk":
+			target_position.y += sin(visual_clock * 5.0) * 1.5
+		"spore_windup":
+			target_scale = Vector2(1.62, 1.32)
+			target_position.y += 3.0
+		"spore_burst":
+			var pulse := sin(visual_clock * 18.0) * 0.04
+			target_scale = Vector2(1.55 + pulse, 1.45 - pulse)
+		"rush_windup":
+			target_scale = Vector2(1.68, 1.22)
+			target_position.x = -facing * 3.0
+		"rush":
+			target_scale = Vector2(1.72, 1.28)
+		"recover":
+			target_scale = Vector2(1.35, 1.58)
+	sprite.position = sprite.position.lerp(target_position, minf(1.0, delta * 10.0))
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 9.0))
 
 func get_boss_health_data() -> Dictionary:
 	return {"id": BOSS_ID, "health": health, "max_health": MAX_HEALTH}
@@ -98,8 +128,12 @@ func _draw() -> void:
 	draw_rect(Rect2(-53, -70, 106, 8), Color("#18201d"))
 	draw_rect(Rect2(-53, -70, 106.0 * float(health) / MAX_HEALTH, 8), Color("#a8b45e"))
 	if state == "spore_windup":
-		draw_circle(Vector2(0, -82), 25, Color(0.55, 0.78, 0.43, 0.28))
+		var pulse := 1.0 + sin(visual_clock * 12.0) * 0.15
+		draw_circle(Vector2(0, -82), 25.0 * pulse, Color(0.55, 0.78, 0.43, 0.28))
+		draw_arc(Vector2(0, -20), 38.0, PI, TAU, 24, Color("#b8c77c"), 2.5)
 	elif state == "spore_burst":
 		draw_circle(Vector2(0, 8), 80, Color(0.57, 0.78, 0.39, 0.23))
+		draw_arc(Vector2(0, 8), 78.0, 0.0, TAU, 32, Color(0.72, 0.9, 0.48, 0.55), 3.0)
 	elif state == "rush_windup":
 		draw_rect(Rect2(-22, -82, 44, 5), Color("#e5c36d"))
+		draw_line(Vector2(facing * 18, -30), Vector2(facing * 90, -30), Color("#d4b65e"), 3.0)
