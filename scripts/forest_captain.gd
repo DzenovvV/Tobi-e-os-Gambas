@@ -68,8 +68,9 @@ func _physics_process(delta: float) -> void:
 				state = "approach"
 	move_and_slide()
 	if state == "charge" and not attack_has_hit:
-		var in_front := distance * float(facing) >= -6.0
-		var in_reach := absf(distance) <= 30.0
+		var charge_distance := player.global_position.x - global_position.x
+		var in_front := charge_distance * float(facing) >= -6.0
+		var in_reach := absf(charge_distance) <= 30.0
 		var same_level := absf(player.global_position.y - global_position.y) <= 34.0
 		if in_front and in_reach and same_level:
 			if player.has_method("take_damage"):
