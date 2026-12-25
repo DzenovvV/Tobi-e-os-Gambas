@@ -25,7 +25,7 @@ var current_health := 100
 var strength := 10
 var defense := 0
 var equipped_weapon := "Espada enferrujada"
-var inventory: Array[String] = ["Espada enferrujada"]
+var inventory: Array[String] = ["Espada enferrujada", "Luvas de Aprendiz", "Botas de Caminhante"]
 var owned_weapons: Array[String] = ["rusted_sword"]
 var current_mp := 40
 var max_mp := 40
@@ -788,7 +788,7 @@ func load_game() -> bool:
 	equipped_weapon = str(data.get("equipped_weapon", "Espada enferrujada"))
 	if not _has_equipped_name(owned_weapons, weapon_data, equipped_weapon):
 		equipped_weapon = str(weapon_data["rusted_sword"]["name"])
-	if not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):\n\t\tequipped_gloves = str(gloves_data["apprentice_gloves"]["name"])\n\tif not _has_equipped_name(owned_boots, boots_data, equipped_boots):\n\t\tequipped_boots = str(boots_data["walker_boots"]["name"])\n\tif not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):
+	if not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):\n\t\tif not _has_equipped_name(owned_gloves, gloves_data, equipped_gloves):
 		equipped_gloves = str(gloves_data["apprentice_gloves"]["name"])
 	if not _has_equipped_name(owned_boots, boots_data, equipped_boots):
 		equipped_boots = str(boots_data["walker_boots"]["name"])
@@ -802,6 +802,9 @@ func load_game() -> bool:
 	strength = clampi(_safe_int(data.get("strength", 10), 10), 0, 999999)
 	defense = clampi(_safe_int(data.get("defense", 0)), 0, 999999)
 	inventory.assign(_validated_string_list(data.get("inventory", ["Espada enferrujada"])))
+	for starter_item in ["Luvas de Aprendiz", "Botas de Caminhante"]:
+		if not inventory.has(starter_item):
+			inventory.append(starter_item)
 	if inventory.is_empty():
 		inventory.append("Espada enferrujada")
 	abilities = _validated_flags(data.get("abilities", {}), ABILITY_IDS)
