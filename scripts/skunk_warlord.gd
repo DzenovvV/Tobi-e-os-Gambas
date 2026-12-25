@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 				timer = 0.75
 		"combo":
 			velocity.x = move_toward(velocity.x, facing * 190.0, 500.0 * delta)
-			if absf(dx) < 112.0 and cooldown <= 0.0:
+			if absf(dx) < 112.0 and absf(player.global_position.y - global_position.y) <= 48.0 and cooldown <= 0.0:
 				if player.has_method("take_damage"):
 					player.take_damage(30)
 				cooldown = 0.8
