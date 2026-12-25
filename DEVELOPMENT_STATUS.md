@@ -33,7 +33,8 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 - [x] Criar uma primeira camada de acabamento do piso com materiais, bordas e microdetalhes cromáticos próprios para as sete regiões; integração coberta por verificações de cena.
 - [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.
 - [x] Adicionar partículas ambientais animadas e discretas, com cor, direção e velocidade próprias para cada região; integração coberta por verificações de cena.
-- [ ] Expandir iluminação dinâmica e composição de primeiro plano em pixel art.
+- [x] Integrar acentos de luz ambiental pulsante e paleta específica nas sete regiões, atrás dos personagens; associação coberta por verificações de cena.
+- [ ] Evoluir a iluminação procedural para fontes de luz com textura, sombras e integração visual em pixel art.
 - [ ] Revisar plataformas, colisões, rotas alternativas e salas secretas.
 
 ### 3. Combate e chefes
