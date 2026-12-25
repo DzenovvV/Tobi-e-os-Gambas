@@ -192,6 +192,9 @@ func _initialize() -> void:
 		for landmark_feature in ["func _draw_village()", "func _draw_forest()", "func _draw_mountains()", "func _draw_manor()", "func _draw_swamp()", "func _draw_fortress()", "func _draw_sanctum()"]:
 			if not landmark_source.contains(landmark_feature):
 				failures.append("regional landmark feature: " + landmark_feature)
+		for mountain_clue in ["func _draw_route_crystal(", "Vector2(1018.0, 260.0)", "Vector2(1154.0, 224.0)", "Vector2(1488.0, 145.0)", 'Color("#d7edf0", 0.82)']:
+			if not landmark_source.contains(mountain_clue):
+				failures.append("mountain ascent visual clue: " + mountain_clue)
 		landmark_file.close()
 	var landmark_expectations := {
 		"res://scenes/world.tscn": "village",
