@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/blacksmith_interior.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/interior_door.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/huskar.tscn" id="5"]
 
 [sub_resource type="RectangleShape2D" id="FloorShape"]
 size = Vector2(1800, 48)
@@ -31,5 +32,8 @@ arrival_position = Vector2(900, 260)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ReturnDoor"]
 position = Vector2(0, -42)
 shape = SubResource("DoorShape")
+
+[node name="Huskar" parent="." instance=ExtResource("5")]
+position = Vector2(1000, 302)
 
 [node name="HUD" parent="." instance=ExtResource("3")]
