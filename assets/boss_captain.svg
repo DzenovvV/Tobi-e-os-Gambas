@@ -1,10 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="46" viewBox="0 0 44 46" shape-rendering="crispEdges">
-<path fill="#11151b" d="M8 14 4 4 17 9 27 9 40 4 36 17 39 34 31 41 12 41 5 33Z"/>
-<path fill="#e4e0d5" d="M20 8h5v22h-5zM15 15h15v13H15z"/>
-<path fill="#30465a" d="M8 23h28v12H8zM12 34h20v5H12z"/>
-<path fill="#b6c5cf" d="M5 15h8v5H5zM31 15h8v5h-8zM17 25h10v4H17z"/>
-<path fill="#d2a64e" d="M17 10 22 2 27 10 22 14Z"/>
-<path fill="#f3c96d" d="M14 18h4v3h-4zM27 18h4v3h-4z"/>
-<path fill="#15191e" d="M11 39h8v6h-8zM27 39h8v6h-8z"/>
-<path fill="#9d252c" d="M2 28h8v5H2zM0 24h6v5H0z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="68" viewBox="0 0 68 68" shape-rendering="crispEdges">
+<path fill="#a98b83" d="M13 52h-7v3H2v3h10v-3h6v-3h5v-3h-6z"/>
+<path fill="#211b22" d="M13 61h44v3H13z"/>
+<path fill="#25232a" d="M19 48h10v12H15v-4h4zM43 48h10v12h-4v-4h-6z"/>
+<path fill="#98716b" d="M15 58h14v4H13zM43 58h15v4H43z"/>
+<path fill="#17191f" d="M12 26 8 9 21 14 47 14 60 8 56 29 60 48 49 56H17L7 46z"/>
+<path fill="#eee4d3" d="M29 13h9v35h-9zM20 22h28v20H20z"/>
+<path fill="#d6c9b7" d="M13 26h11v15H13zM45 25h12v16H45z"/>
+<path fill="#263c50" d="M11 31h46v18H11zM18 47h32v7H18z"/>
+<path fill="#385a73" d="M15 32h38v4H15zM19 42h30v4H19z"/>
+<path fill="#b4c4ce" d="M8 26h12v10H8zM48 26h12v10H48z"/>
+<path fill="#d0a74e" d="M22 12 33 1 45 12 34 20z"/>
+<path fill="#f0c86d" d="M27 9h13v4H27z"/>
+<path fill="#d5b35e" d="M20 19h7v5h-7zM41 19h7v5h-7zM29 39h11v7H29z"/>
+<path fill="#f3cc72" d="M20 27h5v4h-5zM44 27h5v4h-5z"/>
+<path fill="#17171c" d="M21 28h3v3h-3zM45 28h3v3h-3z"/>
+<path fill="#aebbc4" d="M29 30h10v5H29z"/>
+<path fill="#d7cbb9" d="M30 36h9v5h-9z"/>
+<path fill="#8e2934" d="M6 35h12v9H6zM50 35h12v9H50z"/>
+<path fill="#c04449" d="M3 38h10v4H3zM55 38h10v4H55z"/>
+<path fill="#d7b45e" d="M9 29h8v4H9zM51 29h8v4H51zM30 48h9v5h-9z"/>
+<path fill="#c7d2d5" d="M4 42h6v3H4zM58 42h6v3h-6z"/>
+<path fill="#d9cfc0" d="M29 45h10v4H29z"/>
+<path fill="#76533e" d="M18 55h12v4H18zM42 55h12v4H42z"/>
 </svg>
