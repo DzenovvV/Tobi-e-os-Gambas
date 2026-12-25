@@ -98,6 +98,21 @@ func _initialize() -> void:
 			failures.append("missing checkpoint integration: " + script_path)
 		checkpoint_file.close()
 
+	var gagongo_source_file := FileAccess.open("res://scripts/gagongo_arena.gd", FileAccess.READ)
+	if gagongo_source_file == null:
+		failures.append("Gagongo survival arena script")
+	else:
+		var gagongo_source := gagongo_source_file.get_as_text()
+		for arena_feature in [
+			"RECORDE %d",
+			"GameState.record_gagongo_wave(wave)",
+			"timer.time_left",
+			"MARCO %d! Bônus recebido."
+		]:
+			if not gagongo_source.contains(arena_feature):
+				failures.append("Gagongo arena feature: " + arena_feature)
+		gagongo_source_file.close()
+
 	var hud_source_file := FileAccess.open("res://scripts/hud.gd", FileAccess.READ)
 	if hud_source_file == null:
 		failures.append("HUD pause menu script")
