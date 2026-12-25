@@ -368,6 +368,14 @@ func _initialize() -> void:
 
 	var player_combat_script = load("res://scripts/player.gd")
 	if player_combat_script != null:
+		var light_attack: Dictionary = player_combat_script.get_attack_classification(1)
+		var heavy_attack: Dictionary = player_combat_script.get_attack_classification(2)
+		var devastating_attack: Dictionary = player_combat_script.get_attack_classification(3)
+		var special_attack: Dictionary = player_combat_script.get_attack_classification(4)
+		if not bool(light_attack.get("parryable", false)) or not bool(heavy_attack.get("parryable", false)) or bool(devastating_attack.get("parryable", true)) or bool(special_attack.get("parryable", true)):
+			failures.append("attack tiers separate parryable and unavoidable threats")
+		if float(state.shield_data["fortress_shield"].get("block_reduction", 0.0)) <= float(state.shield_data["village_buckler"].get("block_reduction", 0.0)):
+			failures.append("fortress shield improves block mitigation")
 		if player_combat_script.is_attack_active(0.0) or player_combat_script.is_attack_active(0.21) or player_combat_script.is_attack_active(0.79) or player_combat_script.is_attack_active(1.0):
 			failures.append("player attack has no damage during anticipation or recovery")
 		if not player_combat_script.is_attack_active(0.22) or not player_combat_script.is_attack_active(0.5) or not player_combat_script.is_attack_active(0.78):
