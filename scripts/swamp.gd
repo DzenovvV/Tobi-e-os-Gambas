@@ -30,3 +30,7 @@ func _draw() -> void:
 	for x in range(0, 1800, 40):
 		draw_rect(Rect2(x, 310, 36, 18), Color("#43513a"))
 		draw_rect(Rect2(x + 4, 312, 27, 2), Color("#68734a"))
+
+
+func _ready() -> void:
+	GameState.visit_region("SkunkSwamp")
