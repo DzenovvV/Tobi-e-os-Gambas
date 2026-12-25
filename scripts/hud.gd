@@ -171,13 +171,13 @@ func _build_pause_panel() -> void:
 	pause_panel.add_theme_stylebox_override("panel", style)
 	add_child(pause_panel)
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.add_theme_constant_override("margin_top", 12)
+	margin.add_theme_constant_override("margin_bottom", 12)
 	pause_panel.add_child(margin)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 9)
+	column.add_theme_constant_override("separation", 6)
 	margin.add_child(column)
 	var title := Label.new()
 	title.text = "CRÔNICAS DE VALDORA"
@@ -191,7 +191,7 @@ func _build_pause_panel() -> void:
 	column.add_child(hero_row)
 	var portrait := TextureRect.new()
 	portrait.texture = TOBI_PORTRAIT
-	portrait.custom_minimum_size = Vector2(112, 112)
+	portrait.custom_minimum_size = Vector2(90, 90)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -215,12 +215,12 @@ func _build_pause_panel() -> void:
 	column.add_child(controls)
 	var resume := Button.new()
 	resume.text = "CONTINUAR"
-	resume.custom_minimum_size.y = 34
+	resume.custom_minimum_size.y = 30
 	resume.pressed.connect(_close_pause_menu)
 	column.add_child(resume)
 	var shrine := Button.new()
 	shrine.text = "RETORNAR AO ÚLTIMO SANTUÁRIO"
-	shrine.custom_minimum_size.y = 32
+	shrine.custom_minimum_size.y = 28
 	shrine.pressed.connect(_return_to_checkpoint)
 	column.add_child(shrine)
 
