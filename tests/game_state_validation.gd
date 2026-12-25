@@ -182,9 +182,9 @@ func _initialize() -> void:
 			failures.append("boss pattern script: " + boss_path)
 			continue
 		var boss_source := boss_file.get_as_text()
-			for pattern_token in boss_pattern_requirements[boss_path]:
-				if not boss_source.contains(pattern_token):
-					failures.append("boss pattern missing " + pattern_token + " in " + boss_path)
+		for pattern_token in boss_pattern_requirements[boss_path]:
+			if not boss_source.contains(pattern_token):
+				failures.append("boss pattern missing " + pattern_token + " in " + boss_path)
 		boss_file.close()
 
 	var player_input_file := FileAccess.open("res://scripts/player.gd", FileAccess.READ)
