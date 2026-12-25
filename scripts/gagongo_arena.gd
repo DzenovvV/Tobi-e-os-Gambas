@@ -27,6 +27,7 @@ var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	GameState.visit_region("GagongoForest")
+	$Player.position = GameState.consume_transition_spawn($Player.position)
 	rng.randomize()
 	_start_next_wave()
 
