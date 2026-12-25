@@ -536,7 +536,7 @@ static func get_attack_classification(attack_tier: int) -> Dictionary:
 		_:
 			return {"name": "especial", "parryable": false, "blockable": false, "stamina_multiplier": 0.0}
 
-func receive_enemy_attack(amount: int, attack_tier: int, source_position: Vector2) -> void:
+func receive_enemy_attack(amount: int, attack_tier: int, source_position: Vector2, attacker: Node2D = null) -> void:
 	var classification := get_attack_classification(attack_tier)
 	var shield: Dictionary = GameState.get_equipped_shield_data()
 	var from_direction := signf(source_position.x - global_position.x)
