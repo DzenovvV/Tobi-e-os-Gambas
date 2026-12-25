@@ -123,11 +123,19 @@ func _register_key_action(action: String, key: Key) -> void:
 	if not InputMap.action_has_event(action, event):
 		InputMap.action_add_event(action, event)
 
+static func get_camera_lookahead(horizontal_velocity: float, vertical_velocity: float, facing_direction: int) -> Vector2:
+	# Blend facing intent with real momentum: the camera previews where Tobi is
+	# travelling, but remains bounded during reversals and high-speed dashes.
+	var direction := -1.0 if facing_direction < 0 else 1.0
+	var horizontal := clampf(direction * 12.0 + horizontal_velocity * 0.075, -28.0, 28.0)
+	var vertical := clampf(-vertical_velocity * 0.032, -9.0, 9.0)
+	return Vector2(horizontal, vertical)
+
 func _process(delta: float) -> void:
 	visual_time += delta
 	# Gentle look-ahead gives the player more readable space in the direction
 	# of travel, while vertical velocity previews jumps and drops.
-	var camera_target := Vector2(float(facing) * 24.0, clampf(-velocity.y * 0.045, -12.0, 12.0))
+	var camera_target := get_camera_lookahead(velocity.x, velocity.y, facing)
 	camera_base_offset = camera_base_offset.lerp(camera_target, minf(1.0, delta * 3.2))
 	var next_visual_state := _resolve_visual_state()
 	if next_visual_state != visual_state:
