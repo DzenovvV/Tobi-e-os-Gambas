@@ -18,6 +18,7 @@ var dust: Array[Vector2] = []
 
 func _ready() -> void:
 	GameState.visit_region("AbandonedManor")
+	$Player.position = GameState.consume_transition_spawn($Player.position)
 	for i in range(34):
 		dust.append(Vector2(float((i * 137) % W), float(35 + (i * 53) % 245)))
 
