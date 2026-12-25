@@ -361,7 +361,7 @@ func get_quest_status_text(quest_id: String) -> String:
 
 func save_game() -> bool:
 	if save_blocked:
-		push_error("Salvamento bloqueado para proteger um arquivo de progresso não compatível ou danificado.")
+		push_warning("Salvamento bloqueado para proteger um arquivo de progresso não compatível ou danificado.")
 		return false
 	var data := {
 		"save_version": SAVE_VERSION,
