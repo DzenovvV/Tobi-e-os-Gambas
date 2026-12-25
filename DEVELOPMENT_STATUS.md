@@ -29,7 +29,8 @@ Este documento separa sistemas implementados de acabamento efetivamente validado
 
 ### 2. Cenários e identidade das regiões
 - [x] Criar e integrar um atlas de pisos pixel-art artesanal (32×24 por bioma) para as sete regiões, com filtragem nearest e leitura de material própria; testes verificam o recurso e a integração.
-- [ ] Expandir os tilesets para plataformas, paredes, escadas, molduras e elementos de primeiro plano; revisar a repetição visual em gameplay.
+- [x] Integrar detalhes de primeiro plano em pixel art para as sete regiões (vegetação, rochas, ruínas, juncos, tijolos e cristais), sem cobrir a área principal de combate; testes verificam os sete temas.
+- [ ] Expandir os tilesets para plataformas elevadas, paredes, escadas e molduras; revisar repetição visual em gameplay.
 - [x] Integrar silhuetas de fundo específicas para Vila, Floresta, Montanhas, Mansão, Pântano, Fortaleza e Santuário, com paletas e camadas próprias; adicionar testes de associação por região.
 - [x] Refinar o piso das sete regiões com módulos de 32 px alinhados à grade, bordas em camadas e marcas de material por bioma; integração coberta por verificações automatizadas. Ainda é desenho procedural, não tileset final em spritesheet.
 - [x] Adicionar marcos decorativos próprios para as sete regiões (cercas e lanternas, árvores e fungos, rochas, colunas e vitrais, juncos, ameias e estandartes, obeliscos e runas), com verificações automatizadas de integração.
