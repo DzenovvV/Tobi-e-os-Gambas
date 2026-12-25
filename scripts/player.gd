@@ -46,6 +46,11 @@ var camera_shake := 0.0
 var camera_shake_left := 0.0
 var camera_shake_duration := 0.0
 var camera_base_offset := Vector2.ZERO
+var visual_state := "idle"
+var visual_state_time := 0.0
+
+const ATTACK_ACTIVE_START := 0.22
+const ATTACK_ACTIVE_END := 0.78
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -81,6 +86,12 @@ func _register_key_action(action: String, key: Key) -> void:
 
 func _process(delta: float) -> void:
 	visual_time += delta
+	var next_visual_state := _resolve_visual_state()
+	if next_visual_state != visual_state:
+		visual_state = next_visual_state
+		visual_state_time = 0.0
+	else:
+		visual_state_time += delta
 	if camera_shake_left > 0.0:
 		camera_shake_left = maxf(0.0, camera_shake_left - delta)
 		var envelope := camera_shake_left / maxf(camera_shake_duration, 0.001)
@@ -93,13 +104,16 @@ func _process(delta: float) -> void:
 		camera.offset = camera.offset.lerp(camera_base_offset, minf(1.0, delta * 14.0))
 	hurt_flash_left = maxf(0.0, hurt_flash_left - delta)
 	var grounded := is_on_floor()
-	var moving := absf(velocity.x) > 18.0 and grounded
-	var running := absf(velocity.x) > SPEED * 0.78 and grounded
+	var moving := visual_state == "run"
+	var running := moving and absf(velocity.x) > SPEED * 0.78
 	var bob := 0.0
-	if moving:
-		bob = sin(visual_time * (17.0 if running else 12.0)) * (1.5 if running else 1.0)
-	else:
-		bob = sin(visual_time * 2.8) * 0.8
+	match visual_state:
+		"run":
+			bob = sin(visual_time * (17.0 if running else 12.0)) * (1.5 if running else 1.0)
+		"idle":
+			bob = sin(visual_time * 2.8) * 0.8
+		"hurt":
+			bob = sin(visual_state_time * 28.0) * 1.2
 	var target_scale := base_sprite_scale
 	var target_rotation := 0.0
 	# The 144px-tall Lionhead sprite is anchored at its feet.
@@ -187,7 +201,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= 0.48
 
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction != 0.0 and dodge_left <= 0.0:
+	# Commit to the attack direction until its recovery ends. This keeps
+	# the weapon arc and hitbox on the same side for the entire swing.
+	if direction != 0.0 and dodge_left <= 0.0 and attack_left <= 0.0:
 		facing = 1 if direction > 0.0 else -1
 		sprite.flip_h = facing < 0
 
@@ -241,7 +257,25 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 	move_and_slide()
 
+func _resolve_visual_state() -> String:
+	if hurt_flash_left > 0.0:
+		return "hurt"
+	if dodge_left > 0.0:
+		return "dodge"
+	if attack_left > 0.0:
+		return "attack"
+	if not is_on_floor():
+		return "jump" if velocity.y < -35.0 else "fall"
+	if absf(velocity.x) > 18.0:
+		return "run"
+	return "idle"
+
 func _perform_attack() -> void:
+	# Damage is applied only during the readable middle of the swing,
+	# not during anticipation or recovery.
+	var attack_progress := 1.0 - clampf(attack_left / ATTACK_TIME, 0.0, 1.0)
+	if attack_progress < ATTACK_ACTIVE_START or attack_progress > ATTACK_ACTIVE_END:
+		return
 	var space := get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
 	var shape := RectangleShape2D.new()
