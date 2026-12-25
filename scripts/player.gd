@@ -48,6 +48,7 @@ func _ready() -> void:
 	_register_key_action("attack", KEY_J)
 	_register_key_action("interact", KEY_E)
 	_register_key_action("subweapon", KEY_K)
+	_register_key_action("cycle_weapon", KEY_Q)
 
 func _register_key_action(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -126,6 +127,8 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("subweapon"):
 		_cast_magic()
+	if Input.is_action_just_pressed("cycle_weapon"):
+		GameState.cycle_weapon()
 	if Input.is_action_just_pressed("attack"):
 		attack_buffer_left = ATTACK_BUFFER_TIME
 	if attack_buffer_left > 0.0 and attack_cooldown <= 0.0:
