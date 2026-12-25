@@ -10,8 +10,14 @@
 [ext_resource type="PackedScene" path="res://scenes/room_exit.tscn" id="8_exit"]
 [ext_resource type="PackedScene" path="res://scenes/village_npc.tscn" id="9_npc"]
 
+[ext_resource type="Script" path="res://scripts/region_backdrop.gd" id="10_backdrop"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 48)
+
+[node name="RegionalBackdrop" type="Node2D" parent="."]
+script = ExtResource("10_backdrop")
+region_kind = "village"
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_world")
