@@ -95,12 +95,14 @@ func _initialize() -> void:
 
 	if not FileAccess.file_exists("res://assets/tiles/region_floor_atlas.svg"):
 		failures.append("regional pixel floor atlas missing")
+	if not FileAccess.file_exists("res://assets/tiles/region_wall_atlas.svg"):
+		failures.append("regional pixel wall atlas missing")
 	var floor_art_file := FileAccess.open("res://scripts/region_floor_art.gd", FileAccess.READ)
 	if floor_art_file == null:
 		failures.append("regional floor art renderer resource")
 	else:
 		var floor_art_source := floor_art_file.get_as_text()
-		for floor_feature in ["const TILE_WIDTH := 32.0", "const FLOOR_ATLAS := preload(\"res://assets/tiles/region_floor_atlas.svg\")", "draw_texture_rect_region", "TEXTURE_FILTER_NEAREST", "func _draw()", "func _draw_tile_top(", "func _draw_material_mark(", "func _draw_tile_face(", "func _palette()", "draw_colored_polygon", '"forest"', '"mountains"', '"manor"', '"swamp"', '"fortress"', '"sanctum"']:
+		for floor_feature in ["const TILE_WIDTH := 32.0", "const FLOOR_ATLAS := preload(\"res://assets/tiles/region_floor_atlas.svg\")", "const WALL_ATLAS := preload(\"res://assets/tiles/region_wall_atlas.svg\")", "draw_texture_rect_region", "TEXTURE_FILTER_NEAREST", "func _draw()", "func _draw_tile_top(", "func _draw_material_mark(", "func _draw_tile_face(", "func _palette()", "draw_colored_polygon", '"forest"', '"mountains"', '"manor"', '"swamp"', '"fortress"', '"sanctum"']:
 			if not floor_art_source.contains(floor_feature):
 				failures.append("regional floor art feature: " + floor_feature)
 		floor_art_file.close()
