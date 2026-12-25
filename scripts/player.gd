@@ -471,6 +471,17 @@ func take_damage(amount: int) -> void:
 				GameState.consume_transition_spawn(GameState.checkpoint_position)
 				get_tree().reload_current_scene()
 
+static func get_attack_visual_profile(weapon_kind: String) -> Dictionary:
+	match weapon_kind:
+		"whip":
+			return {"reach": 1.48, "span": 1.42, "width": 1.35, "trails": 2}
+		"axe":
+			return {"reach": 0.94, "span": 0.92, "width": 2.15, "trails": 1}
+		"dagger":
+			return {"reach": 0.72, "span": 0.76, "width": 0.82, "trails": 2}
+		_:
+			return {"reach": 1.0, "span": 1.0, "width": 1.0, "trails": 1}
+
 func _draw() -> void:
 	# Small ground particles make acceleration, landing and dodge feel physical.
 	if is_on_floor() and absf(velocity.x) > 65.0:
@@ -484,17 +495,41 @@ func _draw() -> void:
 		draw_arc(Vector2(0, -1), 13.0 + (1.0 - landing_squash) * 12.0, PI, TAU, 14, Color(0.86, 0.80, 0.68, impact_alpha), 1.5, false)
 	if attack_left <= 0.0:
 		return
-	var center := Vector2(facing * 18.0, -15.0)
-	var start_angle := -1.15 if facing > 0 else PI + 0.15
-	var end_angle := 1.15 if facing > 0 else PI - 1.15
-	var reach := 29.0 + float(combo_stage) * 5.0
-	var slash_color := Color("#fff0c4") if combo_stage != 3 else Color("#9fe7ff")
+	var weapon: Dictionary = GameState.get_equipped_weapon_data()
+	var weapon_kind := str(weapon.get("kind", "sword"))
+	var profile := get_attack_visual_profile(weapon_kind)
 	var attack_progress := 1.0 - clampf(attack_left / ATTACK_TIME, 0.0, 1.0)
-	var slash_width := 2.0 + sin(attack_progress * PI) * 2.0
-	draw_arc(center, reach, start_angle, end_angle, 14, slash_color, slash_width + float(combo_stage) * 0.4, false)
-	draw_line(center + Vector2(facing * 12.0, -20.0), center + Vector2(facing * (35.0 + combo_stage * 5.0), -3.0), Color("#d9e7ed"), 2.0)
+	var active := is_attack_active(attack_progress)
+	# Anticipation is restrained; the brightest trail coincides with the
+	# exact central interval in which the hitbox can connect.
+	var intensity := 0.22
+	if active:
+		intensity = 0.88 + sin((attack_progress - ATTACK_ACTIVE_START) / (ATTACK_ACTIVE_END - ATTACK_ACTIVE_START) * PI) * 0.12
+	elif attack_progress > ATTACK_ACTIVE_END:
+		intensity = maxf(0.12, 0.72 * (1.0 - attack_progress) / (1.0 - ATTACK_ACTIVE_END))
+	var center := Vector2(facing * 18.0, -15.0)
+	var span := 1.15 * float(profile.span)
+	var start_angle := -span if facing > 0 else PI + span
+	var end_angle := span if facing > 0 else PI - span
+	var reach := (29.0 + float(combo_stage) * 5.0) * float(profile.reach)
+	var slash_color: Color = get_weapon_impact_color(weapon_kind)
 	if combo_stage == 3:
-		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 12, Color("#8bc9e8", 0.7), 2.0, false)
+		slash_color = Color("#9fe7ff")
+	slash_color.a = intensity
+	var slash_width := (2.0 + sin(attack_progress * PI) * 2.0) * float(profile.width)
+	draw_arc(center, reach, start_angle, end_angle, 18, slash_color, slash_width + float(combo_stage) * 0.35, false)
+	var blade_start := center + Vector2(facing * 10.0, -18.0)
+	var blade_end := center + Vector2(facing * reach, 0.0)
+	draw_line(blade_start, blade_end, Color(0.88, 0.94, 0.96, intensity), maxf(1.0, slash_width * 0.72))
+	if weapon_kind == "whip":
+		var lash := center + Vector2(facing * reach * 1.12, 7.0)
+		draw_line(center + Vector2(facing * reach * 0.52, -4.0), lash, Color(0.72, 0.92, 0.55, intensity * 0.85), 1.5)
+	elif weapon_kind == "axe":
+		draw_line(center + Vector2(facing * reach * 0.72, -15.0), center + Vector2(facing * reach * 0.92, 5.0), Color(1.0, 0.83, 0.55, intensity), 3.0 + float(combo_stage))
+	elif weapon_kind == "dagger":
+		draw_arc(center + Vector2(0.0, -5.0), reach * 0.76, start_angle, end_angle, 12, Color(0.76, 0.68, 1.0, intensity * 0.72), 1.2, false)
+	if combo_stage == 3:
+		draw_arc(center, reach + 7.0, start_angle + 0.15, end_angle - 0.15, 16, Color(0.55, 0.79, 0.92, intensity * 0.78), 2.0, false)
 
 func _spawn_dodge_afterimage() -> void:
 	var trail := Sprite2D.new()
