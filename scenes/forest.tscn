@@ -28,13 +28,14 @@ position = Vector2(120, 260)
 
 [node name="SkunkScout" parent="." groups=["forest_quest_enemy"] instance=ExtResource("3_enemy")]
 position = Vector2(430, 280)
+archetype = 1
 
 [node name="SkunkHunter" parent="." groups=["forest_quest_enemy"] instance=ExtResource("3_enemy")]
 position = Vector2(900, 280)
+archetype = 2
 
 [node name="SkunkAmbusher" parent="." groups=["forest_quest_enemy"] instance=ExtResource("3_enemy")]
 position = Vector2(660, 280)
-archetype = 1
 
 [node name="ReturnToVillage" parent="." instance=ExtResource("5_exit")]
 position = Vector2(65, 302)
