@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/region_foreground.gd" id="15_foreground"]
 [ext_resource type="Script" path="res://scripts/region_architecture.gd" id="1_architecture"]
 [ext_resource type="Script" path="res://scripts/platform_surface_art.gd" id="16_platform_surface"]
+[ext_resource type="Script" path="res://scripts/architectural_stair_art.gd" id="17_stair_art"]
 
 [sub_resource type="RectangleShape2D" id="ManorFloor"]
 size = Vector2(1800, 48)
@@ -49,6 +50,14 @@ script = ExtResource("15_foreground")
 region_kind = "manor"
 
 
+
+[node name="ArchitecturalStair" type="Node2D" parent="."]
+position = Vector2(470, 224)
+script = ExtResource("17_stair_art")
+region_kind = "manor"
+stair_width = 176.0
+stair_rise = 88.0
+step_count = 8
 
 [node name="AbandonedManor" type="Node2D"]
 script = ExtResource("1_manor")
