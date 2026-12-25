@@ -378,6 +378,8 @@ func _initialize() -> void:
 		var whip_visual: Dictionary = player_combat_script.get_attack_visual_profile("whip")
 		var axe_visual: Dictionary = player_combat_script.get_attack_visual_profile("axe")
 		var dagger_visual: Dictionary = player_combat_script.get_attack_visual_profile("dagger")
+		if int(whip_visual.trails) <= 1 or int(dagger_visual.trails) <= 1:
+			failures.append("whip and dagger request layered swing trails")
 		if float(whip_visual.reach) <= float(sword_visual.reach) or int(whip_visual.trails) != 2:
 			failures.append("whip swing has an extended double-trail profile")
 		if float(axe_visual.width) <= float(sword_visual.width):
