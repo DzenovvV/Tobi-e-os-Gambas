@@ -553,6 +553,12 @@ func _draw() -> void:
 	slash_color.a = intensity
 	var slash_width := (2.0 + sin(attack_progress * PI) * 2.0) * float(profile.width)
 	draw_arc(center, reach, start_angle, end_angle, 18, slash_color, slash_width + float(combo_stage) * 0.35, false)
+	if int(profile.trails) > 1:
+		var secondary_color := slash_color
+		secondary_color.a = intensity * 0.48
+		var secondary_reach := reach * (0.82 if weapon_kind == "dagger" else 0.91)
+		var secondary_center := center + Vector2(0.0, 4.0 if weapon_kind == "whip" else -4.0)
+		draw_arc(secondary_center, secondary_reach, start_angle + 0.10, end_angle - 0.10, 14, secondary_color, maxf(1.0, slash_width * 0.58), false)
 	var blade_start := center + Vector2(facing * 10.0, -18.0)
 	var blade_end := center + Vector2(facing * reach, 0.0)
 	draw_line(blade_start, blade_end, Color(0.88, 0.94, 0.96, intensity), maxf(1.0, slash_width * 0.72))
